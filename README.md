@@ -1,6 +1,6 @@
 # PQCEnergyPaper1
 
-Code, analysis and results for the paper *The Energy Cost of Post-Quantum Cryptography: A Cross-Architecture Experimental Evaluation* (J. Cameron Patterson and William J. Buchanan, Edinburgh Napier University).
+Code, analysis and results for the paper *The Energy Cost of Post-Quantum Cryptography: A Cross-Architecture Experimental Evaluation* (J. Cameron Patterson and William J. Buchanan and Naghmeh Moradpoor, Edinburgh Napier University).
 
 The paper measures the energy of classical, post-quantum and hybrid key generation and key establishment on five platforms spanning ARM, x86 and RISC-V. It builds on [Patterson, Buchanan and Turino (2025)](https://www.mdpi.com/2624-800X/5/3/42) and its source repository, [billbuchanan/energy_pqc](https://github.com/billbuchanan/energy_pqc).
 
