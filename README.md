@@ -33,14 +33,8 @@ To be added:
 
 ## Raw data
 
-The raw data from the campaign is a single archive, to be attached to a release of this repository.
-
-| File | SHA-256 |
-|---|---|
-| `data-13Dec.tgz` | `91292feb6a1211564e696e1b40ef5e72d13d89f8dd4323693c891d8ca06816d1` |
-| `analysis-13Dec.tgz` | `ed29cb77d49e84599758de4a0e24f95072ce7c87bf5f12452a49a5684dbf372b` |
-
-Verify a download with `sha256sum data-13Dec.tgz` (Linux) or `shasum -a 256 data-13Dec.tgz` (macOS).
+The raw data from the campaign is from a single archive, to be attached to a release of this repository.
+Currently on Jump, MAC (icloud) and on work laptop (oneDrive) as backups to one another with multiple off-site copies.
 
 ## Licence
 
