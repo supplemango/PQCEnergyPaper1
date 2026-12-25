@@ -36,6 +36,10 @@ The numbers in the paper are labelled Exp 1 to 4. The code and the data folders 
 - **Repeats and order.** Each condition is repeated in shuffled blocks. A cell counts as converged when the half-width of its 95 % interval is within 10 % of its value.
 - **One result per session.** A session is never merged with another to make a cell. Where a later session replaces a cell, that cell comes from the later session alone.
 
+![The sequence of a measurement session](docs/images/run-sequence.png)
+
+*The sequence of a session. Green: the steps of every run, LIVE or NULL, on the board (left) and the Collector (right). The dashed arrows are messages sent over UDP with no reply. Dashed outline: a pair, a LIVE run and its NULL run. Purple: the blocks of repeats that wrap the pairs. Every run follows the same steps, so any effect of the preparation is the same in both runs of a pair and cancels in the difference. The full-page PDF and the TikZ source are in [docs/images](docs/images).*
+
 ## Exp 1: per-process
 
 **Method.** `--method shell`. For every key the program starts `openssl genpkey <args> -out /dev/null`, so the time per key includes starting the program. There were 17 conditions with 3 repeats, 51 pairs per board. The last condition (RSA-15360) is run after the others.

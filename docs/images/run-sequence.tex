@@ -1,0 +1,50 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz,amsmath,amssymb}
+\usetikzlibrary{positioning,fit,arrows.meta,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={rectangle, draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=7mm, text width=4.6cm, fill=white},
+  cbox/.style={box, text width=4.2cm, fill=black!6},
+  sbox/.style={box, text width=9.6cm, fill=violet!12},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  msg/.style={-{Stealth[length=2mm]}, dashed},
+  lane/.style={font=\footnotesize\bfseries, align=center}]
+\node[lane] (h1) at (0,0) {Device under test (DUT)};
+\node[lane] (h2) at (7.2,0) {Collector (meter)};
+\node[box] (a) at (0,-0.95) {Query the clock server, then\\ stop the time daemon};
+\node[box, below=5.5mm of a] (b) {Send GETREADY};
+\node[box, below=5.5mm of b] (c) {Wait 3\,s};
+\node[box, below=5.5mm of c] (d) {Thermal gate: reach $T_{ref}+5\,^{\circ}$C,\\ approached from above};
+\node[box, below=5.5mm of d] (e) {Send START};
+\node[box, below=5.5mm of e] (f) {LIVE: perform $N$ operations\\ NULL: wait for the same duration};
+\node[box, below=5.5mm of f] (g) {Send STOP};
+\node[box, below=5.5mm of g] (h) {Read temperature, check for throttling,\\ compute timing statistics};
+\node[box, below=5.5mm of h] (i) {Send SUMMARY};
+\node[cbox] (ca) at (h2 |- b) {Open meter and trace file,\\ test reading};
+\node[cbox] (cb) at (h2 |- e) {Energy window opens at the\\ first reading after START};
+\node[cbox] (cc) at (h2 |- g) {Energy window closes at the\\ first reading after STOP};
+\node[cbox] (cd) at (h2 |- i) {Write one row: energy, timing,\\ temperatures, flags};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i} \draw[arr] (\x) -- (\y);
+\draw[msg] (b.east) -- (ca.west);
+\draw[msg] (e.east) -- (cb.west);
+\draw[msg] (g.east) -- (cc.west);
+\draw[msg] (i.east) -- (cd.west);
+\draw[arr] (ca) -- (cb);
+\draw[arr] (cb) -- (cc);
+\draw[arr] (cc) -- (cd);
+\node[lane] (L1) at (3.6,1.0) {A pair: a LIVE run, then a NULL run\\ (the NULL matches the LIVE run's duration)};
+\node[lane] (L2) at (3.6,2.1) {Repeat for each of $R$ blocks (three in the production runs,\\ a fresh shuffle each), and for each condition in the block};
+\begin{scope}[on background layer]
+  \node[fit=(h1)(h2)(i)(cd)(a), inner sep=3mm] (run) {};
+  \node[fit=(L1)(run), inner sep=3mm] (pair) {};
+  \node[fit=(L2)(pair), inner sep=3mm] (block) {};
+  \path[fill=violet!15, draw, rounded corners=3pt] (block.south west) rectangle (block.north east);
+  \path[fill=violet!8, draw, dashed, rounded corners=3pt] (pair.south west) rectangle (pair.north east);
+  \path[fill=green!10, draw, rounded corners=3pt] (run.south west) rectangle (run.north east);
+\end{scope}
+\node[sbox, above=5mm of block] (s0) {Session start: pin the clock, confirm the fan, pause housekeeping,\\ find $T_{ref}$, build the shuffled schedule};
+\node[sbox, below=5mm of block] (s1) {Session end: restore settings, print the summary of any errors};
+\draw[arr] (s0) -- (block);
+\draw[arr] (block) -- (s1);
+\end{tikzpicture}
+\end{document}

@@ -54,7 +54,7 @@ code/
   lib/         platform_env.py and harness.py, the shared board set-up and run harness
   collector/   collector.py, which records the meter stream and the run markers
 docs/
-  images/      the setup photo and the block diagram (PNG for the pages, PDF for the full page)
+  images/      the setup photo, the block diagram and the run-sequence diagram (PNG for the pages, PDF for the full page)
 results/
   collector1/  AllResults.csv, one row per run, for the sessions used in the paper
   collector2/  AllResults.csv, the same for the second Collector and meter
