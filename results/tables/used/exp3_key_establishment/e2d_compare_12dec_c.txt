@@ -1,0 +1,154 @@
+e2d_compare v20261211.2300b  boards: Pi 5, Pi-CM5, RISC-V, PC, Mac   interval: larger of t-interval and meter-step floor
+
+1. Energy per 1M operations (J), pooled, 95 % half-width; † = not converged; n = repeats
+----------------------------------------------------------------------------------------
+condition                 Pi 5                  Pi-CM5                RISC-V                PC                    Mac                   
+ML-KEM-512-encaps         27.5 ±1.1             24.5 ±0.48            90.9 ±3.6             102 ±0.98             64.1 ±1.0             
+ML-KEM-512-decaps         37.4 ±1.3             33.4 ±0.48            125 ±3.1              143 ±2.0              90.5 ±2.0             
+ML-KEM-768-encaps         34.6 ±0.68            31.4 ±0.97            118 ±3.2              126 ±0.70             85.6 ±2.1             
+ML-KEM-768-decaps         49.7 ±0.45            43.7 ±1.1             175 ±12               182 ±0.99             123 ±4.6              
+ML-KEM-1024-encaps        44.2 ±1.5             39.7 ±1.2             156 ±5.3              159 ±2.4              114 ±4.1              
+ML-KEM-1024-decaps        63.3 ±3.4             57.3 ±1.3             217 ±20               233 ±4.6              165 ±2.8              
+
+X25519MLKEM768-encaps     160 ±4.4              142 ±2.4              329 ±12               501 ±2.8              340 ±2.3              
+X25519MLKEM768-decaps     135 ±7.9              123 ±2.2              291 ±11               417 ±4.8              257 ±4.8              
+SecP256r1MLKEM768-encaps  170 ±8.5              155 ±2.4              3,790 ±310            592 ±3.3              407 ±3.3              
+SecP256r1MLKEM768-decaps  153 ±1.8              138 ±4.3              2,070 ±84             558 ±5.5              372 ±14               
+X448MLKEM1024-encaps      826 ±33               729 ±11               1,180 ±90             2,580 ±14             819 ±25               
+X448MLKEM1024-decaps      435 ±30               382 ±12               753 ±24               1,490 ±25             714 ±4.3              
+SecP384r1MLKEM1024-encaps 3,280 ±130            2,960 ±30             7,600 ±210            8,240 ±18             6,260 ±43             
+SecP384r1MLKEM1024-decaps 1,680 ±69             1,520 ±22             3,870 ±160            4,280 ±20             3,240 ±56             
+
+X25519-derive             86.2 ±5.1             78.7 ±1.9             122 ±12               236 ±4.4              131 ±3.3              
+P-256-derive              98.3 ±2.8             89.1 ±1.6             1,830 ±74             359 ±5.5              225 ±8.3              
+P-384-derive              1,610 ±140            1,420 ±42             3,530 ±64             4,040 ±76             3,040 ±140            
+X448-derive               370 ±4.7              331 ±11               539 ±32               1,270 ±14             548 ±11               
+P-521-derive              4,030 ±270            3,600 ±110            4,920 ±93             9,400 ±79             7,180 ±350            
+n repeats                 3                     4                     4/8                   3                     3                     
+
+2. Decapsulation over encapsulation (same algorithm)
+----------------------------------------------------
+ML-KEM-512            Pi 5  1.36   Pi-CM5  1.36   RISC-V  1.37   PC  1.40   Mac  1.41   
+ML-KEM-768            Pi 5  1.44   Pi-CM5  1.39   RISC-V  1.48   PC  1.45   Mac  1.44   
+ML-KEM-1024           Pi 5  1.43   Pi-CM5  1.45   RISC-V  1.39   PC  1.46   Mac  1.44   
+X25519MLKEM768        Pi 5  0.84   Pi-CM5  0.86   RISC-V  0.88   PC  0.83   Mac  0.76   
+SecP256r1MLKEM768     Pi 5  0.90   Pi-CM5  0.89   RISC-V  0.55   PC  0.94   Mac  0.92   
+X448MLKEM1024         Pi 5  0.53   Pi-CM5  0.52   RISC-V  0.64   PC  0.58   Mac  0.87   
+SecP384r1MLKEM1024    Pi 5  0.51   Pi-CM5  0.52   RISC-V  0.51   PC  0.52   Mac  0.52   
+
+3. Derive over key generation (classical)  [needs --keygen]
+-----------------------------------------------------------
+X25519    Pi 5  2.06   Pi-CM5  2.10   RISC-V  1.21   PC  1.46   Mac  1.09   
+P-256     Pi 5  2.64   Pi-CM5  2.60   RISC-V  0.99   PC  2.92   Mac  2.74   
+P-384     Pi 5  1.02   Pi-CM5  0.95   RISC-V  0.96   PC  0.98   Mac  0.98   
+X448      Pi 5  0.94   Pi-CM5  0.92   RISC-V  0.96   PC  1.07   Mac  3.46   
+P-521     Pi 5  1.00   Pi-CM5  0.99   RISC-V  0.99   PC  0.99   Mac  0.98   
+
+4. KEM encapsulation and decapsulation over key generation  [needs --keygen]
+----------------------------------------------------------------------------
+ML-KEM-512 encaps     Pi 5  0.76   Pi-CM5  0.74   RISC-V  0.86   PC  0.70   Mac  0.66   
+ML-KEM-512 decaps     Pi 5  1.03   Pi-CM5  1.01   RISC-V  1.18   PC  0.98   Mac  0.93   
+ML-KEM-768 encaps     Pi 5  0.65   Pi-CM5  0.66   RISC-V  0.72   PC  0.61   Mac  0.59   
+ML-KEM-768 decaps     Pi 5  0.94   Pi-CM5  0.91   RISC-V  1.07   PC  0.88   Mac  0.85   
+ML-KEM-1024 encaps    Pi 5  0.59   Pi-CM5  0.58   RISC-V  0.66   PC  0.52   Mac  0.55   
+ML-KEM-1024 decaps    Pi 5  0.84   Pi-CM5  0.84   RISC-V  0.91   PC  0.77   Mac  0.79   
+
+5. Hybrid against the sum of its parts  (encaps = KEM encaps + classical keygen + derive; decaps = KEM decaps + derive)
+-----------------------------------------------------------------------------------------------------------------------
+   'out' = the difference exceeds the combined 95 % half-width of the hybrid and the sum  [needs --keygen]
+X25519MLKEM768 encaps         Pi 5  -1.5% in    Pi-CM5  -3.8% out   RISC-V  -3.3% in    PC  -4.4% out   Mac  +1.1% in 
+X25519MLKEM768 decaps         Pi 5  -0.6% in    Pi-CM5  +0.2% in    RISC-V  -1.9% in    PC  -0.4% in    Mac  +1.1% in 
+SecP256r1MLKEM768 encaps      Pi 5  -0.1% in    Pi-CM5  +0.1% in    RISC-V  -0.3% in    PC  -2.5% out   Mac  +3.7% out
+SecP256r1MLKEM768 decaps      Pi 5  +3.1% out   Pi-CM5  +3.7% out   RISC-V  +3.3% in    PC  +3.2% out   Mac  +6.9% out
+X448MLKEM1024 encaps          Pi 5  +2.3% in    Pi-CM5  -0.5% in    RISC-V  -5.9% in    PC  -1.3% out   Mac  -0.2% in 
+X448MLKEM1024 decaps          Pi 5  +0.4% in    Pi-CM5  -1.6% in    RISC-V  -0.3% in    PC  -0.8% in    Mac  +0.3% in 
+SecP384r1MLKEM1024 encaps     Pi 5  +1.1% in    Pi-CM5  +0.0% in    RISC-V  +3.2% in    PC  -0.8% in    Mac  +0.1% in 
+SecP384r1MLKEM1024 decaps     Pi 5  +0.3% in    Pi-CM5  +2.9% in    RISC-V  +3.4% in    PC  +0.1% in    Mac  +1.1% in 
+
+6. Complete exchange, both parties, J per 1M exchanges  [needs --keygen]
+------------------------------------------------------------------------
+   ECDH = 2 x (keygen + derive);  KEM = keygen + decaps + encaps;  hybrid = hybrid keygen + hybrid decaps + hybrid encaps
+   ratio = (KEM or hybrid exchange) / (classical ECDH exchange)
+ML-KEM-512 vs X25519              Pi 5  0.40x   Pi-CM5  0.39x   RISC-V  0.72x   PC  0.49x   Mac  0.50x
+ML-KEM-768 vs X25519              Pi 5  0.54x   Pi-CM5  0.53x   RISC-V  1.02x   PC  0.65x   Mac  0.71x
+ML-KEM-768 vs P-256               Pi 5  0.51x   Pi-CM5  0.50x   RISC-V  0.06x   PC  0.53x   Mac  0.58x
+ML-KEM-1024 vs P-384              Pi 5  0.03x   Pi-CM5  0.03x   RISC-V  0.04x   PC  0.04x   Mac  0.04x
+ML-KEM-1024 vs P-521              Pi 5  0.01x   Pi-CM5  0.01x   RISC-V  0.03x   PC  0.02x   Mac  0.02x
+X25519MLKEM768 vs X25519          Pi 5  1.51x   Pi-CM5  1.50x   RISC-V  2.01x   PC  1.61x   Mac  1.73x
+SecP256r1MLKEM768 vs P-256        Pi 5  1.53x   Pi-CM5  1.53x   RISC-V  1.07x   PC  1.53x   Mac  1.64x
+X448MLKEM1024 vs X448             Pi 5  1.14x   Pi-CM5  1.11x   RISC-V  1.24x   PC  1.13x   Mac  1.34x
+SecP384r1MLKEM1024 vs P-384       Pi 5  1.04x   Pi-CM5  1.03x   RISC-V  1.07x   PC  1.04x   Mac  1.04x
+   absolute (J per 1M exchanges):
+   ML-KEM-512            Pi 5       101   Pi-CM5      91.0   RISC-V       321   PC       390   Mac       251
+   ML-KEM-768            Pi 5       137   Pi-CM5       123   RISC-V       456   PC       514   Mac       354
+   ML-KEM-1024           Pi 5       183   Pi-CM5       165   RISC-V       611   PC       695   Mac       488
+   X25519  (ECDH)        Pi 5       256   Pi-CM5       232   RISC-V       446   PC       796   Mac       502
+   P-256  (ECDH)         Pi 5       271   Pi-CM5       247   RISC-V     7,360   PC       964   Mac       613
+   P-384  (ECDH)         Pi 5     6,410   Pi-CM5     5,840   RISC-V    14,400   PC    16,300   Mac    12,300
+   X448  (ECDH)          Pi 5     1,530   Pi-CM5     1,390   RISC-V     2,200   PC     4,900   Mac     1,410
+   P-521  (ECDH)         Pi 5    16,100   Pi-CM5    14,500   RISC-V    19,800   PC    37,800   Mac    29,000
+   X25519MLKEM768        Pi 5       387   Pi-CM5       348   RISC-V       898   PC     1,280   Mac       867
+   SecP256r1MLKEM768     Pi 5       416   Pi-CM5       377   RISC-V     7,890   PC     1,470   Mac     1,010
+   X448MLKEM1024         Pi 5     1,740   Pi-CM5     1,540   RISC-V     2,720   PC     5,550   Mac     1,900
+   SecP384r1MLKEM1024    Pi 5     6,640   Pi-CM5     6,000   RISC-V    15,500   PC    16,900   Mac    12,800
+
+7. Each board over the Pi 5 (J per operation ratio), and the cheapest and dearest board per condition
+-----------------------------------------------------------------------------------------------------
+condition                 Pi-CM5    RISC-V    PC        Mac       
+ML-KEM-512-encaps         0.89      3.31      3.71      2.33      
+ML-KEM-512-decaps         0.89      3.34      3.81      2.42      
+ML-KEM-768-encaps         0.90      3.40      3.62      2.47      
+ML-KEM-768-decaps         0.88      3.52      3.66      2.48      
+ML-KEM-1024-encaps        0.90      3.54      3.60      2.58      
+ML-KEM-1024-decaps        0.91      3.43      3.68      2.61      
+X25519MLKEM768-encaps     0.89      2.06      3.13      2.13      
+X25519MLKEM768-decaps     0.91      2.16      3.09      1.91      
+SecP256r1MLKEM768-encaps  0.91      22.27     3.48      2.39      
+SecP256r1MLKEM768-decaps  0.90      13.54     3.66      2.44      
+X448MLKEM1024-encaps      0.88      1.43      3.12      0.99      
+X448MLKEM1024-decaps      0.88      1.73      3.42      1.64      
+SecP384r1MLKEM1024-encaps 0.90      2.32      2.51      1.91      
+SecP384r1MLKEM1024-decaps 0.91      2.30      2.54      1.93      
+X25519-derive             0.91      1.41      2.74      1.52      
+P-256-derive              0.91      18.58     3.65      2.29      
+P-384-derive              0.88      2.18      2.50      1.88      
+X448-derive               0.89      1.45      3.43      1.48      
+P-521-derive              0.89      1.22      2.33      1.78      
+   cheapest / dearest board:
+   ML-KEM-512-encaps          Pi-CM5 (24.5)  ...  PC (102)  [4.2x]
+   ML-KEM-512-decaps          Pi-CM5 (33.4)  ...  PC (143)  [4.3x]
+   ML-KEM-768-encaps          Pi-CM5 (31.4)  ...  PC (126)  [4.0x]
+   ML-KEM-768-decaps          Pi-CM5 (43.7)  ...  PC (182)  [4.2x]
+   ML-KEM-1024-encaps         Pi-CM5 (39.7)  ...  PC (159)  [4.0x]
+   ML-KEM-1024-decaps         Pi-CM5 (57.3)  ...  PC (233)  [4.1x]
+   X25519MLKEM768-encaps      Pi-CM5 (142)  ...  PC (501)  [3.5x]
+   X25519MLKEM768-decaps      Pi-CM5 (123)  ...  PC (417)  [3.4x]
+   SecP256r1MLKEM768-encaps   Pi-CM5 (155)  ...  RISC-V (3,790)  [24.4x]
+   SecP256r1MLKEM768-decaps   Pi-CM5 (138)  ...  RISC-V (2,070)  [15.0x]
+   X448MLKEM1024-encaps       Pi-CM5 (729)  ...  PC (2,580)  [3.5x]
+   X448MLKEM1024-decaps       Pi-CM5 (382)  ...  PC (1,490)  [3.9x]
+   SecP384r1MLKEM1024-encaps  Pi-CM5 (2,960)  ...  PC (8,240)  [2.8x]
+   SecP384r1MLKEM1024-decaps  Pi-CM5 (1,520)  ...  PC (4,280)  [2.8x]
+   X25519-derive              Pi-CM5 (78.7)  ...  PC (236)  [3.0x]
+   P-256-derive               Pi-CM5 (89.1)  ...  RISC-V (1,830)  [20.5x]
+   P-384-derive               Pi-CM5 (1,420)  ...  PC (4,040)  [2.8x]
+   X448-derive                Pi-CM5 (331)  ...  PC (1,270)  [3.8x]
+   P-521-derive               Pi-CM5 (3,600)  ...  PC (9,400)  [2.6x]
+
+8. Flags
+--------
+   Pi 5       ML-KEM-1024-decaps         half-width 5.3 %
+   Pi 5       P-384-derive               half-width 8.5 %
+   Pi 5       P-521-derive               half-width 6.8 %
+   Pi 5       SecP256r1MLKEM768-encaps   half-width 5.0 %
+   Pi 5       X25519-derive              half-width 5.9 %
+   Pi 5       X25519MLKEM768-decaps      half-width 5.8 %
+   Pi 5       X448MLKEM1024-decaps       half-width 7.0 %
+   RISC-V     ML-KEM-1024-decaps         half-width 9.0 %
+   RISC-V     ML-KEM-768-decaps          half-width 6.7 %
+   RISC-V     SecP256r1MLKEM768-encaps   half-width 8.1 %
+   RISC-V     X25519-derive              half-width 9.8 %
+   RISC-V     X448-derive                half-width 5.9 %
+   RISC-V     X448MLKEM1024-encaps       half-width 7.6 %
+
+wrote /home/cameron/tables-e2d/e2d_rows_v3.tex (table body rows; '[[ ]]' where a board has no data yet; columns Pi 5, Pi-CM5, RISC-V, PC, Mac)

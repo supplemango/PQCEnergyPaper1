@@ -1,0 +1,19 @@
+% e2_tables.py v20261022.1100 | 2026-12-12T23:11:56 | summary md5 3ea8250fce1d3994b27baa22943629e0 | python3 e2_tables.py /home/cameron/report-e2b-topup-merged/e2_summary.csv /home/cameron/tables-e2b-v2 --method library --tag e2b --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2b fast conditions (X25519, the elliptic curves, ML-KEM, ML-DSA), generated in-process: the range of the mean time per key on each platform, and how many of the pairs of conditions have 95\,\% intervals (widened to the meter-step floor) that do not overlap. The last column lists the pairs that cannot be told apart.}
+\label{tab:e2b_floor}
+\begin{tabular}{l >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\textbf{Platform} & \textbf{Fastest condition ($\mu$s per key)} & \textbf{Slowest condition (ms per key)} & \textbf{Pairs told apart} & \textbf{Not told apart} \\
+\midrule
+Pi~5 & 42.5 (ML-KEM-512) & 6.07 (P-521) & 54 of 55 & P-256 / ML-KEM-512 \\
+Pi-CM5 & 42.4 (ML-KEM-512) & 6.08 (P-521) & 54 of 55 & P-256 / ML-KEM-512 \\
+RISC-V & 302.0 (X25519) & 13.94 (P-521) & 53 of 55 & X25519 / ML-KEM-512; secp160r1 / ML-DSA-87 \\
+PC (N97) & 38.5 (P-256) & 2.67 (P-521) & 54 of 55 & secp160r1 / ML-DSA-65 \\
+Mac (M4) & 8.3 (P-256) & 0.84 (P-521) & 55 of 55 & none \\
+\bottomrule
+\end{tabular}
+\end{table}

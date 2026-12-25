@@ -1,0 +1,30 @@
+% e2_tables.py v20261022.1100 | 2026-10-31T16:53:04 | summary md5 ad0ea760c1211b59e800ed978c5acf54 | python3 e2_tables.py /home/cameron/report-e2b-vs-e2/e2_summary.csv /home/cameron/tables-e2-floor --method shell --tag e2 --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{Raspberry Pi~5: this work against \citet{Patterson2025} (joules per 1000 keys, the unit of that paper). The RSA rows are not expected to agree (see text).}
+\label{tab:e2_patterson}
+\begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\textbf{Condition} & \textbf{This work} & \textbf{\citet{Patterson2025}} & \textbf{Ratio} \\
+\midrule
+ML-KEM-512 & 7.21 $\pm$ 0.23 & 7.61 & 0.95 \\
+ML-KEM-768 & 7.25 $\pm$ 0.11 & 7.76 & 0.93 \\
+ML-KEM-1024 & 7.23 $\pm$ 0.13 & 7.89 & 0.92 \\
+ML-DSA-44 & 7.35 $\pm$ 0.11 & 8.36 & 0.88 \\
+ML-DSA-65 & 7.47 $\pm$ 0.17 & 8.97 & 0.83 \\
+ML-DSA-87 & 7.67 $\pm$ 0.12 & 9.82 & 0.78 \\
+P-256 & 7.12 $\pm$ 0.16 & 7.33 & 0.97 \\
+P-384 & 8.74 $\pm$ 0.037 & 17.1 & 0.51 \\
+P-521 & 11.1 $\pm$ 0.41 & 33.8 & 0.33 \\
+secp160r1 & 7.40 $\pm$ 0.17 & 8.69 & 0.85 \\
+\addlinespace
+RSA-1024 & 35.3 $\pm$ 0.21 & 219 & 0.16 \\
+RSA-2048 & 143 $\pm$ 7.3 & 1\,093 & 0.13 \\
+RSA-3072 & 455 $\pm$ 35 & 4\,015 & 0.11 \\
+RSA-4096 & 1\,280 $\pm$ 240$^{\dagger}$ & 11\,952 & 0.11 \\
+\bottomrule
+\end{tabularx}
+{\footnotesize $^{\dagger}$\,half-width above the convergence limit; $^{\ddagger}$\,one repeat, no interval; the interval shown is the larger of the spread between repeats and the half-width that the meter's 3.6\,J counter step alone would give; ``--'', not measured.}
+\end{table}

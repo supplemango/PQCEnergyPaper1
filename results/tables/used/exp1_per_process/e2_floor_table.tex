@@ -1,0 +1,19 @@
+% e2_tables.py v20261022.1100 | 2026-10-31T16:53:04 | summary md5 ad0ea760c1211b59e800ed978c5acf54 | python3 e2_tables.py /home/cameron/report-e2b-vs-e2/e2_summary.csv /home/cameron/tables-e2-floor --method shell --tag e2 --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2 fast conditions (X25519, the elliptic curves, ML-KEM, ML-DSA). The shortest key is the shortest time any single key took; it includes the key generation itself, so it is an upper bound on the process start-up time. The mean time per key is shown as the range over the fast conditions. The last column counts the pairs of fast conditions whose 95\,\% intervals do not overlap.}
+\label{tab:e2_floor}
+\begin{tabular}{l >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.1cm}}
+\toprule
+\textbf{Platform} & \textbf{Shortest key (ms)} & \textbf{Mean time per key (ms)} & \textbf{Shortest / mean} & \textbf{Pairs told apart} \\
+\midrule
+Pi~5 & 6.62 & 6.93--13.02 & 0.95--0.97 & 30 of 55 \\
+Pi-CM5 & 6.60 & 6.93--12.99 & 0.95--0.97 & 26 of 55 \\
+RISC-V & 26.87 & 27.43--41.08 & 0.98--0.99 & 26 of 55 \\
+PC (N97) & 4.80 & 5.01--7.70 & 0.96--0.97 & 48 of 55 \\
+Mac (M4) & 3.41 & 3.66--4.50 & 0.93--0.95 & 18 of 55 \\
+\bottomrule
+\end{tabular}
+\end{table}

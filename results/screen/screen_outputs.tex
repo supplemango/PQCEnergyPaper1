@@ -1,0 +1,35 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\title{Screen output of the sessions behind the paper}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+This document holds the screen output of the experimenter (on the board under test) and of the Collector, exactly as they appeared in the terminals, for the sessions used in the paper.
+Each file covers one experiment, with a section per platform and a subsection per session.
+Exp 1 also shows the calibration run of each board. The later experiments calibrate in-line at the start of each session, so their calibration is part of the experimenter's own screen output.
+The commands, and the other sessions that were left out, are in \texttt{EXPERIMENTS.md} and \texttt{SESSIONS.md}.
+
+\clearpage
+\part{Exp 1: per-process key generation}
+\input{exp1_per_process}
+\clearpage
+\part{Exp 2: in-process key generation}
+\input{exp2_in_process}
+\clearpage
+\part{Exp 2 extension: X448 and the hybrids}
+\input{exp2_extension}
+\clearpage
+\part{Exp 3: key establishment}
+\input{exp3_key_establishment}
+\clearpage
+\part{Exp 4: clock sweep}
+\input{exp4_clock_sweep}
+
+\end{document}

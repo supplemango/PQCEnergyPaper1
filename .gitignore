@@ -1,0 +1,13 @@
+# editor and local backups
+*.bak
+*.bak-*
+*.bak2
+*~
+# python
+__pycache__/
+*.pyc
+# analysis scratch
+OUTDIR/
+# archives and raw data live in the GitHub Release, not in git
+*.tgz
+*.bundle

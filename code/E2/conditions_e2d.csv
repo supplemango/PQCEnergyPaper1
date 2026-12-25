@@ -1,0 +1,20 @@
+label,openssl_args,unit,execute_order
+ML-KEM-512-encaps,-algorithm ML-KEM-512 -op encaps,op,shuffled
+ML-KEM-512-decaps,-algorithm ML-KEM-512 -op decaps,op,shuffled
+ML-KEM-768-encaps,-algorithm ML-KEM-768 -op encaps,op,shuffled
+ML-KEM-768-decaps,-algorithm ML-KEM-768 -op decaps,op,shuffled
+ML-KEM-1024-encaps,-algorithm ML-KEM-1024 -op encaps,op,shuffled
+ML-KEM-1024-decaps,-algorithm ML-KEM-1024 -op decaps,op,shuffled
+X25519MLKEM768-encaps,-algorithm X25519MLKEM768 -op encaps,op,shuffled
+X25519MLKEM768-decaps,-algorithm X25519MLKEM768 -op decaps,op,shuffled
+SecP256r1MLKEM768-encaps,-algorithm SecP256r1MLKEM768 -op encaps,op,shuffled
+SecP256r1MLKEM768-decaps,-algorithm SecP256r1MLKEM768 -op decaps,op,shuffled
+SecP384r1MLKEM1024-encaps,-algorithm SecP384r1MLKEM1024 -op encaps,op,shuffled
+SecP384r1MLKEM1024-decaps,-algorithm SecP384r1MLKEM1024 -op decaps,op,shuffled
+X448MLKEM1024-encaps,-algorithm X448MLKEM1024 -op encaps,op,shuffled
+X448MLKEM1024-decaps,-algorithm X448MLKEM1024 -op decaps,op,shuffled
+X25519-derive,-algorithm X25519 -op derive,op,shuffled
+X448-derive,-algorithm X448 -op derive,op,shuffled
+P-256-derive,-algorithm EC -pkeyopt ec_paramgen_curve:P-256 -op derive,op,shuffled
+P-384-derive,-algorithm EC -pkeyopt ec_paramgen_curve:P-384 -op derive,op,shuffled
+P-521-derive,-algorithm EC -pkeyopt ec_paramgen_curve:P-521 -op derive,op,shuffled

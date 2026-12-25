@@ -1,0 +1,31 @@
+% e2_tables.py v20261022.1100 | 2026-09-22T18:34:35 | summary md5 ec8cae0e400a08c7d0e0b8da8048e5f1 | python3 e2_tables.py /home/cameron/report-e2c-all/e2_summary.csv /home/cameron/tables-e2c --method library --tag e2c --sweep
+\begin{table}[htbp]
+\centering
+\scriptsize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2c PC (N97): energy per 1M keys (J) at each pinned clock. Delta is the energy that the key generation causes (LIVE minus NULL), pooled over the repeats with the 95\,\% interval (half-width); gross is the LIVE energy including the idle baseline at that clock.}
+\label{tab:e2c_PC}
+\begin{tabularx}{\textwidth}{r *{10}{>{\centering\arraybackslash}X}}
+\toprule
+ & \multicolumn{5}{c}{\textbf{Delta (J per 1M keys)}} & \multicolumn{5}{c}{\textbf{Gross (J per 1M keys)}} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+\textbf{MHz} & X25519 & P-256 & ML-KEM-512 & ML-KEM-768 & ML-DSA-65 & X25519 & P-256 & ML-KEM-512 & ML-KEM-768 & ML-DSA-65 \\
+\midrule
+1000 & 73.8 $\pm$ 10$^{\dagger}$ & 48.2 $\pm$ 15$^{\dagger}$ & 56.1 $\pm$ 35$^{\dagger}$ & 86.0 $\pm$ 14$^{\dagger}$ & 384 $\pm$ 130$^{\dagger}$ & 717 & 590 & 685 & 980 & 4\,620 \\
+1200 & 77.4 $\pm$ 0 & 53.5 $\pm$ 7.2$^{\dagger}$ & 66.3 $\pm$ 22$^{\dagger}$ & 93.8 $\pm$ 12$^{\dagger}$ & 448 $\pm$ 200$^{\dagger}$ & 613 & 502 & 589 & 841 & 3\,930 \\
+1400 & 86.8 $\pm$ 25$^{\dagger}$ & 58.8 $\pm$ 6.2$^{\dagger}$ & 73.5 $\pm$ 7.2 & 111 $\pm$ 20$^{\dagger}$ & 471 $\pm$ 94$^{\dagger}$ & 546 & 444 & 526 & 745 & 3\,470 \\
+1600 & 98.3 $\pm$ 11$^{\dagger}$ & 67.7 $\pm$ 9.4$^{\dagger}$ & 86.2 $\pm$ 17$^{\dagger}$ & 114 $\pm$ 18$^{\dagger}$ & 556 $\pm$ 41 & 502 & 403 & 478 & 674 & 3\,160 \\
+1800 & 107 $\pm$ 9.9 & 78.1 $\pm$ 4.8 & 93.5 $\pm$ 9.7$^{\dagger}$ & 119 $\pm$ 7.9 & 605 $\pm$ 73$^{\dagger}$ & 464 & 377 & 444 & 618 & 2\,920 \\
+2000 & 114 $\pm$ 8.9 & 82.3 $\pm$ 4.3 & 102 $\pm$ 8.7 & 139 $\pm$ 12 & 675 $\pm$ 33 & 435 & 353 & 417 & 587 & 2\,770 \\
+2200 & 128 $\pm$ 4.7 & 90.3 $\pm$ 0 & 105 $\pm$ 0 & 161 $\pm$ 6.5 & 725 $\pm$ 30 & 422 & 335 & 392 & 566 & 2\,630 \\
+2400 & 132 $\pm$ 11 & 100 $\pm$ 6.2 & 117 $\pm$ 7.3 & 174 $\pm$ 10 & 787 $\pm$ 48 & 403 & 325 & 381 & 545 & 2\,530 \\
+2600 & 158 $\pm$ 7.9 & 120 $\pm$ 6.6 & 145 $\pm$ 3.9 & 209 $\pm$ 5.5 & 968 $\pm$ 67 & 406 & 328 & 385 & 554 & 2\,590 \\
+2800 & 177 $\pm$ 3.7 & 130 $\pm$ 3.1 & 155 $\pm$ 11 & 223 $\pm$ 8.8 & 1\,040 $\pm$ 24 & 408 & 323 & 378 & 546 & 2\,530 \\
+3000 & 188 $\pm$ 10 & 141 $\pm$ 0 & 163 $\pm$ 3.4 & 237 $\pm$ 13 & 1\,140 $\pm$ 38 & 403 & 319 & 375 & 538 & 2\,520 \\
+3200 & 216 $\pm$ 3.2 & 159 $\pm$ 2.7 & 190 $\pm$ 8.3 & 275 $\pm$ 4.4 & 1\,270 $\pm$ 74 & 419 & 328 & 387 & 552 & 2\,580 \\
+3400 & 255 $\pm$ 6.0 & 190 $\pm$ 7.6 & 227 $\pm$ 5.1 & 330 $\pm$ 0.00000000000016 & 1\,530 $\pm$ 19 & 443 & 348 & 412 & 592 & 2\,770 \\
+3600 & 310 $\pm$ 11 & 230 $\pm$ 9.6 & 274 $\pm$ 7.4 & 393 $\pm$ 10 & 1\,820 $\pm$ 92 & 489 & 381 & 450 & 644 & 2\,980 \\
+\bottomrule
+\end{tabularx}
+{\footnotesize $^{\dagger}$\,half-width above the convergence limit; $^{\ddagger}$\,one repeat, no interval; $\pm$\,0, the repeats were identical to the meter's resolution (not zero uncertainty); ``--'', not measured.}
+\end{table}

@@ -1,0 +1,3 @@
+label,openssl_args,unit,execute_order
+ML-KEM-768-encaps,-algorithm ML-KEM-768 -op encaps,op,shuffled
+ML-KEM-1024-encaps,-algorithm ML-KEM-1024 -op encaps,op,shuffled

@@ -1,0 +1,27 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,array,amssymb,graphicx,tabularx,caption,ragged2e}
+\providecommand{\citet}[1]{(#1)}
+\providecommand{\cpverified}[1]{}
+\begin{document}
+\title{Supplement: tables from the used sessions that are not in the paper}
+\author{Patterson, Buchanan and Moradpoor}
+\maketitle
+These tables were made from the same sessions as the paper's tables (see \texttt{SESSIONS.md}) and are not printed in it.
+The tables the paper does use are in \texttt{used/}.
+
+\section{Exp 1, per-process}
+\input{unused/exp1_per_process/e2_baseline_table.tex}
+\input{unused/exp1_per_process/e2_patterson_table.tex}
+\input{unused/exp1_per_process/e2_shell_library_table.tex}
+\section{Exp 2, in-process}
+\input{unused/exp2_in_process/e2b_baseline_table.tex}
+\input{unused/exp2_in_process/e2b_cross_table.tex}
+\input{unused/exp2_in_process/e2b_floor_table.tex}
+\input{unused/exp2_in_process/e2b_shell_library_table.tex}
+\section{Exp 4, clock sweep: one table per platform}
+\input{unused/exp4_clock_sweep/e2c_Pi5_table.tex}
+\input{unused/exp4_clock_sweep/e2c_CM5_table.tex}
+\input{unused/exp4_clock_sweep/e2c_RISCV_table.tex}
+\input{unused/exp4_clock_sweep/e2c_PC_table.tex}
+\end{document}

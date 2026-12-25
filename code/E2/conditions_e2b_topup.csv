@@ -1,0 +1,4 @@
+label,openssl_args,unit,execute_order
+P-256,-algorithm EC -pkeyopt ec_paramgen_curve:P-256,key,shuffled
+P-521,-algorithm EC -pkeyopt ec_paramgen_curve:P-521,key,shuffled
+ML-DSA-44,-algorithm ML-DSA-44,key,shuffled

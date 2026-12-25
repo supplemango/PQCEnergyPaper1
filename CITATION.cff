@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Energy Benchmarking of Post-Quantum Cryptography: A Cross-Architecture Experimental Evaluation"
+type: software
+authors:
+  - family-names: Patterson
+    given-names: J. Cameron
+  - family-names: Buchanan
+    given-names: Bill
+  - family-names: Moradpoor
+    given-names: Naghmeh
+repository-code: "https://github.com/supplemango/PQCEnergyPaper1"

@@ -1,0 +1,25 @@
+% e2_tables.py v20261022.1100 | 2026-10-31T16:53:04 | summary md5 ad0ea760c1211b59e800ed978c5acf54 | python3 e2_tables.py /home/cameron/report-e2b-vs-e2/e2_summary.csv /home/cameron/tables-e2-floor --method shell --tag e2 --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{Energy per key of the shell method (one \texttt{openssl genpkey} process per key) divided by that of the in-process library method, on the same board. A ratio of 100 means the process launch and its surroundings account for 99\,\% of the shell figure.}
+\label{tab:e2_shell_library}
+\begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Condition} & \textbf{Pi~5} & \textbf{Pi-CM5} & \textbf{RISC-V} & \textbf{PC (N97)} & \textbf{Mac (M4)} \\
+\midrule
+X25519 & 168 & 176 & 109 & 120 & 311 \\
+P-256 & 191 & 195 & 7 & 159 & 459 \\
+P-384 & 6 & 5 & 4 & 6 & 13 \\
+P-521 & 3 & 3 & 3 & 3 & 6 \\
+secp160r1 & 22 & 22 & 14 & 21 & 53 \\
+ML-KEM-512 & 198 & 203 & 107 & 136 & 392 \\
+ML-KEM-768 & 137 & 140 & 70 & 96 & 260 \\
+ML-KEM-1024 & 96 & 99 & 48 & 66 & 183 \\
+ML-DSA-44 & 50 & 52 & 35 & 36 & 110 \\
+ML-DSA-65 & 31 & 31 & 22 & 21 & 59 \\
+ML-DSA-87 & 21 & 22 & 14 & 15 & 44 \\
+\bottomrule
+\end{tabularx}
+\end{table}

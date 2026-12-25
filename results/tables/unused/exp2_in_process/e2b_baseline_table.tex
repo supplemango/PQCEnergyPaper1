@@ -1,0 +1,19 @@
+% e2_tables.py v20261022.1100 | 2026-12-12T23:11:56 | summary md5 3ea8250fce1d3994b27baa22943629e0 | python3 e2_tables.py /home/cameron/report-e2b-topup-merged/e2_summary.csv /home/cameron/tables-e2b-v2 --method library --tag e2b --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2b baseline power: the mean power of the NULL runs, with the external fan running and the CPU governor set to performance (where the platform has one). The clock was fixed at 2.6\,GHz on the PC and left at the board's default on the others. The range is over the conditions of one platform.}
+\label{tab:e2b_baseline}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Platform} & \textbf{Baseline (W)} & \textbf{Range over conditions (W)} & \textbf{Conditions} \\
+\midrule
+Pi~5 & 4.52 & 4.52--4.53 & 11 \\
+Pi-CM5 & 3.44 & 3.44--3.45 & 11 \\
+RISC-V & 3.34 & 3.10--3.54 & 11 \\
+PC (N97) & 5.45 & 5.45--5.46 & 11 \\
+Mac (M4) & 2.66 & 2.64--2.70 & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}

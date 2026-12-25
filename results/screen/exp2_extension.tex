@@ -1,0 +1,2203 @@
+% exp2_extension.tex
+% Exp 2 extension (X448 and the hybrids): the experimenter and Collector screen output of the sessions used in the paper.
+
+The in-process experiment extended with X448 and four hybrids (\texttt{--conditions conditions\_e2b\_ext.csv --subexp bext}). There are 5 conditions with 5 repeats of 600 s, 25 pairs per board. The Pi 5 and the Mac ran fewer repeats, as noted below.
+
+\section{Pi 5}
+\subsection{Session 20261209-174711-DUT-Pi5-E2B (4 repeats)}
+Collector 1 (192.168.55.200), 20 pairs. The experimenter ended with: Session complete 20/20 pairs 0 error(s) 7 h 47 min. Four repeats instead of five.
+
+Command as typed:
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 4
+\end{Verbatim}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+#Pi5 Normal Run (trying 4, will do the 5th later).
+cameron@DUT-Pi5:~$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library \
+  --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 4
+[sudo] password for cameron:
+E2 key generation (library)  DUT-Pi5   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+Method       : library (in-process libcrypto)
+Plan         : 20 pairs (40 runs), about 7 h 08 min, ETA 00:58
+Testbed cable connected and INTERNET cable / USB adapter DISCONNECTED? [y/n]: y
+  check: Collector reachable, internet not reachable
+Collector running and Monitored TC66 meter is in the power path of THIS board (DUT-Pi5)? [y/n]: y
+external FAN RUNNING (own supply)? [y/n]: y
+Environment  : clock left at the board's default
+Reference    : T_ref 27.1 C, thermal gate target 32.0 C
+Calibrating  : 10 s per condition, in-process
+[pair 1/20] X448MLKEM1024    LIVE   1045265 keys    599.716 s  ok  18:10:36
+[pair 1/20] X448MLKEM1024    NULL   1045265 keys    599.716 s  ok  18:10:36
+[pair 2/20] SecP256r1MLKEM768 LIVE   5548679 keys    597.011 s  ok  18:32:30
+[pair 2/20] SecP256r1MLKEM768 NULL   5548679 keys    597.011 s  ok  18:32:30
+[pair 3/20] X448             LIVE   1269634 keys    599.922 s  ok  18:55:09
+[pair 3/20] X448             NULL   1269634 keys    599.922 s  ok  18:55:09
+[pair 4/20] X25519MLKEM768   LIVE   5447055 keys    599.010 s  ok  19:17:53
+[pair 4/20] X25519MLKEM768   NULL   5447055 keys    599.010 s  ok  19:17:53
+[pair 5/20] SecP384r1MLKEM1024 LIVE    256722 keys    600.175 s  ok  19:40:54
+[pair 5/20] SecP384r1MLKEM1024 NULL    256722 keys    600.175 s  ok  19:40:54
+[pair 6/20] X448             LIVE   1269634 keys    599.990 s  ok  20:04:08
+[pair 6/20] X448             NULL   1269634 keys    599.990 s  ok  20:04:08
+[pair 7/20] X448MLKEM1024    LIVE   1045265 keys    599.990 s  ok  20:27:45
+[pair 7/20] X448MLKEM1024    NULL   1045265 keys    599.990 s  ok  20:27:45
+[pair 8/20] X25519MLKEM768   LIVE   5447055 keys    598.981 s  ok  20:50:55
+[pair 8/20] X25519MLKEM768   NULL   5447055 keys    598.981 s  ok  20:50:55
+[pair 9/20] SecP256r1MLKEM768 LIVE   5548679 keys    595.498 s  ok  21:13:37
+[pair 9/20] SecP256r1MLKEM768 NULL   5548679 keys    595.498 s  ok  21:13:37
+[pair 10/20] SecP384r1MLKEM1024 LIVE    256722 keys    600.144 s  ok  21:36:31
+[pair 10/20] SecP384r1MLKEM1024 NULL    256722 keys    600.144 s  ok  21:36:31
+[pair 11/20] X448MLKEM1024    LIVE   1045265 keys    599.957 s  ok  21:58:59
+[pair 11/20] X448MLKEM1024    NULL   1045265 keys    599.957 s  ok  21:58:59
+[pair 12/20] SecP256r1MLKEM768 LIVE   5548679 keys    596.889 s  ok  22:21:44
+[pair 12/20] SecP256r1MLKEM768 NULL   5548679 keys    596.889 s  ok  22:21:44
+[pair 13/20] X25519MLKEM768   LIVE   5447055 keys    599.170 s  ok  22:44:58
+[pair 13/20] X25519MLKEM768   NULL   5447055 keys    599.171 s  ok  22:44:58
+[pair 14/20] X448             LIVE   1269634 keys    599.971 s  ok  23:08:15
+[pair 14/20] X448             NULL   1269634 keys    599.971 s  ok  23:08:15
+[pair 15/20] SecP384r1MLKEM1024 LIVE    256722 keys    600.189 s  ok  23:32:04
+[pair 15/20] SecP384r1MLKEM1024 NULL    256722 keys    600.189 s  ok  23:32:04
+[pair 16/20] X25519MLKEM768   LIVE   5447055 keys    599.269 s  ok  23:55:54
+[pair 16/20] X25519MLKEM768   NULL   5447055 keys    599.269 s  ok  23:55:54
+[pair 17/20] X448             LIVE   1269634 keys    599.928 s  ok  00:20:25
+[pair 17/20] X448             NULL   1269634 keys    599.928 s  ok  00:20:25   gate_plateau
+[pair 18/20] X448MLKEM1024    LIVE   1045265 keys    600.011 s  ok  00:44:58
+[pair 18/20] X448MLKEM1024    NULL   1045265 keys    600.012 s  ok  00:44:58   gate_plateau
+[pair 19/20] SecP256r1MLKEM768 LIVE   5548679 keys    597.013 s  ok  01:09:49   gate_plateau
+[pair 19/20] SecP256r1MLKEM768 NULL   5548679 keys    597.014 s  ok  01:09:49
+[pair 20/20] SecP384r1MLKEM1024 LIVE    256722 keys    600.144 s  ok  01:34:35   gate_plateau
+[pair 20/20] SecP384r1MLKEM1024 NULL    256722 keys    600.144 s  ok  01:34:35   gate_plateau
+01:34:35 teardown: restored governor/fan/thermal policy/cpu clock and background jobs
+01:34:35 No errors.
+SESSION COMPLETE  20/20 pairs  0 error(s)  7 h 47 min   log: /home/cameron/E2/20261209-174711-DUT-Pi5-E2B/session.log
+cameron@DUT-Pi5:~$
+
+
+cameron@Collector:~$ python3 ~/pqc/collector/collector.py
+
+Collector v20261016.1410
+meter: TC66C on /dev/serial/by-id/usb-RuiDeng_TC66_USB_Type-C_Meter_TC66-if00  ok (3.33 W)
+listening: UDP 0.0.0.0:65432
+output: /home/cameron/E<n>  (created on the first GETREADY for each experiment)
+summary timeout 10 s
+Waiting for GETREADY (Ctrl+C to exit)...
+17:49:36 GETREADY  Exp2bext DUT-Pi5 0001 LIVE X448MLKEM1024 n1045265   meter ok (test reading 4.51 W)
+17:50:12 START     0001 LIVE
+18:00:11 STOP      0001 LIVE  n=1045265  599.716 s
+18:00:11 waiting on SUMMARY (10 s) ...
+18:00:13 SUMMARY   0001 LIVE  3200.4 J  599.716 s  status ok  flags -
+                    0.003062 J/key  (gross, includes the idle baseline)
+18:00:15 GETREADY  Exp2bext DUT-Pi5 0001 NULL X448MLKEM1024 n1045265   meter ok (test reading 4.72 W)
+18:00:35 START     0001 NULL
+18:10:34 STOP      0001 NULL  n=1045265  599.716 s
+18:10:34 waiting on SUMMARY (10 s) ...
+18:10:36 SUMMARY   0001 NULL  2703.6 J  599.716 s  status ok  flags -
+                    delta 0.0004753 J/key  (LIVE - NULL)
+18:10:53 GETREADY  Exp2bext DUT-Pi5 0002 LIVE SecP256r1MLKEM768 n5548679   meter ok (test reading 4.73 W)
+18:11:38 START     0002 LIVE
+18:21:35 STOP      0002 LIVE  n=5548679  597.011 s
+18:21:35 waiting on SUMMARY (10 s) ...
+18:21:37 SUMMARY   0002 LIVE  3211.2 J  597.011 s  status ok  flags -
+                    0.0005787 J/key  (gross, includes the idle baseline)
+18:21:58 GETREADY  Exp2bext DUT-Pi5 0002 NULL SecP256r1MLKEM768 n5548679   meter ok (test reading 4.51 W)
+18:22:31 START     0002 NULL
+18:32:29 STOP      0002 NULL  n=5548679  597.011 s
+18:32:29 waiting on SUMMARY (10 s) ...
+18:32:31 SUMMARY   0002 NULL  2692.8 J  597.011 s  status ok  flags -
+                    delta 9.343e-05 J/key  (LIVE - NULL)
+18:32:52 GETREADY  Exp2bext DUT-Pi5 0003 LIVE X448 n1269634   meter ok (test reading 4.51 W)
+18:33:38 START     0003 LIVE
+18:43:37 STOP      0003 LIVE  n=1269634  599.922 s
+18:43:37 waiting on SUMMARY (10 s) ...
+18:43:39 SUMMARY   0003 LIVE  3200.4 J  599.922 s  status ok  flags -
+                    0.002521 J/key  (gross, includes the idle baseline)
+18:44:02 GETREADY  Exp2bext DUT-Pi5 0003 NULL X448 n1269634   meter ok (test reading 4.50 W)
+18:45:07 START     0003 NULL
+18:55:07 STOP      0003 NULL  n=1269634  599.922 s
+18:55:07 waiting on SUMMARY (10 s) ...
+18:55:09 SUMMARY   0003 NULL  2703.6 J  599.922 s  status ok  flags -
+                    delta 0.0003913 J/key  (LIVE - NULL)
+18:55:32 GETREADY  Exp2bext DUT-Pi5 0004 LIVE X25519MLKEM768 n5447055   meter ok (test reading 4.50 W)
+18:56:38 START     0004 LIVE
+19:06:36 STOP      0004 LIVE  n=5447055  599.010 s
+19:06:36 waiting on SUMMARY (10 s) ...
+19:06:38 SUMMARY   0004 LIVE  3200.4 J  599.010 s  status ok  flags -
+                    0.0005875 J/key  (gross, includes the idle baseline)
+19:07:01 GETREADY  Exp2bext DUT-Pi5 0004 NULL X25519MLKEM768 n5447055   meter ok (test reading 4.51 W)
+19:07:52 START     0004 NULL
+19:17:52 STOP      0004 NULL  n=5447055  599.010 s
+19:17:52 waiting on SUMMARY (10 s) ...
+19:17:54 SUMMARY   0004 NULL  2696.4 J  599.010 s  status ok  flags -
+                    delta 9.253e-05 J/key  (LIVE - NULL)
+19:18:15 GETREADY  Exp2bext DUT-Pi5 0005 LIVE SecP384r1MLKEM1024 n256722   meter ok (test reading 4.50 W)
+19:19:22 START     0005 LIVE
+19:29:22 STOP      0005 LIVE  n=256722  600.175 s
+19:29:22 waiting on SUMMARY (10 s) ...
+19:29:24 SUMMARY   0005 LIVE  3135.6 J  600.175 s  status ok  flags -
+                    0.01221 J/key  (gross, includes the idle baseline)
+19:29:47 GETREADY  Exp2bext DUT-Pi5 0005 NULL SecP384r1MLKEM1024 n256722   meter ok (test reading 4.51 W)
+19:30:52 START     0005 NULL
+19:40:53 STOP      0005 NULL  n=256722  600.175 s
+19:40:53 waiting on SUMMARY (10 s) ...
+19:40:55 SUMMARY   0005 NULL  2703.6 J  600.175 s  status ok  flags -
+                    delta 0.001683 J/key  (LIVE - NULL)
+19:41:18 GETREADY  Exp2bext DUT-Pi5 0006 LIVE X448 n1269634   meter ok (test reading 4.49 W)
+19:42:39 START     0006 LIVE
+19:52:38 STOP      0006 LIVE  n=1269634  599.990 s
+19:52:38 waiting on SUMMARY (10 s) ...
+19:52:40 SUMMARY   0006 LIVE  3204.0 J  599.990 s  status ok  flags -
+                    0.002524 J/key  (gross, includes the idle baseline)
+19:53:03 GETREADY  Exp2bext DUT-Pi5 0006 NULL X448 n1269634   meter ok (test reading 4.51 W)
+19:54:06 START     0006 NULL
+20:04:07 STOP      0006 NULL  n=1269634  599.990 s
+20:04:07 waiting on SUMMARY (10 s) ...
+20:04:09 SUMMARY   0006 NULL  2703.6 J  599.990 s  status ok  flags -
+                    delta 0.0003941 J/key  (LIVE - NULL)
+20:04:30 GETREADY  Exp2bext DUT-Pi5 0007 LIVE X448MLKEM1024 n1045265   meter ok (test reading 4.62 W)
+20:05:55 START     0007 LIVE
+20:15:55 STOP      0007 LIVE  n=1045265  599.990 s
+20:15:55 waiting on SUMMARY (10 s) ...
+20:15:57 SUMMARY   0007 LIVE  3200.4 J  599.990 s  status ok  flags -
+                    0.003062 J/key  (gross, includes the idle baseline)
+20:16:18 GETREADY  Exp2bext DUT-Pi5 0007 NULL X448MLKEM1024 n1045265   meter ok (test reading 4.50 W)
+20:17:43 START     0007 NULL
+20:27:44 STOP      0007 NULL  n=1045265  599.990 s
+20:27:44 waiting on SUMMARY (10 s) ...
+20:27:46 SUMMARY   0007 NULL  2703.6 J  599.990 s  status ok  flags -
+                    delta 0.0004753 J/key  (LIVE - NULL)
+20:28:09 GETREADY  Exp2bext DUT-Pi5 0008 LIVE X25519MLKEM768 n5447055   meter ok (test reading 4.50 W)
+20:29:30 START     0008 LIVE
+20:39:29 STOP      0008 LIVE  n=5447055  598.981 s
+20:39:29 waiting on SUMMARY (10 s) ...
+20:39:31 SUMMARY   0008 LIVE  3200.4 J  598.981 s  status ok  flags -
+                    0.0005875 J/key  (gross, includes the idle baseline)
+20:39:52 GETREADY  Exp2bext DUT-Pi5 0008 NULL X25519MLKEM768 n5447055   meter ok (test reading 4.51 W)
+20:40:54 START     0008 NULL
+20:50:53 STOP      0008 NULL  n=5447055  598.981 s
+20:50:53 waiting on SUMMARY (10 s) ...
+20:50:55 SUMMARY   0008 NULL  2700.0 J  598.981 s  status ok  flags -
+                    delta 9.187e-05 J/key  (LIVE - NULL)
+20:51:28 GETREADY  Exp2bext DUT-Pi5 0009 LIVE SecP256r1MLKEM768 n5548679   meter ok (test reading 4.50 W)
+20:52:33 START     0009 LIVE
+21:02:28 STOP      0009 LIVE  n=5548679  595.498 s
+21:02:28 waiting on SUMMARY (10 s) ...
+21:02:30 SUMMARY   0009 LIVE  3196.8 J  595.498 s  status ok  flags -
+                    0.0005761 J/key  (gross, includes the idle baseline)
+21:02:51 GETREADY  Exp2bext DUT-Pi5 0009 NULL SecP256r1MLKEM768 n5548679   meter ok (test reading 4.51 W)
+21:03:40 START     0009 NULL
+21:13:35 STOP      0009 NULL  n=5548679  595.498 s
+21:13:35 waiting on SUMMARY (10 s) ...
+21:13:37 SUMMARY   0009 NULL  2689.2 J  595.498 s  status ok  flags -
+                    delta 9.148e-05 J/key  (LIVE - NULL)
+21:14:10 GETREADY  Exp2bext DUT-Pi5 0010 LIVE SecP384r1MLKEM1024 n256722   meter ok (test reading 4.50 W)
+21:15:20 START     0010 LIVE
+21:25:20 STOP      0010 LIVE  n=256722  600.144 s
+21:25:20 waiting on SUMMARY (10 s) ...
+21:25:22 SUMMARY   0010 LIVE  3135.6 J  600.144 s  status ok  flags -
+                    0.01221 J/key  (gross, includes the idle baseline)
+21:25:43 GETREADY  Exp2bext DUT-Pi5 0010 NULL SecP384r1MLKEM1024 n256722   meter ok (test reading 4.51 W)
+21:26:29 START     0010 NULL
+21:36:29 STOP      0010 NULL  n=256722  600.144 s
+21:36:29 waiting on SUMMARY (10 s) ...
+21:36:31 SUMMARY   0010 NULL  2707.2 J  600.144 s  status ok  flags -
+                    delta 0.001669 J/key  (LIVE - NULL)
+21:36:56 GETREADY  Exp2bext DUT-Pi5 0011 LIVE X448MLKEM1024 n1045265   meter ok (test reading 4.50 W)
+21:37:52 START     0011 LIVE
+21:47:51 STOP      0011 LIVE  n=1045265  599.957 s
+21:47:51 waiting on SUMMARY (10 s) ...
+21:47:53 SUMMARY   0011 LIVE  3200.4 J  599.957 s  status ok  flags -
+                    0.003062 J/key  (gross, includes the idle baseline)
+21:48:16 GETREADY  Exp2bext DUT-Pi5 0011 NULL X448MLKEM1024 n1045265   meter ok (test reading 4.51 W)
+21:48:57 START     0011 NULL
+21:58:58 STOP      0011 NULL  n=1045265  599.957 s
+21:58:58 waiting on SUMMARY (10 s) ...
+21:59:00 SUMMARY   0011 NULL  2707.2 J  599.957 s  status ok  flags -
+                    delta 0.0004718 J/key  (LIVE - NULL)
+21:59:21 GETREADY  Exp2bext DUT-Pi5 0012 LIVE SecP256r1MLKEM768 n5548679   meter ok (test reading 4.50 W)
+22:00:25 START     0012 LIVE
+22:10:22 STOP      0012 LIVE  n=5548679  596.889 s
+22:10:22 waiting on SUMMARY (10 s) ...
+22:10:24 SUMMARY   0012 LIVE  3207.6 J  596.889 s  status ok  flags -
+                    0.0005781 J/key  (gross, includes the idle baseline)
+22:10:45 GETREADY  Exp2bext DUT-Pi5 0012 NULL SecP256r1MLKEM768 n5548679   meter ok (test reading 4.51 W)
+22:11:45 START     0012 NULL
+22:21:42 STOP      0012 NULL  n=5548679  596.889 s
+22:21:42 waiting on SUMMARY (10 s) ...
+22:21:44 SUMMARY   0012 NULL  2685.6 J  596.889 s  status ok  flags -
+                    delta 9.408e-05 J/key  (LIVE - NULL)
+22:22:09 GETREADY  Exp2bext DUT-Pi5 0013 LIVE X25519MLKEM768 n5447055   meter ok (test reading 4.56 W)
+22:23:25 START     0013 LIVE
+22:33:24 STOP      0013 LIVE  n=5447055  599.170 s
+22:33:24 waiting on SUMMARY (10 s) ...
+22:33:26 SUMMARY   0013 LIVE  3196.8 J  599.170 s  status ok  flags -
+                    0.0005869 J/key  (gross, includes the idle baseline)
+22:33:47 GETREADY  Exp2bext DUT-Pi5 0013 NULL X25519MLKEM768 n5447055   meter ok (test reading 4.50 W)
+22:34:57 START     0013 NULL
+22:44:56 STOP      0013 NULL  n=5447055  599.171 s
+22:44:56 waiting on SUMMARY (10 s) ...
+22:44:58 SUMMARY   0013 NULL  2700.0 J  599.171 s  status ok  flags -
+                    delta 9.121e-05 J/key  (LIVE - NULL)
+22:45:21 GETREADY  Exp2bext DUT-Pi5 0014 LIVE X448 n1269634   meter ok (test reading 4.50 W)
+22:46:42 START     0014 LIVE
+22:56:42 STOP      0014 LIVE  n=1269634  599.971 s
+22:56:42 waiting on SUMMARY (10 s) ...
+22:56:44 SUMMARY   0014 LIVE  3200.4 J  599.971 s  status ok  flags -
+                    0.002521 J/key  (gross, includes the idle baseline)
+22:57:07 GETREADY  Exp2bext DUT-Pi5 0014 NULL X448 n1269634   meter ok (test reading 4.50 W)
+22:58:13 START     0014 NULL
+23:08:13 STOP      0014 NULL  n=1269634  599.971 s
+23:08:13 waiting on SUMMARY (10 s) ...
+23:08:15 SUMMARY   0014 NULL  2703.6 J  599.971 s  status ok  flags -
+                    delta 0.0003913 J/key  (LIVE - NULL)
+23:08:38 GETREADY  Exp2bext DUT-Pi5 0015 LIVE SecP384r1MLKEM1024 n256722   meter ok (test reading 4.50 W)
+23:10:05 START     0015 LIVE
+23:20:05 STOP      0015 LIVE  n=256722  600.189 s
+23:20:05 waiting on SUMMARY (10 s) ...
+23:20:07 SUMMARY   0015 LIVE  3135.6 J  600.189 s  status ok  flags -
+                    0.01221 J/key  (gross, includes the idle baseline)
+23:20:30 GETREADY  Exp2bext DUT-Pi5 0015 NULL SecP384r1MLKEM1024 n256722   meter ok (test reading 4.50 W)
+23:22:02 START     0015 NULL
+23:32:03 STOP      0015 NULL  n=256722  600.189 s
+23:32:03 waiting on SUMMARY (10 s) ...
+23:32:05 SUMMARY   0015 NULL  2703.6 J  600.189 s  status ok  flags -
+                    delta 0.001683 J/key  (LIVE - NULL)
+23:32:26 GETREADY  Exp2bext DUT-Pi5 0016 LIVE X25519MLKEM768 n5447055   meter ok (test reading 4.50 W)
+23:33:50 START     0016 LIVE
+23:43:49 STOP      0016 LIVE  n=5447055  599.269 s
+23:43:49 waiting on SUMMARY (10 s) ...
+23:43:51 SUMMARY   0016 LIVE  3200.4 J  599.269 s  status ok  flags -
+                    0.0005875 J/key  (gross, includes the idle baseline)
+23:44:16 GETREADY  Exp2bext DUT-Pi5 0016 NULL X25519MLKEM768 n5447055   meter ok (test reading 4.50 W)
+23:45:52 START     0016 NULL
+23:55:52 STOP      0016 NULL  n=5447055  599.269 s
+23:55:52 waiting on SUMMARY (10 s) ...
+23:55:54 SUMMARY   0016 NULL  2696.4 J  599.269 s  status ok  flags -
+                    delta 9.253e-05 J/key  (LIVE - NULL)
+23:56:17 GETREADY  Exp2bext DUT-Pi5 0017 LIVE X448 n1269634   meter ok (test reading 4.49 W)
+23:58:14 START     0017 LIVE
+00:08:13 STOP      0017 LIVE  n=1269634  599.928 s
+00:08:13 waiting on SUMMARY (10 s) ...
+00:08:15 SUMMARY   0017 LIVE  3200.4 J  599.928 s  status ok  flags -
+                    0.002521 J/key  (gross, includes the idle baseline)
+00:08:39 GETREADY  Exp2bext DUT-Pi5 0017 NULL X448 n1269634   meter ok (test reading 4.50 W)
+00:10:23 START     0017 NULL
+00:20:23 STOP      0017 NULL  n=1269634  599.928 s
+00:20:23 waiting on SUMMARY (10 s) ...
+00:20:25 SUMMARY   0017 NULL  2700.0 J  599.928 s  status ok  flags gate_plateau
+                    delta 0.0003941 J/key  (LIVE - NULL)
+00:20:51 GETREADY  Exp2bext DUT-Pi5 0018 LIVE X448MLKEM1024 n1045265   meter ok (test reading 4.64 W)
+00:22:50 START     0018 LIVE
+00:32:50 STOP      0018 LIVE  n=1045265  600.011 s
+00:32:50 waiting on SUMMARY (10 s) ...
+00:32:52 SUMMARY   0018 LIVE  3196.8 J  600.011 s  status ok  flags -
+                    0.003058 J/key  (gross, includes the idle baseline)
+00:33:13 GETREADY  Exp2bext DUT-Pi5 0018 NULL X448MLKEM1024 n1045265   meter ok (test reading 4.50 W)
+00:34:56 START     0018 NULL
+00:44:57 STOP      0018 NULL  n=1045265  600.012 s
+00:44:57 waiting on SUMMARY (10 s) ...
+00:44:59 SUMMARY   0018 NULL  2700.0 J  600.012 s  status ok  flags gate_plateau
+                    delta 0.0004753 J/key  (LIVE - NULL)
+00:45:20 GETREADY  Exp2bext DUT-Pi5 0019 LIVE SecP256r1MLKEM768 n5548679   meter ok (test reading 4.49 W)
+00:47:18 START     0019 LIVE
+00:57:14 STOP      0019 LIVE  n=5548679  597.013 s
+00:57:14 waiting on SUMMARY (10 s) ...
+00:57:16 SUMMARY   0019 LIVE  3207.6 J  597.013 s  status ok  flags gate_plateau
+                    0.0005781 J/key  (gross, includes the idle baseline)
+00:57:49 GETREADY  Exp2bext DUT-Pi5 0019 NULL SecP256r1MLKEM768 n5548679   meter ok (test reading 4.50 W)
+00:59:50 START     0019 NULL
+01:09:48 STOP      0019 NULL  n=5548679  597.014 s
+01:09:48 waiting on SUMMARY (10 s) ...
+01:09:50 SUMMARY   0019 NULL  2685.6 J  597.014 s  status ok  flags -
+                    delta 9.408e-05 J/key  (LIVE - NULL)
+01:10:23 GETREADY  Exp2bext DUT-Pi5 0020 LIVE SecP384r1MLKEM1024 n256722   meter ok (test reading 4.49 W)
+01:12:15 START     0020 LIVE
+01:22:15 STOP      0020 LIVE  n=256722  600.144 s
+01:22:15 waiting on SUMMARY (10 s) ...
+01:22:17 SUMMARY   0020 LIVE  3121.2 J  600.144 s  status ok  flags gate_plateau
+                    0.01216 J/key  (gross, includes the idle baseline)
+01:22:40 GETREADY  Exp2bext DUT-Pi5 0020 NULL SecP384r1MLKEM1024 n256722   meter ok (test reading 4.57 W)
+01:24:33 START     0020 NULL
+01:34:33 STOP      0020 NULL  n=256722  600.144 s
+01:34:33 waiting on SUMMARY (10 s) ...
+01:34:35 SUMMARY   0020 NULL  2696.4 J  600.144 s  status ok  flags gate_plateau
+                    delta 0.001655 J/key  (LIVE - NULL)
+^C
+Collector stopped: 40 rows written this session, 5 flagged
+
+Session 20261209-174711-DUT-Pi5-E2B
+Exp     #  Platform  Algorithm           Role     Keys  Joules  Seconds  Status  Flags         File
+2bext   1  DUT-Pi5   X448MLKEM1024       LIVE  1045265  3200.4    599.7  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0001-LIVE_X448MLKEM1024-n1045265.csv
+2bext   1  DUT-Pi5   X448MLKEM1024       NULL  1045265  2703.6    599.7  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0001-NULL_X448MLKEM1024-n1045265.csv
+                                         delta 496.8 J   0.0004753 J/key   0.83 W
+2bext   2  DUT-Pi5   SecP256r1MLKEM768   LIVE  5548679  3211.2    597.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0002-LIVE_SecP256r1MLKEM768-n5548679.csv
+2bext   2  DUT-Pi5   SecP256r1MLKEM768   NULL  5548679  2692.8    597.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0002-NULL_SecP256r1MLKEM768-n5548679.csv
+                                         delta 518.4 J   9.343e-05 J/key   0.87 W
+2bext   3  DUT-Pi5   X448                LIVE  1269634  3200.4    599.9  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0003-LIVE_X448-n1269634.csv
+2bext   3  DUT-Pi5   X448                NULL  1269634  2703.6    599.9  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0003-NULL_X448-n1269634.csv
+                                         delta 496.8 J   0.0003913 J/key   0.83 W
+2bext   4  DUT-Pi5   X25519MLKEM768      LIVE  5447055  3200.4    599.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0004-LIVE_X25519MLKEM768-n5447055.csv
+2bext   4  DUT-Pi5   X25519MLKEM768      NULL  5447055  2696.4    599.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0004-NULL_X25519MLKEM768-n5447055.csv
+                                         delta 504.0 J   9.253e-05 J/key   0.84 W
+2bext   5  DUT-Pi5   SecP384r1MLKEM1024  LIVE   256722  3135.6    600.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0005-LIVE_SecP384r1MLKEM1024-n256722.csv
+2bext   5  DUT-Pi5   SecP384r1MLKEM1024  NULL   256722  2703.6    600.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0005-NULL_SecP384r1MLKEM1024-n256722.csv
+                                         delta 432.0 J   0.001683 J/key   0.72 W
+2bext   6  DUT-Pi5   X448                LIVE  1269634  3204.0    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0006-LIVE_X448-n1269634.csv
+2bext   6  DUT-Pi5   X448                NULL  1269634  2703.6    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0006-NULL_X448-n1269634.csv
+                                         delta 500.4 J   0.0003941 J/key   0.83 W
+2bext   7  DUT-Pi5   X448MLKEM1024       LIVE  1045265  3200.4    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0007-LIVE_X448MLKEM1024-n1045265.csv
+2bext   7  DUT-Pi5   X448MLKEM1024       NULL  1045265  2703.6    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0007-NULL_X448MLKEM1024-n1045265.csv
+                                         delta 496.8 J   0.0004753 J/key   0.83 W
+2bext   8  DUT-Pi5   X25519MLKEM768      LIVE  5447055  3200.4    599.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0008-LIVE_X25519MLKEM768-n5447055.csv
+2bext   8  DUT-Pi5   X25519MLKEM768      NULL  5447055  2700.0    599.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0008-NULL_X25519MLKEM768-n5447055.csv
+                                         delta 500.4 J   9.187e-05 J/key   0.84 W
+2bext   9  DUT-Pi5   SecP256r1MLKEM768   LIVE  5548679  3196.8    595.5  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0009-LIVE_SecP256r1MLKEM768-n5548679.csv
+2bext   9  DUT-Pi5   SecP256r1MLKEM768   NULL  5548679  2689.2    595.5  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0009-NULL_SecP256r1MLKEM768-n5548679.csv
+                                         delta 507.6 J   9.148e-05 J/key   0.85 W
+2bext  10  DUT-Pi5   SecP384r1MLKEM1024  LIVE   256722  3135.6    600.1  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0010-LIVE_SecP384r1MLKEM1024-n256722.csv
+2bext  10  DUT-Pi5   SecP384r1MLKEM1024  NULL   256722  2707.2    600.1  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0010-NULL_SecP384r1MLKEM1024-n256722.csv
+                                         delta 428.4 J   0.001669 J/key   0.71 W
+2bext  11  DUT-Pi5   X448MLKEM1024       LIVE  1045265  3200.4    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0011-LIVE_X448MLKEM1024-n1045265.csv
+2bext  11  DUT-Pi5   X448MLKEM1024       NULL  1045265  2707.2    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0011-NULL_X448MLKEM1024-n1045265.csv
+                                         delta 493.2 J   0.0004718 J/key   0.82 W
+2bext  12  DUT-Pi5   SecP256r1MLKEM768   LIVE  5548679  3207.6    596.9  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0012-LIVE_SecP256r1MLKEM768-n5548679.csv
+2bext  12  DUT-Pi5   SecP256r1MLKEM768   NULL  5548679  2685.6    596.9  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0012-NULL_SecP256r1MLKEM768-n5548679.csv
+                                         delta 522.0 J   9.408e-05 J/key   0.87 W
+2bext  13  DUT-Pi5   X25519MLKEM768      LIVE  5447055  3196.8    599.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0013-LIVE_X25519MLKEM768-n5447055.csv
+2bext  13  DUT-Pi5   X25519MLKEM768      NULL  5447055  2700.0    599.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0013-NULL_X25519MLKEM768-n5447055.csv
+                                         delta 496.8 J   9.121e-05 J/key   0.83 W
+2bext  14  DUT-Pi5   X448                LIVE  1269634  3200.4    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0014-LIVE_X448-n1269634.csv
+2bext  14  DUT-Pi5   X448                NULL  1269634  2703.6    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0014-NULL_X448-n1269634.csv
+                                         delta 496.8 J   0.0003913 J/key   0.83 W
+2bext  15  DUT-Pi5   SecP384r1MLKEM1024  LIVE   256722  3135.6    600.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0015-LIVE_SecP384r1MLKEM1024-n256722.csv
+2bext  15  DUT-Pi5   SecP384r1MLKEM1024  NULL   256722  2703.6    600.2  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0015-NULL_SecP384r1MLKEM1024-n256722.csv
+                                         delta 432.0 J   0.001683 J/key   0.72 W
+2bext  16  DUT-Pi5   X25519MLKEM768      LIVE  5447055  3200.4    599.3  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0016-LIVE_X25519MLKEM768-n5447055.csv
+2bext  16  DUT-Pi5   X25519MLKEM768      NULL  5447055  2696.4    599.3  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0016-NULL_X25519MLKEM768-n5447055.csv
+                                         delta 504.0 J   9.253e-05 J/key   0.84 W
+2bext  17  DUT-Pi5   X448                LIVE  1269634  3200.4    599.9  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0017-LIVE_X448-n1269634.csv
+2bext  17  DUT-Pi5   X448                NULL  1269634  2700.0    599.9  ok      gate_plateau  20261209-174711-DUT-Pi5-E2B-Exp2bext-0017-NULL_X448-n1269634.csv
+                                         delta 500.4 J   0.0003941 J/key   0.83 W
+2bext  18  DUT-Pi5   X448MLKEM1024       LIVE  1045265  3196.8    600.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0018-LIVE_X448MLKEM1024-n1045265.csv
+2bext  18  DUT-Pi5   X448MLKEM1024       NULL  1045265  2700.0    600.0  ok      gate_plateau  20261209-174711-DUT-Pi5-E2B-Exp2bext-0018-NULL_X448MLKEM1024-n1045265.csv
+                                         delta 496.8 J   0.0004753 J/key   0.83 W
+2bext  19  DUT-Pi5   SecP256r1MLKEM768   LIVE  5548679  3207.6    597.0  ok      gate_plateau  20261209-174711-DUT-Pi5-E2B-Exp2bext-0019-LIVE_SecP256r1MLKEM768-n5548679.csv
+2bext  19  DUT-Pi5   SecP256r1MLKEM768   NULL  5548679  2685.6    597.0  ok                    20261209-174711-DUT-Pi5-E2B-Exp2bext-0019-NULL_SecP256r1MLKEM768-n5548679.csv
+                                         delta 522.0 J   9.408e-05 J/key   0.87 W
+2bext  20  DUT-Pi5   SecP384r1MLKEM1024  LIVE   256722  3121.2    600.1  ok      gate_plateau  20261209-174711-DUT-Pi5-E2B-Exp2bext-0020-LIVE_SecP384r1MLKEM1024-n256722.csv
+2bext  20  DUT-Pi5   SecP384r1MLKEM1024  NULL   256722  2696.4    600.1  ok      gate_plateau  20261209-174711-DUT-Pi5-E2B-Exp2bext-0020-NULL_SecP384r1MLKEM1024-n256722.csv
+                                         delta 424.8 J   0.001655 J/key   0.71 W
+cameron@Collector:~$
+\end{Verbatim}
+
+\section{Pi CM5}
+\subsection{Session 20261210-133943-DUT-CM5-E2B (5 repeats)}
+Collector 2 (192.168.55.201), 25 pairs. The experimenter ended with: Session complete 25/25 pairs 0 error(s) 10 h 01 min.
+
+Command as typed:
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --collector 192.168.55.201
+\end{Verbatim}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+cameron@DUT-CM5:~/pqc$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --collector 192.168.55.201
+E2 key generation (library)  DUT-CM5   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+Method       : library (in-process libcrypto)
+Plan         : 25 pairs (50 runs), about 8 h 54 min, ETA 22:37
+Testbed cable connected and INTERNET cable / USB adapter DISCONNECTED? [y/n]: y
+  check: Collector reachable, internet not reachable
+Collector running and Monitored TC66 meter is in the power path of THIS board (DUT-CM5)? [y/n]: y
+external FAN RUNNING (own supply)? [y/n]: y
+Environment  : clock left at the board's default
+Reference    : T_ref 24.3 C, thermal gate target 29.3 C
+Calibrating  : 10 s per condition, in-process
+13:42:56 sync_clock: timesyncd: error +8.848 ms before, +6.453 ms after (limit 5.0 ms), stratum 10, 61.4 s, ok=False [still +6.5 ms off after 60 s; restarted systemd-timesyncd.service x2]; daemon stopped until teardown
+[pair 1/25] X448             LIVE   1237089 keys    599.545 s  ok  14:05:12   CLOCKSYNC_FAILED
+[pair 1/25] X448             NULL   1237089 keys    599.545 s  ok  14:05:12
+[pair 2/25] SecP384r1MLKEM1024 LIVE    256913 keys    599.861 s  ok  14:28:12
+[pair 2/25] SecP384r1MLKEM1024 NULL    256913 keys    599.861 s  ok  14:28:12
+[pair 3/25] SecP256r1MLKEM768 LIVE   5588672 keys    596.885 s  ok  14:51:03
+[pair 3/25] SecP256r1MLKEM768 NULL   5588672 keys    596.885 s  ok  14:51:03
+[pair 4/25] X25519MLKEM768   LIVE   5466094 keys    599.131 s  ok  15:13:53
+[pair 4/25] X25519MLKEM768   NULL   5466094 keys    599.131 s  ok  15:13:53
+[pair 5/25] X448MLKEM1024    LIVE   1070212 keys    599.945 s  ok  15:37:06
+[pair 5/25] X448MLKEM1024    NULL   1070212 keys    599.945 s  ok  15:37:06
+[pair 6/25] SecP256r1MLKEM768 LIVE   5588672 keys    597.193 s  ok  16:00:27
+[pair 6/25] SecP256r1MLKEM768 NULL   5588672 keys    597.193 s  ok  16:00:27
+[pair 7/25] X448             LIVE   1237089 keys    600.033 s  ok  16:23:40
+[pair 7/25] X448             NULL   1237089 keys    600.033 s  ok  16:23:40
+[pair 8/25] SecP384r1MLKEM1024 LIVE    256913 keys    600.139 s  ok  16:47:02
+[pair 8/25] SecP384r1MLKEM1024 NULL    256913 keys    600.139 s  ok  16:47:02
+[pair 9/25] X448MLKEM1024    LIVE   1070212 keys    599.983 s  ok  17:10:16
+[pair 9/25] X448MLKEM1024    NULL   1070212 keys    599.983 s  ok  17:10:16
+[pair 10/25] X25519MLKEM768   LIVE   5466094 keys    599.208 s  ok  17:34:05
+[pair 10/25] X25519MLKEM768   NULL   5466094 keys    599.208 s  ok  17:34:05
+[pair 11/25] SecP384r1MLKEM1024 LIVE    256913 keys    600.169 s  ok  17:58:39
+[pair 11/25] SecP384r1MLKEM1024 NULL    256913 keys    600.169 s  ok  17:58:39   gate_plateau
+[pair 12/25] X448             LIVE   1237089 keys    600.006 s  ok  18:23:13
+[pair 12/25] X448             NULL   1237089 keys    600.006 s  ok  18:23:13
+[pair 13/25] X25519MLKEM768   LIVE   5466094 keys    598.757 s  ok  18:47:26   gate_plateau
+[pair 13/25] X25519MLKEM768   NULL   5466094 keys    598.758 s  ok  18:47:26
+[pair 14/25] SecP256r1MLKEM768 LIVE   5588672 keys    597.737 s  ok  19:11:43
+[pair 14/25] SecP256r1MLKEM768 NULL   5588672 keys    597.738 s  ok  19:11:43
+[pair 15/25] X448MLKEM1024    LIVE   1070212 keys    599.998 s  ok  19:35:59
+[pair 15/25] X448MLKEM1024    NULL   1070212 keys    599.998 s  ok  19:35:59   gate_plateau
+[pair 16/25] X448MLKEM1024    LIVE   1070212 keys    600.012 s  ok  20:00:47   gate_plateau
+[pair 16/25] X448MLKEM1024    NULL   1070212 keys    600.012 s  ok  20:00:47   gate_plateau
+[pair 17/25] X25519MLKEM768   LIVE   5466094 keys    599.007 s  ok  20:25:07   gate_plateau
+[pair 17/25] X25519MLKEM768   NULL   5466094 keys    599.007 s  ok  20:25:07
+[pair 18/25] SecP256r1MLKEM768 LIVE   5588672 keys    597.675 s  ok  20:49:32
+[pair 18/25] SecP256r1MLKEM768 NULL   5588672 keys    597.675 s  ok  20:49:32   gate_plateau
+[pair 19/25] X448             LIVE   1237089 keys    599.980 s  ok  21:13:55
+[pair 19/25] X448             NULL   1237089 keys    599.980 s  ok  21:13:55
+[pair 20/25] SecP384r1MLKEM1024 LIVE    256913 keys    600.208 s  ok  21:38:17
+[pair 20/25] SecP384r1MLKEM1024 NULL    256913 keys    600.208 s  ok  21:38:17
+[pair 21/25] SecP384r1MLKEM1024 LIVE    256913 keys    600.206 s  ok  22:02:23
+[pair 21/25] SecP384r1MLKEM1024 NULL    256913 keys    600.206 s  ok  22:02:23
+[pair 22/25] X448MLKEM1024    LIVE   1070212 keys    599.988 s  ok  22:26:46   gate_plateau
+[pair 22/25] X448MLKEM1024    NULL   1070212 keys    599.988 s  ok  22:26:46   gate_plateau
+[pair 23/25] X448             LIVE   1237089 keys    599.757 s  ok  22:50:55   gate_plateau
+[pair 23/25] X448             NULL   1237089 keys    599.757 s  ok  22:50:55
+[pair 24/25] X25519MLKEM768   LIVE   5466094 keys    599.134 s  ok  23:15:44   gate_plateau
+[pair 24/25] X25519MLKEM768   NULL   5466094 keys    599.135 s  ok  23:15:44   gate_plateau
+[pair 25/25] SecP256r1MLKEM768 LIVE   5588672 keys    598.204 s  ok  23:40:45   gate_plateau
+[pair 25/25] SecP256r1MLKEM768 NULL   5588672 keys    598.204 s  ok  23:40:45   gate_plateau
+23:40:45 teardown: restored governor/fan/thermal policy/cpu clock and background jobs
+23:40:45 No errors.
+SESSION COMPLETE  25/25 pairs  0 error(s)  10 h 01 min   log: /home/cameron/E2/20261210-133943-DUT-CM5-E2B/session.log
+cameron@DUT-CM5:~/pqc$
+
+
+cameron@Collector2:~$ python3 ~/pqc/collector/collector.py
+
+Collector v20261016.1410
+meter: TC66C on /dev/serial/by-id/usb-RuiDeng_TC66_USB_Type-C_Meter_TC66-if00  ok (2.76 W)
+listening: UDP 0.0.0.0:65432
+output: /home/cameron/E<n>  (created on the first GETREADY for each experiment)
+summary timeout 10 s
+Waiting for GETREADY (Ctrl+C to exit)...
+13:42:56 GETREADY  Exp2bext DUT-CM5 0001 LIVE X448 n1237089   meter ok (test reading 3.42 W)
+13:44:01 START     0001 LIVE
+13:54:00 STOP      0001 LIVE  n=1237089  599.545 s
+13:54:00 waiting on SUMMARY (10 s) ...
+13:54:02 SUMMARY   0001 LIVE  2491.2 J  599.545 s  status ok  flags clocksync_failed
+                    0.002014 J/key  (gross, includes the idle baseline)
+13:54:23 GETREADY  Exp2bext DUT-CM5 0001 NULL X448 n1237089   meter ok (test reading 3.42 W)
+13:55:11 START     0001 NULL
+14:05:10 STOP      0001 NULL  n=1237089  599.545 s
+14:05:10 waiting on SUMMARY (10 s) ...
+14:05:12 SUMMARY   0001 NULL  2041.2 J  599.545 s  status ok  flags -
+                    delta 0.0003638 J/key  (LIVE - NULL)
+14:05:22 GETREADY  Exp2bext DUT-CM5 0002 LIVE SecP384r1MLKEM1024 n256913   meter ok (test reading 3.42 W)
+14:06:35 START     0002 LIVE
+14:16:34 STOP      0002 LIVE  n=256913  599.861 s
+14:16:34 waiting on SUMMARY (10 s) ...
+14:16:36 SUMMARY   0002 LIVE  2437.2 J  599.861 s  status ok  flags -
+                    0.009486 J/key  (gross, includes the idle baseline)
+14:17:04 GETREADY  Exp2bext DUT-CM5 0002 NULL SecP384r1MLKEM1024 n256913   meter ok (test reading 3.42 W)
+14:18:10 START     0002 NULL
+14:28:10 STOP      0002 NULL  n=256913  599.861 s
+14:28:10 waiting on SUMMARY (10 s) ...
+14:28:12 SUMMARY   0002 NULL  2044.8 J  599.861 s  status ok  flags -
+                    delta 0.001527 J/key  (LIVE - NULL)
+14:28:34 GETREADY  Exp2bext DUT-CM5 0003 LIVE SecP256r1MLKEM768 n5588672   meter ok (test reading 3.41 W)
+14:29:45 START     0003 LIVE
+14:39:41 STOP      0003 LIVE  n=5588672  596.885 s
+14:39:41 waiting on SUMMARY (10 s) ...
+14:39:43 SUMMARY   0003 LIVE  2505.6 J  596.885 s  status ok  flags -
+                    0.0004483 J/key  (gross, includes the idle baseline)
+14:40:09 GETREADY  Exp2bext DUT-CM5 0003 NULL SecP256r1MLKEM768 n5588672   meter ok (test reading 3.42 W)
+14:41:04 START     0003 NULL
+14:51:02 STOP      0003 NULL  n=5588672  596.885 s
+14:51:02 waiting on SUMMARY (10 s) ...
+14:51:04 SUMMARY   0003 NULL  2034.0 J  596.885 s  status ok  flags -
+                    delta 8.438e-05 J/key  (LIVE - NULL)
+14:51:24 GETREADY  Exp2bext DUT-CM5 0004 LIVE X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+14:52:38 START     0004 LIVE
+15:02:37 STOP      0004 LIVE  n=5466094  599.131 s
+15:02:37 waiting on SUMMARY (10 s) ...
+15:02:39 SUMMARY   0004 LIVE  2498.4 J  599.131 s  status ok  flags -
+                    0.0004571 J/key  (gross, includes the idle baseline)
+15:03:01 GETREADY  Exp2bext DUT-CM5 0004 NULL X25519MLKEM768 n5466094   meter ok (test reading 3.42 W)
+15:03:52 START     0004 NULL
+15:13:51 STOP      0004 NULL  n=5466094  599.131 s
+15:13:51 waiting on SUMMARY (10 s) ...
+15:13:53 SUMMARY   0004 NULL  2041.2 J  599.131 s  status ok  flags -
+                    delta 8.364e-05 J/key  (LIVE - NULL)
+15:14:16 GETREADY  Exp2bext DUT-CM5 0005 LIVE X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+15:15:28 START     0005 LIVE
+15:25:28 STOP      0005 LIVE  n=1070212  599.945 s
+15:25:28 waiting on SUMMARY (10 s) ...
+15:25:30 SUMMARY   0005 LIVE  2498.4 J  599.945 s  status ok  flags -
+                    0.002334 J/key  (gross, includes the idle baseline)
+15:25:58 GETREADY  Exp2bext DUT-CM5 0005 NULL X448MLKEM1024 n1070212   meter ok (test reading 3.42 W)
+15:27:04 START     0005 NULL
+15:37:05 STOP      0005 NULL  n=1070212  599.945 s
+15:37:05 waiting on SUMMARY (10 s) ...
+15:37:07 SUMMARY   0005 NULL  2044.8 J  599.945 s  status ok  flags -
+                    delta 0.0004238 J/key  (LIVE - NULL)
+15:37:29 GETREADY  Exp2bext DUT-CM5 0006 LIVE SecP256r1MLKEM768 n5588672   meter ok (test reading 3.70 W)
+15:38:46 START     0006 LIVE
+15:48:43 STOP      0006 LIVE  n=5588672  597.193 s
+15:48:43 waiting on SUMMARY (10 s) ...
+15:48:45 SUMMARY   0006 LIVE  2505.6 J  597.193 s  status ok  flags -
+                    0.0004483 J/key  (gross, includes the idle baseline)
+15:49:09 GETREADY  Exp2bext DUT-CM5 0006 NULL SecP256r1MLKEM768 n5588672   meter ok (test reading 3.42 W)
+15:50:28 START     0006 NULL
+16:00:26 STOP      0006 NULL  n=5588672  597.193 s
+16:00:26 waiting on SUMMARY (10 s) ...
+16:00:28 SUMMARY   0006 NULL  2034.0 J  597.193 s  status ok  flags -
+                    delta 8.438e-05 J/key  (LIVE - NULL)
+16:00:50 GETREADY  Exp2bext DUT-CM5 0007 LIVE X448 n1237089   meter ok (test reading 3.41 W)
+16:02:02 START     0007 LIVE
+16:12:02 STOP      0007 LIVE  n=1237089  600.033 s
+16:12:02 waiting on SUMMARY (10 s) ...
+16:12:04 SUMMARY   0007 LIVE  2494.8 J  600.033 s  status ok  flags -
+                    0.002017 J/key  (gross, includes the idle baseline)
+16:12:28 GETREADY  Exp2bext DUT-CM5 0007 NULL X448 n1237089   meter ok (test reading 3.42 W)
+16:13:38 START     0007 NULL
+16:23:39 STOP      0007 NULL  n=1237089  600.033 s
+16:23:39 waiting on SUMMARY (10 s) ...
+16:23:41 SUMMARY   0007 NULL  2044.8 J  600.033 s  status ok  flags -
+                    delta 0.0003638 J/key  (LIVE - NULL)
+16:24:03 GETREADY  Exp2bext DUT-CM5 0008 LIVE SecP384r1MLKEM1024 n256913   meter ok (test reading 3.41 W)
+16:25:21 START     0008 LIVE
+16:35:21 STOP      0008 LIVE  n=256913  600.139 s
+16:35:21 waiting on SUMMARY (10 s) ...
+16:35:23 SUMMARY   0008 LIVE  2430.0 J  600.139 s  status ok  flags -
+                    0.009458 J/key  (gross, includes the idle baseline)
+16:35:47 GETREADY  Exp2bext DUT-CM5 0008 NULL SecP384r1MLKEM1024 n256913   meter ok (test reading 3.42 W)
+16:37:00 START     0008 NULL
+16:47:01 STOP      0008 NULL  n=256913  600.139 s
+16:47:01 waiting on SUMMARY (10 s) ...
+16:47:03 SUMMARY   0008 NULL  2044.8 J  600.139 s  status ok  flags -
+                    delta 0.001499 J/key  (LIVE - NULL)
+16:47:25 GETREADY  Exp2bext DUT-CM5 0009 LIVE X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+16:48:36 START     0009 LIVE
+16:58:35 STOP      0009 LIVE  n=1070212  599.983 s
+16:58:35 waiting on SUMMARY (10 s) ...
+16:58:37 SUMMARY   0009 LIVE  2502.0 J  599.983 s  status ok  flags -
+                    0.002338 J/key  (gross, includes the idle baseline)
+16:59:01 GETREADY  Exp2bext DUT-CM5 0009 NULL X448MLKEM1024 n1070212   meter ok (test reading 3.42 W)
+17:00:14 START     0009 NULL
+17:10:15 STOP      0009 NULL  n=1070212  599.983 s
+17:10:15 waiting on SUMMARY (10 s) ...
+17:10:17 SUMMARY   0009 NULL  2044.8 J  599.983 s  status ok  flags -
+                    delta 0.0004272 J/key  (LIVE - NULL)
+17:10:37 GETREADY  Exp2bext DUT-CM5 0010 LIVE X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+17:12:02 START     0010 LIVE
+17:22:01 STOP      0010 LIVE  n=5466094  599.208 s
+17:22:01 waiting on SUMMARY (10 s) ...
+17:22:03 SUMMARY   0010 LIVE  2498.4 J  599.208 s  status ok  flags -
+                    0.0004571 J/key  (gross, includes the idle baseline)
+17:22:25 GETREADY  Exp2bext DUT-CM5 0010 NULL X25519MLKEM768 n5466094   meter ok (test reading 3.59 W)
+17:24:04 START     0010 NULL
+17:34:03 STOP      0010 NULL  n=5466094  599.208 s
+17:34:03 waiting on SUMMARY (10 s) ...
+17:34:05 SUMMARY   0010 NULL  2041.2 J  599.208 s  status ok  flags -
+                    delta 8.364e-05 J/key  (LIVE - NULL)
+17:34:28 GETREADY  Exp2bext DUT-CM5 0011 LIVE SecP384r1MLKEM1024 n256913   meter ok (test reading 3.41 W)
+17:36:32 START     0011 LIVE
+17:46:32 STOP      0011 LIVE  n=256913  600.169 s
+17:46:32 waiting on SUMMARY (10 s) ...
+17:46:34 SUMMARY   0011 LIVE  2433.6 J  600.169 s  status ok  flags -
+                    0.009472 J/key  (gross, includes the idle baseline)
+17:46:58 GETREADY  Exp2bext DUT-CM5 0011 NULL SecP384r1MLKEM1024 n256913   meter ok (test reading 3.41 W)
+17:48:37 START     0011 NULL
+17:58:38 STOP      0011 NULL  n=256913  600.169 s
+17:58:38 waiting on SUMMARY (10 s) ...
+17:58:40 SUMMARY   0011 NULL  2041.2 J  600.169 s  status ok  flags gate_plateau
+                    delta 0.001527 J/key  (LIVE - NULL)
+17:59:02 GETREADY  Exp2bext DUT-CM5 0012 LIVE X448 n1237089   meter ok (test reading 3.54 W)
+18:01:08 START     0012 LIVE
+18:11:08 STOP      0012 LIVE  n=1237089  600.006 s
+18:11:08 waiting on SUMMARY (10 s) ...
+18:11:10 SUMMARY   0012 LIVE  2491.2 J  600.006 s  status ok  flags -
+                    0.002014 J/key  (gross, includes the idle baseline)
+18:11:34 GETREADY  Exp2bext DUT-CM5 0012 NULL X448 n1237089   meter ok (test reading 3.41 W)
+18:13:11 START     0012 NULL
+18:23:11 STOP      0012 NULL  n=1237089  600.006 s
+18:23:11 waiting on SUMMARY (10 s) ...
+18:23:13 SUMMARY   0012 NULL  2041.2 J  600.006 s  status ok  flags -
+                    delta 0.0003638 J/key  (LIVE - NULL)
+18:23:36 GETREADY  Exp2bext DUT-CM5 0013 LIVE X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+18:25:24 START     0013 LIVE
+18:35:23 STOP      0013 LIVE  n=5466094  598.757 s
+18:35:23 waiting on SUMMARY (10 s) ...
+18:35:25 SUMMARY   0013 LIVE  2498.4 J  598.757 s  status ok  flags gate_plateau
+                    0.0004571 J/key  (gross, includes the idle baseline)
+18:36:00 GETREADY  Exp2bext DUT-CM5 0013 NULL X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+18:37:26 START     0013 NULL
+18:47:25 STOP      0013 NULL  n=5466094  598.758 s
+18:47:25 waiting on SUMMARY (10 s) ...
+18:47:27 SUMMARY   0013 NULL  2044.8 J  598.758 s  status ok  flags -
+                    delta 8.298e-05 J/key  (LIVE - NULL)
+18:47:47 GETREADY  Exp2bext DUT-CM5 0014 LIVE SecP256r1MLKEM768 n5588672   meter ok (test reading 3.52 W)
+18:49:48 START     0014 LIVE
+18:59:46 STOP      0014 LIVE  n=5588672  597.737 s
+18:59:46 waiting on SUMMARY (10 s) ...
+18:59:48 SUMMARY   0014 LIVE  2509.2 J  597.737 s  status ok  flags -
+                    0.000449 J/key  (gross, includes the idle baseline)
+19:00:10 GETREADY  Exp2bext DUT-CM5 0014 NULL SecP256r1MLKEM768 n5588672   meter ok (test reading 3.41 W)
+19:01:43 START     0014 NULL
+19:11:41 STOP      0014 NULL  n=5588672  597.738 s
+19:11:41 waiting on SUMMARY (10 s) ...
+19:11:43 SUMMARY   0014 NULL  2037.6 J  597.738 s  status ok  flags -
+                    delta 8.438e-05 J/key  (LIVE - NULL)
+19:12:08 GETREADY  Exp2bext DUT-CM5 0015 LIVE X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+19:13:56 START     0015 LIVE
+19:23:56 STOP      0015 LIVE  n=1070212  599.998 s
+19:23:56 waiting on SUMMARY (10 s) ...
+19:23:58 SUMMARY   0015 LIVE  2498.4 J  599.998 s  status ok  flags -
+                    0.002334 J/key  (gross, includes the idle baseline)
+19:24:20 GETREADY  Exp2bext DUT-CM5 0015 NULL X448MLKEM1024 n1070212   meter ok (test reading 3.42 W)
+19:25:57 START     0015 NULL
+19:35:57 STOP      0015 NULL  n=1070212  599.998 s
+19:35:57 waiting on SUMMARY (10 s) ...
+19:35:59 SUMMARY   0015 NULL  2044.8 J  599.998 s  status ok  flags gate_plateau
+                    delta 0.0004238 J/key  (LIVE - NULL)
+19:36:21 GETREADY  Exp2bext DUT-CM5 0016 LIVE X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+19:38:28 START     0016 LIVE
+19:48:28 STOP      0016 LIVE  n=1070212  600.012 s
+19:48:28 waiting on SUMMARY (10 s) ...
+19:48:30 SUMMARY   0016 LIVE  2498.4 J  600.012 s  status ok  flags gate_plateau
+                    0.002334 J/key  (gross, includes the idle baseline)
+19:48:54 GETREADY  Exp2bext DUT-CM5 0016 NULL X448MLKEM1024 n1070212   meter ok (test reading 3.69 W)
+19:50:46 START     0016 NULL
+20:00:46 STOP      0016 NULL  n=1070212  600.012 s
+20:00:46 waiting on SUMMARY (10 s) ...
+20:00:48 SUMMARY   0016 NULL  2041.2 J  600.012 s  status ok  flags gate_plateau
+                    delta 0.0004272 J/key  (LIVE - NULL)
+20:01:10 GETREADY  Exp2bext DUT-CM5 0017 LIVE X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+20:03:02 START     0017 LIVE
+20:13:01 STOP      0017 LIVE  n=5466094  599.007 s
+20:13:01 waiting on SUMMARY (10 s) ...
+20:13:03 SUMMARY   0017 LIVE  2487.6 J  599.007 s  status ok  flags gate_plateau
+                    0.0004551 J/key  (gross, includes the idle baseline)
+20:13:27 GETREADY  Exp2bext DUT-CM5 0017 NULL X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+20:15:06 START     0017 NULL
+20:25:06 STOP      0017 NULL  n=5466094  599.007 s
+20:25:06 waiting on SUMMARY (10 s) ...
+20:25:08 SUMMARY   0017 NULL  2041.2 J  599.007 s  status ok  flags -
+                    delta 8.167e-05 J/key  (LIVE - NULL)
+20:25:28 GETREADY  Exp2bext DUT-CM5 0018 LIVE SecP256r1MLKEM768 n5588672   meter ok (test reading 3.47 W)
+20:27:32 START     0018 LIVE
+20:37:29 STOP      0018 LIVE  n=5588672  597.675 s
+20:37:29 waiting on SUMMARY (10 s) ...
+20:37:31 SUMMARY   0018 LIVE  2505.6 J  597.675 s  status ok  flags -
+                    0.0004483 J/key  (gross, includes the idle baseline)
+20:37:55 GETREADY  Exp2bext DUT-CM5 0018 NULL SecP256r1MLKEM768 n5588672   meter ok (test reading 3.42 W)
+20:39:33 START     0018 NULL
+20:49:31 STOP      0018 NULL  n=5588672  597.675 s
+20:49:31 waiting on SUMMARY (10 s) ...
+20:49:33 SUMMARY   0018 NULL  2037.6 J  597.675 s  status ok  flags gate_plateau
+                    delta 8.374e-05 J/key  (LIVE - NULL)
+20:49:55 GETREADY  Exp2bext DUT-CM5 0019 LIVE X448 n1237089   meter ok (test reading 3.41 W)
+20:51:39 START     0019 LIVE
+21:01:39 STOP      0019 LIVE  n=1237089  599.980 s
+21:01:39 waiting on SUMMARY (10 s) ...
+21:01:41 SUMMARY   0019 LIVE  2491.2 J  599.980 s  status ok  flags -
+                    0.002014 J/key  (gross, includes the idle baseline)
+21:02:06 GETREADY  Exp2bext DUT-CM5 0019 NULL X448 n1237089   meter ok (test reading 3.41 W)
+21:03:53 START     0019 NULL
+21:13:53 STOP      0019 NULL  n=1237089  599.980 s
+21:13:53 waiting on SUMMARY (10 s) ...
+21:13:55 SUMMARY   0019 NULL  2044.8 J  599.980 s  status ok  flags -
+                    delta 0.0003608 J/key  (LIVE - NULL)
+21:14:16 GETREADY  Exp2bext DUT-CM5 0020 LIVE SecP384r1MLKEM1024 n256913   meter ok (test reading 3.64 W)
+21:16:04 START     0020 LIVE
+21:26:04 STOP      0020 LIVE  n=256913  600.208 s
+21:26:04 waiting on SUMMARY (10 s) ...
+21:26:06 SUMMARY   0020 LIVE  2433.6 J  600.208 s  status ok  flags -
+                    0.009472 J/key  (gross, includes the idle baseline)
+21:26:42 GETREADY  Exp2bext DUT-CM5 0020 NULL SecP384r1MLKEM1024 n256913   meter ok (test reading 3.41 W)
+21:28:14 START     0020 NULL
+21:38:15 STOP      0020 NULL  n=256913  600.208 s
+21:38:15 waiting on SUMMARY (10 s) ...
+21:38:17 SUMMARY   0020 NULL  2044.8 J  600.208 s  status ok  flags -
+                    delta 0.001513 J/key  (LIVE - NULL)
+21:38:39 GETREADY  Exp2bext DUT-CM5 0021 LIVE SecP384r1MLKEM1024 n256913   meter ok (test reading 3.41 W)
+21:40:20 START     0021 LIVE
+21:50:20 STOP      0021 LIVE  n=256913  600.206 s
+21:50:20 waiting on SUMMARY (10 s) ...
+21:50:22 SUMMARY   0021 LIVE  2433.6 J  600.206 s  status ok  flags -
+                    0.009472 J/key  (gross, includes the idle baseline)
+21:50:46 GETREADY  Exp2bext DUT-CM5 0021 NULL SecP384r1MLKEM1024 n256913   meter ok (test reading 3.42 W)
+21:52:20 START     0021 NULL
+22:02:21 STOP      0021 NULL  n=256913  600.206 s
+22:02:21 waiting on SUMMARY (10 s) ...
+22:02:23 SUMMARY   0021 NULL  2044.8 J  600.206 s  status ok  flags -
+                    delta 0.001513 J/key  (LIVE - NULL)
+22:02:45 GETREADY  Exp2bext DUT-CM5 0022 LIVE X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+22:04:43 START     0022 LIVE
+22:14:43 STOP      0022 LIVE  n=1070212  599.988 s
+22:14:43 waiting on SUMMARY (10 s) ...
+22:14:45 SUMMARY   0022 LIVE  2494.8 J  599.988 s  status ok  flags gate_plateau
+                    0.002331 J/key  (gross, includes the idle baseline)
+22:15:10 GETREADY  Exp2bext DUT-CM5 0022 NULL X448MLKEM1024 n1070212   meter ok (test reading 3.41 W)
+22:16:44 START     0022 NULL
+22:26:44 STOP      0022 NULL  n=1070212  599.988 s
+22:26:44 waiting on SUMMARY (10 s) ...
+22:26:46 SUMMARY   0022 NULL  2041.2 J  599.988 s  status ok  flags gate_plateau
+                    delta 0.0004238 J/key  (LIVE - NULL)
+22:27:07 GETREADY  Exp2bext DUT-CM5 0023 LIVE X448 n1237089   meter ok (test reading 3.41 W)
+22:28:54 START     0023 LIVE
+22:38:54 STOP      0023 LIVE  n=1237089  599.757 s
+22:38:54 waiting on SUMMARY (10 s) ...
+22:38:56 SUMMARY   0023 LIVE  2484.0 J  599.757 s  status ok  flags gate_plateau
+                    0.002008 J/key  (gross, includes the idle baseline)
+22:39:24 GETREADY  Exp2bext DUT-CM5 0023 NULL X448 n1237089   meter ok (test reading 3.41 W)
+22:40:53 START     0023 NULL
+22:50:53 STOP      0023 NULL  n=1237089  599.757 s
+22:50:53 waiting on SUMMARY (10 s) ...
+22:50:55 SUMMARY   0023 NULL  2041.2 J  599.757 s  status ok  flags -
+                    delta 0.0003579 J/key  (LIVE - NULL)
+22:51:19 GETREADY  Exp2bext DUT-CM5 0024 LIVE X25519MLKEM768 n5466094   meter ok (test reading 3.51 W)
+22:53:24 START     0024 LIVE
+23:03:23 STOP      0024 LIVE  n=5466094  599.134 s
+23:03:23 waiting on SUMMARY (10 s) ...
+23:03:25 SUMMARY   0024 LIVE  2491.2 J  599.134 s  status ok  flags gate_plateau
+                    0.0004558 J/key  (gross, includes the idle baseline)
+23:03:49 GETREADY  Exp2bext DUT-CM5 0024 NULL X25519MLKEM768 n5466094   meter ok (test reading 3.41 W)
+23:05:43 START     0024 NULL
+23:15:43 STOP      0024 NULL  n=5466094  599.135 s
+23:15:43 waiting on SUMMARY (10 s) ...
+23:15:45 SUMMARY   0024 NULL  2034.0 J  599.135 s  status ok  flags gate_plateau
+                    delta 8.364e-05 J/key  (LIVE - NULL)
+23:16:07 GETREADY  Exp2bext DUT-CM5 0025 LIVE SecP256r1MLKEM768 n5588672   meter ok (test reading 3.56 W)
+23:18:12 START     0025 LIVE
+23:28:10 STOP      0025 LIVE  n=5588672  598.204 s
+23:28:10 waiting on SUMMARY (10 s) ...
+23:28:12 SUMMARY   0025 LIVE  2512.8 J  598.204 s  status ok  flags gate_plateau
+                    0.0004496 J/key  (gross, includes the idle baseline)
+23:28:53 GETREADY  Exp2bext DUT-CM5 0025 NULL SecP256r1MLKEM768 n5588672   meter ok (test reading 3.40 W)
+23:30:44 START     0025 NULL
+23:40:43 STOP      0025 NULL  n=5588672  598.204 s
+23:40:43 waiting on SUMMARY (10 s) ...
+23:40:45 SUMMARY   0025 NULL  2034.0 J  598.204 s  status ok  flags gate_plateau
+                    delta 8.567e-05 J/key  (LIVE - NULL)
+^C
+Collector stopped: 50 rows written this session, 15 flagged
+
+Session 20261210-133943-DUT-CM5-E2B
+Exp     #  Platform  Algorithm           Role     Keys  Joules  Seconds  Status  Flags             File
+2bext   1  DUT-CM5   X448                LIVE  1237089  2491.2    599.5  ok      clocksync_failed  20261210-133943-DUT-CM5-E2B-Exp2bext-0001-LIVE_X448-n1237089.csv
+2bext   1  DUT-CM5   X448                NULL  1237089  2041.2    599.5  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0001-NULL_X448-n1237089.csv
+                                         delta 450.0 J   0.0003638 J/key   0.75 W
+2bext   2  DUT-CM5   SecP384r1MLKEM1024  LIVE   256913  2437.2    599.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0002-LIVE_SecP384r1MLKEM1024-n256913.csv
+2bext   2  DUT-CM5   SecP384r1MLKEM1024  NULL   256913  2044.8    599.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0002-NULL_SecP384r1MLKEM1024-n256913.csv
+                                         delta 392.4 J   0.001527 J/key   0.65 W
+2bext   3  DUT-CM5   SecP256r1MLKEM768   LIVE  5588672  2505.6    596.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0003-LIVE_SecP256r1MLKEM768-n5588672.csv
+2bext   3  DUT-CM5   SecP256r1MLKEM768   NULL  5588672  2034.0    596.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0003-NULL_SecP256r1MLKEM768-n5588672.csv
+                                         delta 471.6 J   8.438e-05 J/key   0.79 W
+2bext   4  DUT-CM5   X25519MLKEM768      LIVE  5466094  2498.4    599.1  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0004-LIVE_X25519MLKEM768-n5466094.csv
+2bext   4  DUT-CM5   X25519MLKEM768      NULL  5466094  2041.2    599.1  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0004-NULL_X25519MLKEM768-n5466094.csv
+                                         delta 457.2 J   8.364e-05 J/key   0.76 W
+2bext   5  DUT-CM5   X448MLKEM1024       LIVE  1070212  2498.4    599.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0005-LIVE_X448MLKEM1024-n1070212.csv
+2bext   5  DUT-CM5   X448MLKEM1024       NULL  1070212  2044.8    599.9  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0005-NULL_X448MLKEM1024-n1070212.csv
+                                         delta 453.6 J   0.0004238 J/key   0.76 W
+2bext   6  DUT-CM5   SecP256r1MLKEM768   LIVE  5588672  2505.6    597.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0006-LIVE_SecP256r1MLKEM768-n5588672.csv
+2bext   6  DUT-CM5   SecP256r1MLKEM768   NULL  5588672  2034.0    597.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0006-NULL_SecP256r1MLKEM768-n5588672.csv
+                                         delta 471.6 J   8.438e-05 J/key   0.79 W
+2bext   7  DUT-CM5   X448                LIVE  1237089  2494.8    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0007-LIVE_X448-n1237089.csv
+2bext   7  DUT-CM5   X448                NULL  1237089  2044.8    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0007-NULL_X448-n1237089.csv
+                                         delta 450.0 J   0.0003638 J/key   0.75 W
+2bext   8  DUT-CM5   SecP384r1MLKEM1024  LIVE   256913  2430.0    600.1  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0008-LIVE_SecP384r1MLKEM1024-n256913.csv
+2bext   8  DUT-CM5   SecP384r1MLKEM1024  NULL   256913  2044.8    600.1  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0008-NULL_SecP384r1MLKEM1024-n256913.csv
+                                         delta 385.2 J   0.001499 J/key   0.64 W
+2bext   9  DUT-CM5   X448MLKEM1024       LIVE  1070212  2502.0    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0009-LIVE_X448MLKEM1024-n1070212.csv
+2bext   9  DUT-CM5   X448MLKEM1024       NULL  1070212  2044.8    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0009-NULL_X448MLKEM1024-n1070212.csv
+                                         delta 457.2 J   0.0004272 J/key   0.76 W
+2bext  10  DUT-CM5   X25519MLKEM768      LIVE  5466094  2498.4    599.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0010-LIVE_X25519MLKEM768-n5466094.csv
+2bext  10  DUT-CM5   X25519MLKEM768      NULL  5466094  2041.2    599.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0010-NULL_X25519MLKEM768-n5466094.csv
+                                         delta 457.2 J   8.364e-05 J/key   0.76 W
+2bext  11  DUT-CM5   SecP384r1MLKEM1024  LIVE   256913  2433.6    600.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0011-LIVE_SecP384r1MLKEM1024-n256913.csv
+2bext  11  DUT-CM5   SecP384r1MLKEM1024  NULL   256913  2041.2    600.2  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0011-NULL_SecP384r1MLKEM1024-n256913.csv
+                                         delta 392.4 J   0.001527 J/key   0.65 W
+2bext  12  DUT-CM5   X448                LIVE  1237089  2491.2    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0012-LIVE_X448-n1237089.csv
+2bext  12  DUT-CM5   X448                NULL  1237089  2041.2    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0012-NULL_X448-n1237089.csv
+                                         delta 450.0 J   0.0003638 J/key   0.75 W
+2bext  13  DUT-CM5   X25519MLKEM768      LIVE  5466094  2498.4    598.8  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0013-LIVE_X25519MLKEM768-n5466094.csv
+2bext  13  DUT-CM5   X25519MLKEM768      NULL  5466094  2044.8    598.8  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0013-NULL_X25519MLKEM768-n5466094.csv
+                                         delta 453.6 J   8.298e-05 J/key   0.76 W
+2bext  14  DUT-CM5   SecP256r1MLKEM768   LIVE  5588672  2509.2    597.7  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0014-LIVE_SecP256r1MLKEM768-n5588672.csv
+2bext  14  DUT-CM5   SecP256r1MLKEM768   NULL  5588672  2037.6    597.7  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0014-NULL_SecP256r1MLKEM768-n5588672.csv
+                                         delta 471.6 J   8.438e-05 J/key   0.79 W
+2bext  15  DUT-CM5   X448MLKEM1024       LIVE  1070212  2498.4    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0015-LIVE_X448MLKEM1024-n1070212.csv
+2bext  15  DUT-CM5   X448MLKEM1024       NULL  1070212  2044.8    600.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0015-NULL_X448MLKEM1024-n1070212.csv
+                                         delta 453.6 J   0.0004238 J/key   0.76 W
+2bext  16  DUT-CM5   X448MLKEM1024       LIVE  1070212  2498.4    600.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0016-LIVE_X448MLKEM1024-n1070212.csv
+2bext  16  DUT-CM5   X448MLKEM1024       NULL  1070212  2041.2    600.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0016-NULL_X448MLKEM1024-n1070212.csv
+                                         delta 457.2 J   0.0004272 J/key   0.76 W
+2bext  17  DUT-CM5   X25519MLKEM768      LIVE  5466094  2487.6    599.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0017-LIVE_X25519MLKEM768-n5466094.csv
+2bext  17  DUT-CM5   X25519MLKEM768      NULL  5466094  2041.2    599.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0017-NULL_X25519MLKEM768-n5466094.csv
+                                         delta 446.4 J   8.167e-05 J/key   0.75 W
+2bext  18  DUT-CM5   SecP256r1MLKEM768   LIVE  5588672  2505.6    597.7  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0018-LIVE_SecP256r1MLKEM768-n5588672.csv
+2bext  18  DUT-CM5   SecP256r1MLKEM768   NULL  5588672  2037.6    597.7  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0018-NULL_SecP256r1MLKEM768-n5588672.csv
+                                         delta 468.0 J   8.374e-05 J/key   0.78 W
+2bext  19  DUT-CM5   X448                LIVE  1237089  2491.2    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0019-LIVE_X448-n1237089.csv
+2bext  19  DUT-CM5   X448                NULL  1237089  2044.8    600.0  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0019-NULL_X448-n1237089.csv
+                                         delta 446.4 J   0.0003608 J/key   0.74 W
+2bext  20  DUT-CM5   SecP384r1MLKEM1024  LIVE   256913  2433.6    600.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0020-LIVE_SecP384r1MLKEM1024-n256913.csv
+2bext  20  DUT-CM5   SecP384r1MLKEM1024  NULL   256913  2044.8    600.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0020-NULL_SecP384r1MLKEM1024-n256913.csv
+                                         delta 388.8 J   0.001513 J/key   0.65 W
+2bext  21  DUT-CM5   SecP384r1MLKEM1024  LIVE   256913  2433.6    600.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0021-LIVE_SecP384r1MLKEM1024-n256913.csv
+2bext  21  DUT-CM5   SecP384r1MLKEM1024  NULL   256913  2044.8    600.2  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0021-NULL_SecP384r1MLKEM1024-n256913.csv
+                                         delta 388.8 J   0.001513 J/key   0.65 W
+2bext  22  DUT-CM5   X448MLKEM1024       LIVE  1070212  2494.8    600.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0022-LIVE_X448MLKEM1024-n1070212.csv
+2bext  22  DUT-CM5   X448MLKEM1024       NULL  1070212  2041.2    600.0  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0022-NULL_X448MLKEM1024-n1070212.csv
+                                         delta 453.6 J   0.0004238 J/key   0.76 W
+2bext  23  DUT-CM5   X448                LIVE  1237089  2484.0    599.8  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0023-LIVE_X448-n1237089.csv
+2bext  23  DUT-CM5   X448                NULL  1237089  2041.2    599.8  ok                        20261210-133943-DUT-CM5-E2B-Exp2bext-0023-NULL_X448-n1237089.csv
+                                         delta 442.8 J   0.0003579 J/key   0.74 W
+2bext  24  DUT-CM5   X25519MLKEM768      LIVE  5466094  2491.2    599.1  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0024-LIVE_X25519MLKEM768-n5466094.csv
+2bext  24  DUT-CM5   X25519MLKEM768      NULL  5466094  2034.0    599.1  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0024-NULL_X25519MLKEM768-n5466094.csv
+                                         delta 457.2 J   8.364e-05 J/key   0.76 W
+2bext  25  DUT-CM5   SecP256r1MLKEM768   LIVE  5588672  2512.8    598.2  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0025-LIVE_SecP256r1MLKEM768-n5588672.csv
+2bext  25  DUT-CM5   SecP256r1MLKEM768   NULL  5588672  2034.0    598.2  ok      gate_plateau      20261210-133943-DUT-CM5-E2B-Exp2bext-0025-NULL_SecP256r1MLKEM768-n5588672.csv
+                                         delta 478.8 J   8.567e-05 J/key   0.80 W
+cameron@Collector2:~$
+\end{Verbatim}
+
+\section{RISC-V}
+\subsection{Session 20261210-015511-DUT-RISCV-E2B (5 repeats)}
+Collector 1 (192.168.55.200), 25 pairs. The experimenter ended with: Session complete 25/25 pairs 0 error(s) 8 h 38 min.
+
+Command as typed:
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5
+\end{Verbatim}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+#RiscV Normal Run (5 in a row), no smoke - it'll be ok.
+cameron@DUT-RISCV:~/pqc$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library \
+  --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --plan
+[sudo] password for cameron:
+E2 key generation (library)  DUT-RISCV   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+method library; conditions /home/cameron/pqc/E2/conditions_e2b_ext.csv (5)
+seed 1571312787; 25 pairs (50 runs) of about 600 s; shuffled in blocks; groups: all
+The number of keys per run is set at the start of a real session by a 10 s in-process rate measurement per condition.
+estimated total 8 h 54 min (about 21 min per pair), would end about 10:48
+cameron@DUT-RISCV:~/pqc$
+cameron@DUT-RISCV:~/pqc$
+cameron@DUT-RISCV:~/pqc$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library \
+  --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5
+E2 key generation (library)  DUT-RISCV   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+Method       : library (in-process libcrypto)
+Plan         : 25 pairs (50 runs), about 8 h 54 min, ETA 10:52
+Testbed cable connected and INTERNET cable / USB adapter DISCONNECTED? [y/n]: y
+  check: Collector reachable, internet not reachable
+Collector running and Monitored TC66 meter is in the power path of THIS board (DUT-RISCV)? [y/n]: y
+external FAN RUNNING (own supply)? [y/n]: y
+Environment  : clock left at the board's default
+Reference    : T_ref 28.0 C, thermal gate target 33.0 C
+Calibrating  : 10 s per condition, in-process
+[pair 1/25] SecP384r1MLKEM1024 LIVE     58646 keys    601.669 s  ok  02:17:44
+[pair 1/25] SecP384r1MLKEM1024 NULL     58646 keys    601.669 s  ok  02:17:44
+[pair 2/25] X448             LIVE    404087 keys    599.096 s  ok  02:38:12
+[pair 2/25] X448             NULL    404087 keys    599.096 s  ok  02:38:12
+[pair 3/25] X25519MLKEM768   LIVE    744140 keys    600.698 s  ok  02:58:44
+[pair 3/25] X25519MLKEM768   NULL    744140 keys    600.698 s  ok  02:58:44
+[pair 4/25] X448MLKEM1024    LIVE    274101 keys    600.051 s  ok  03:19:14
+[pair 4/25] X448MLKEM1024    NULL    274101 keys    600.051 s  ok  03:19:14
+[pair 5/25] SecP256r1MLKEM768 LIVE    116246 keys    615.684 s  ok  03:40:15
+[pair 5/25] SecP256r1MLKEM768 NULL    116246 keys    615.685 s  ok  03:40:15
+[pair 6/25] X448             LIVE    404087 keys    599.201 s  ok  04:00:43
+[pair 6/25] X448             NULL    404087 keys    599.201 s  ok  04:00:43
+[pair 7/25] X25519MLKEM768   LIVE    744140 keys    598.688 s  ok  04:21:11
+[pair 7/25] X25519MLKEM768   NULL    744140 keys    598.688 s  ok  04:21:11
+[pair 8/25] X448MLKEM1024    LIVE    274101 keys    600.138 s  ok  04:41:41
+[pair 8/25] X448MLKEM1024    NULL    274101 keys    600.138 s  ok  04:41:41
+[pair 9/25] SecP384r1MLKEM1024 LIVE     58646 keys    606.859 s  ok  05:02:29
+[pair 9/25] SecP384r1MLKEM1024 NULL     58646 keys    606.859 s  ok  05:02:29
+[pair 10/25] SecP256r1MLKEM768 LIVE    116246 keys    615.957 s  ok  05:23:31
+[pair 10/25] SecP256r1MLKEM768 NULL    116246 keys    615.957 s  ok  05:23:31
+[pair 11/25] SecP384r1MLKEM1024 LIVE     58646 keys    605.975 s  ok  05:44:13
+[pair 11/25] SecP384r1MLKEM1024 NULL     58646 keys    605.976 s  ok  05:44:13
+[pair 12/25] X448             LIVE    404087 keys    599.387 s  ok  06:04:41
+[pair 12/25] X448             NULL    404087 keys    599.387 s  ok  06:04:41
+[pair 13/25] X25519MLKEM768   LIVE    744140 keys    598.872 s  ok  06:25:09
+[pair 13/25] X25519MLKEM768   NULL    744140 keys    598.872 s  ok  06:25:09
+[pair 14/25] SecP256r1MLKEM768 LIVE    116246 keys    615.112 s  ok  06:46:09
+[pair 14/25] SecP256r1MLKEM768 NULL    116246 keys    615.112 s  ok  06:46:09
+[pair 15/25] X448MLKEM1024    LIVE    274101 keys    599.974 s  ok  07:06:39
+[pair 15/25] X448MLKEM1024    NULL    274101 keys    599.974 s  ok  07:06:39
+[pair 16/25] SecP256r1MLKEM768 LIVE    116246 keys    616.977 s  ok  07:27:43
+[pair 16/25] SecP256r1MLKEM768 NULL    116246 keys    616.978 s  ok  07:27:43
+[pair 17/25] SecP384r1MLKEM1024 LIVE     58646 keys    609.336 s  ok  07:48:36
+[pair 17/25] SecP384r1MLKEM1024 NULL     58646 keys    609.336 s  ok  07:48:36
+[pair 18/25] X25519MLKEM768   LIVE    744140 keys    600.580 s  ok  08:09:07
+[pair 18/25] X25519MLKEM768   NULL    744140 keys    600.580 s  ok  08:09:07
+[pair 19/25] X448             LIVE    404087 keys    599.567 s  ok  08:29:36
+[pair 19/25] X448             NULL    404087 keys    599.567 s  ok  08:29:36
+[pair 20/25] X448MLKEM1024    LIVE    274101 keys    601.679 s  ok  08:50:10
+[pair 20/25] X448MLKEM1024    NULL    274101 keys    601.679 s  ok  08:50:10
+[pair 21/25] SecP256r1MLKEM768 LIVE    116246 keys    618.010 s  ok  09:11:16
+[pair 21/25] SecP256r1MLKEM768 NULL    116246 keys    618.010 s  ok  09:11:16
+[pair 22/25] X448MLKEM1024    LIVE    274101 keys    599.616 s  ok  09:31:45
+[pair 22/25] X448MLKEM1024    NULL    274101 keys    599.616 s  ok  09:31:45
+[pair 23/25] SecP384r1MLKEM1024 LIVE     58646 keys    609.931 s  ok  09:52:35
+[pair 23/25] SecP384r1MLKEM1024 NULL     58646 keys    609.931 s  ok  09:52:35
+[pair 24/25] X448             LIVE    404087 keys    599.645 s  ok  10:13:05
+[pair 24/25] X448             NULL    404087 keys    599.645 s  ok  10:13:05
+[pair 25/25] X25519MLKEM768   LIVE    744140 keys    600.272 s  ok  10:33:35
+[pair 25/25] X25519MLKEM768   NULL    744140 keys    600.272 s  ok  10:33:35
+10:33:36 teardown: restored governor/fan/thermal policy/cpu clock and background jobs
+10:33:36 No errors.
+SESSION COMPLETE  25/25 pairs  0 error(s)  8 h 38 min   log: /home/cameron/E2/20261210-015511-DUT-RISCV-E2B/session.log
+cameron@DUT-RISCV:~/pqc$
+
+cameron@Collector:~$ python3 ~/pqc/collector/collector.py
+
+Collector v20261016.1410
+meter: TC66C on /dev/serial/by-id/usb-RuiDeng_TC66_USB_Type-C_Meter_TC66-if00  ok (3.16 W)
+listening: UDP 0.0.0.0:65432
+output: /home/cameron/E<n>  (created on the first GETREADY for each experiment)
+summary timeout 10 s
+Waiting for GETREADY (Ctrl+C to exit)...
+01:57:13 GETREADY  Exp2bext DUT-RISCV 0001 LIVE SecP384r1MLKEM1024 n58646   meter ok (test reading 3.15 W)
+01:57:24 START     0001 LIVE
+02:07:25 STOP      0001 LIVE  n=58646  601.669 s
+02:07:25 waiting on SUMMARY (10 s) ...
+02:07:27 SUMMARY   0001 LIVE  2127.6 J  601.669 s  status ok  flags -
+                    0.03628 J/key  (gross, includes the idle baseline)
+02:07:30 GETREADY  Exp2bext DUT-RISCV 0001 NULL SecP384r1MLKEM1024 n58646   meter ok (test reading 3.16 W)
+02:07:40 START     0001 NULL
+02:17:42 STOP      0001 NULL  n=58646  601.669 s
+02:17:42 waiting on SUMMARY (10 s) ...
+02:17:44 SUMMARY   0001 NULL  1893.6 J  601.669 s  status ok  flags -
+                    delta 0.00399 J/key  (LIVE - NULL)
+02:17:46 GETREADY  Exp2bext DUT-RISCV 0002 LIVE X448 n404087   meter ok (test reading 3.17 W)
+02:17:57 START     0002 LIVE
+02:27:56 STOP      0002 LIVE  n=404087  599.096 s
+02:27:56 waiting on SUMMARY (10 s) ...
+02:27:58 SUMMARY   0002 LIVE  2106.0 J  599.096 s  status ok  flags -
+                    0.005212 J/key  (gross, includes the idle baseline)
+02:28:01 GETREADY  Exp2bext DUT-RISCV 0002 NULL X448 n404087   meter ok (test reading 3.15 W)
+02:28:11 START     0002 NULL
+02:38:10 STOP      0002 NULL  n=404087  599.096 s
+02:38:10 waiting on SUMMARY (10 s) ...
+02:38:12 SUMMARY   0002 NULL  1879.2 J  599.096 s  status ok  flags -
+                    delta 0.0005613 J/key  (LIVE - NULL)
+02:38:15 GETREADY  Exp2bext DUT-RISCV 0003 LIVE X25519MLKEM768 n744140   meter ok (test reading 3.44 W)
+02:38:25 START     0003 LIVE
+02:48:26 STOP      0003 LIVE  n=744140  600.698 s
+02:48:26 waiting on SUMMARY (10 s) ...
+02:48:28 SUMMARY   0003 LIVE  2091.6 J  600.698 s  status ok  flags -
+                    0.002811 J/key  (gross, includes the idle baseline)
+02:48:30 GETREADY  Exp2bext DUT-RISCV 0003 NULL X25519MLKEM768 n744140   meter ok (test reading 3.21 W)
+02:48:41 START     0003 NULL
+02:58:42 STOP      0003 NULL  n=744140  600.698 s
+02:58:42 waiting on SUMMARY (10 s) ...
+02:58:44 SUMMARY   0003 NULL  1886.4 J  600.698 s  status ok  flags -
+                    delta 0.0002758 J/key  (LIVE - NULL)
+02:58:46 GETREADY  Exp2bext DUT-RISCV 0004 LIVE X448MLKEM1024 n274101   meter ok (test reading 3.14 W)
+02:58:57 START     0004 LIVE
+03:08:57 STOP      0004 LIVE  n=274101  600.051 s
+03:08:57 waiting on SUMMARY (10 s) ...
+03:08:59 SUMMARY   0004 LIVE  2098.8 J  600.051 s  status ok  flags -
+                    0.007657 J/key  (gross, includes the idle baseline)
+03:09:01 GETREADY  Exp2bext DUT-RISCV 0004 NULL X448MLKEM1024 n274101   meter ok (test reading 3.13 W)
+03:09:12 START     0004 NULL
+03:19:12 STOP      0004 NULL  n=274101  600.051 s
+03:19:12 waiting on SUMMARY (10 s) ...
+03:19:14 SUMMARY   0004 NULL  1882.8 J  600.051 s  status ok  flags -
+                    delta 0.000788 J/key  (LIVE - NULL)
+03:19:16 GETREADY  Exp2bext DUT-RISCV 0005 LIVE SecP256r1MLKEM768 n116246   meter ok (test reading 3.14 W)
+03:19:27 START     0005 LIVE
+03:29:42 STOP      0005 LIVE  n=116246  615.684 s
+03:29:42 waiting on SUMMARY (10 s) ...
+03:29:44 SUMMARY   0005 LIVE  2167.2 J  615.684 s  status ok  flags -
+                    0.01864 J/key  (gross, includes the idle baseline)
+03:29:47 GETREADY  Exp2bext DUT-RISCV 0005 NULL SecP256r1MLKEM768 n116246   meter ok (test reading 3.15 W)
+03:29:57 START     0005 NULL
+03:40:13 STOP      0005 NULL  n=116246  615.685 s
+03:40:13 waiting on SUMMARY (10 s) ...
+03:40:15 SUMMARY   0005 NULL  1933.2 J  615.685 s  status ok  flags -
+                    delta 0.002013 J/key  (LIVE - NULL)
+03:40:17 GETREADY  Exp2bext DUT-RISCV 0006 LIVE X448 n404087   meter ok (test reading 3.14 W)
+03:40:28 START     0006 LIVE
+03:50:27 STOP      0006 LIVE  n=404087  599.201 s
+03:50:27 waiting on SUMMARY (10 s) ...
+03:50:29 SUMMARY   0006 LIVE  2116.8 J  599.201 s  status ok  flags -
+                    0.005238 J/key  (gross, includes the idle baseline)
+03:50:32 GETREADY  Exp2bext DUT-RISCV 0006 NULL X448 n404087   meter ok (test reading 3.21 W)
+03:50:42 START     0006 NULL
+04:00:41 STOP      0006 NULL  n=404087  599.201 s
+04:00:41 waiting on SUMMARY (10 s) ...
+04:00:43 SUMMARY   0006 NULL  1886.4 J  599.201 s  status ok  flags -
+                    delta 0.0005702 J/key  (LIVE - NULL)
+04:00:46 GETREADY  Exp2bext DUT-RISCV 0007 LIVE X25519MLKEM768 n744140   meter ok (test reading 3.15 W)
+04:00:56 START     0007 LIVE
+04:10:55 STOP      0007 LIVE  n=744140  598.688 s
+04:10:55 waiting on SUMMARY (10 s) ...
+04:10:57 SUMMARY   0007 LIVE  2091.6 J  598.688 s  status ok  flags -
+                    0.002811 J/key  (gross, includes the idle baseline)
+04:11:00 GETREADY  Exp2bext DUT-RISCV 0007 NULL X25519MLKEM768 n744140   meter ok (test reading 3.13 W)
+04:11:10 START     0007 NULL
+04:21:09 STOP      0007 NULL  n=744140  598.688 s
+04:21:09 waiting on SUMMARY (10 s) ...
+04:21:11 SUMMARY   0007 NULL  1882.8 J  598.688 s  status ok  flags -
+                    delta 0.0002806 J/key  (LIVE - NULL)
+04:21:13 GETREADY  Exp2bext DUT-RISCV 0008 LIVE X448MLKEM1024 n274101   meter ok (test reading 3.23 W)
+04:21:24 START     0008 LIVE
+04:31:24 STOP      0008 LIVE  n=274101  600.138 s
+04:31:24 waiting on SUMMARY (10 s) ...
+04:31:26 SUMMARY   0008 LIVE  2106.0 J  600.138 s  status ok  flags -
+                    0.007683 J/key  (gross, includes the idle baseline)
+04:31:28 GETREADY  Exp2bext DUT-RISCV 0008 NULL X448MLKEM1024 n274101   meter ok (test reading 3.15 W)
+04:31:39 START     0008 NULL
+04:41:39 STOP      0008 NULL  n=274101  600.138 s
+04:41:39 waiting on SUMMARY (10 s) ...
+04:41:41 SUMMARY   0008 NULL  1893.6 J  600.138 s  status ok  flags -
+                    delta 0.0007749 J/key  (LIVE - NULL)
+04:41:48 GETREADY  Exp2bext DUT-RISCV 0009 LIVE SecP384r1MLKEM1024 n58646   meter ok (test reading 3.24 W)
+04:41:58 START     0009 LIVE
+04:52:05 STOP      0009 LIVE  n=58646  606.859 s
+04:52:05 waiting on SUMMARY (10 s) ...
+04:52:07 SUMMARY   0009 LIVE  2138.4 J  606.859 s  status ok  flags -
+                    0.03646 J/key  (gross, includes the idle baseline)
+04:52:09 GETREADY  Exp2bext DUT-RISCV 0009 NULL SecP384r1MLKEM1024 n58646   meter ok (test reading 3.41 W)
+04:52:20 START     0009 NULL
+05:02:27 STOP      0009 NULL  n=58646  606.859 s
+05:02:27 waiting on SUMMARY (10 s) ...
+05:02:29 SUMMARY   0009 NULL  1911.6 J  606.859 s  status ok  flags -
+                    delta 0.003867 J/key  (LIVE - NULL)
+05:02:31 GETREADY  Exp2bext DUT-RISCV 0010 LIVE SecP256r1MLKEM768 n116246   meter ok (test reading 3.15 W)
+05:02:42 START     0010 LIVE
+05:12:58 STOP      0010 LIVE  n=116246  615.957 s
+05:12:58 waiting on SUMMARY (10 s) ...
+05:13:00 SUMMARY   0010 LIVE  2178.0 J  615.957 s  status ok  flags -
+                    0.01874 J/key  (gross, includes the idle baseline)
+05:13:02 GETREADY  Exp2bext DUT-RISCV 0010 NULL SecP256r1MLKEM768 n116246   meter ok (test reading 3.17 W)
+05:13:13 START     0010 NULL
+05:23:29 STOP      0010 NULL  n=116246  615.957 s
+05:23:29 waiting on SUMMARY (10 s) ...
+05:23:31 SUMMARY   0010 NULL  1944.0 J  615.957 s  status ok  flags -
+                    delta 0.002013 J/key  (LIVE - NULL)
+05:23:33 GETREADY  Exp2bext DUT-RISCV 0011 LIVE SecP384r1MLKEM1024 n58646   meter ok (test reading 3.14 W)
+05:23:44 START     0011 LIVE
+05:33:50 STOP      0011 LIVE  n=58646  605.975 s
+05:33:50 waiting on SUMMARY (10 s) ...
+05:33:52 SUMMARY   0011 LIVE  2134.8 J  605.975 s  status ok  flags -
+                    0.0364 J/key  (gross, includes the idle baseline)
+05:33:54 GETREADY  Exp2bext DUT-RISCV 0011 NULL SecP384r1MLKEM1024 n58646   meter ok (test reading 3.15 W)
+05:34:05 START     0011 NULL
+05:44:11 STOP      0011 NULL  n=58646  605.976 s
+05:44:11 waiting on SUMMARY (10 s) ...
+05:44:13 SUMMARY   0011 NULL  1897.2 J  605.976 s  status ok  flags -
+                    delta 0.004051 J/key  (LIVE - NULL)
+05:44:15 GETREADY  Exp2bext DUT-RISCV 0012 LIVE X448 n404087   meter ok (test reading 3.44 W)
+05:44:26 START     0012 LIVE
+05:54:25 STOP      0012 LIVE  n=404087  599.387 s
+05:54:25 waiting on SUMMARY (10 s) ...
+05:54:27 SUMMARY   0012 LIVE  2098.8 J  599.387 s  status ok  flags -
+                    0.005194 J/key  (gross, includes the idle baseline)
+05:54:30 GETREADY  Exp2bext DUT-RISCV 0012 NULL X448 n404087   meter ok (test reading 3.13 W)
+05:54:40 START     0012 NULL
+06:04:39 STOP      0012 NULL  n=404087  599.387 s
+06:04:39 waiting on SUMMARY (10 s) ...
+06:04:41 SUMMARY   0012 NULL  1879.2 J  599.387 s  status ok  flags -
+                    delta 0.0005434 J/key  (LIVE - NULL)
+06:04:44 GETREADY  Exp2bext DUT-RISCV 0013 LIVE X25519MLKEM768 n744140   meter ok (test reading 3.25 W)
+06:04:54 START     0013 LIVE
+06:14:53 STOP      0013 LIVE  n=744140  598.872 s
+06:14:53 waiting on SUMMARY (10 s) ...
+06:14:55 SUMMARY   0013 LIVE  2084.4 J  598.872 s  status ok  flags -
+                    0.002801 J/key  (gross, includes the idle baseline)
+06:14:58 GETREADY  Exp2bext DUT-RISCV 0013 NULL X25519MLKEM768 n744140   meter ok (test reading 3.15 W)
+06:15:08 START     0013 NULL
+06:25:07 STOP      0013 NULL  n=744140  598.872 s
+06:25:07 waiting on SUMMARY (10 s) ...
+06:25:09 SUMMARY   0013 NULL  1879.2 J  598.872 s  status ok  flags -
+                    delta 0.0002758 J/key  (LIVE - NULL)
+06:25:12 GETREADY  Exp2bext DUT-RISCV 0014 LIVE SecP256r1MLKEM768 n116246   meter ok (test reading 3.14 W)
+06:25:22 START     0014 LIVE
+06:35:37 STOP      0014 LIVE  n=116246  615.112 s
+06:35:37 waiting on SUMMARY (10 s) ...
+06:35:39 SUMMARY   0014 LIVE  2152.8 J  615.112 s  status ok  flags -
+                    0.01852 J/key  (gross, includes the idle baseline)
+06:35:42 GETREADY  Exp2bext DUT-RISCV 0014 NULL SecP256r1MLKEM768 n116246   meter ok (test reading 3.12 W)
+06:35:52 START     0014 NULL
+06:46:07 STOP      0014 NULL  n=116246  615.112 s
+06:46:07 waiting on SUMMARY (10 s) ...
+06:46:09 SUMMARY   0014 NULL  1922.4 J  615.112 s  status ok  flags -
+                    delta 0.001982 J/key  (LIVE - NULL)
+06:46:12 GETREADY  Exp2bext DUT-RISCV 0015 LIVE X448MLKEM1024 n274101   meter ok (test reading 3.11 W)
+06:46:22 START     0015 LIVE
+06:56:22 STOP      0015 LIVE  n=274101  599.974 s
+06:56:22 waiting on SUMMARY (10 s) ...
+06:56:24 SUMMARY   0015 LIVE  2098.8 J  599.974 s  status ok  flags -
+                    0.007657 J/key  (gross, includes the idle baseline)
+06:56:27 GETREADY  Exp2bext DUT-RISCV 0015 NULL X448MLKEM1024 n274101   meter ok (test reading 3.14 W)
+06:56:37 START     0015 NULL
+07:06:37 STOP      0015 NULL  n=274101  599.974 s
+07:06:37 waiting on SUMMARY (10 s) ...
+07:06:39 SUMMARY   0015 NULL  1882.8 J  599.974 s  status ok  flags -
+                    delta 0.000788 J/key  (LIVE - NULL)
+07:06:42 GETREADY  Exp2bext DUT-RISCV 0016 LIVE SecP256r1MLKEM768 n116246   meter ok (test reading 3.14 W)
+07:06:52 START     0016 LIVE
+07:17:09 STOP      0016 LIVE  n=116246  616.977 s
+07:17:09 waiting on SUMMARY (10 s) ...
+07:17:11 SUMMARY   0016 LIVE  2178.0 J  616.977 s  status ok  flags -
+                    0.01874 J/key  (gross, includes the idle baseline)
+07:17:14 GETREADY  Exp2bext DUT-RISCV 0016 NULL SecP256r1MLKEM768 n116246   meter ok (test reading 3.15 W)
+07:17:24 START     0016 NULL
+07:27:41 STOP      0016 NULL  n=116246  616.978 s
+07:27:41 waiting on SUMMARY (10 s) ...
+07:27:43 SUMMARY   0016 NULL  1936.8 J  616.978 s  status ok  flags -
+                    delta 0.002075 J/key  (LIVE - NULL)
+07:27:50 GETREADY  Exp2bext DUT-RISCV 0017 LIVE SecP384r1MLKEM1024 n58646   meter ok (test reading 3.13 W)
+07:28:00 START     0017 LIVE
+07:38:10 STOP      0017 LIVE  n=58646  609.336 s
+07:38:10 waiting on SUMMARY (10 s) ...
+07:38:12 SUMMARY   0017 LIVE  2149.2 J  609.336 s  status ok  flags -
+                    0.03665 J/key  (gross, includes the idle baseline)
+07:38:14 GETREADY  Exp2bext DUT-RISCV 0017 NULL SecP384r1MLKEM1024 n58646   meter ok (test reading 3.15 W)
+07:38:25 START     0017 NULL
+07:48:34 STOP      0017 NULL  n=58646  609.336 s
+07:48:34 waiting on SUMMARY (10 s) ...
+07:48:36 SUMMARY   0017 NULL  1911.6 J  609.336 s  status ok  flags -
+                    delta 0.004051 J/key  (LIVE - NULL)
+07:48:39 GETREADY  Exp2bext DUT-RISCV 0018 LIVE X25519MLKEM768 n744140   meter ok (test reading 3.14 W)
+07:48:49 START     0018 LIVE
+07:58:50 STOP      0018 LIVE  n=744140  600.580 s
+07:58:50 waiting on SUMMARY (10 s) ...
+07:58:52 SUMMARY   0018 LIVE  2091.6 J  600.580 s  status ok  flags -
+                    0.002811 J/key  (gross, includes the idle baseline)
+07:58:54 GETREADY  Exp2bext DUT-RISCV 0018 NULL X25519MLKEM768 n744140   meter ok (test reading 3.35 W)
+07:59:05 START     0018 NULL
+08:09:05 STOP      0018 NULL  n=744140  600.580 s
+08:09:05 waiting on SUMMARY (10 s) ...
+08:09:07 SUMMARY   0018 NULL  1890.0 J  600.580 s  status ok  flags -
+                    delta 0.0002709 J/key  (LIVE - NULL)
+08:09:10 GETREADY  Exp2bext DUT-RISCV 0019 LIVE X448 n404087   meter ok (test reading 3.15 W)
+08:09:20 START     0019 LIVE
+08:19:20 STOP      0019 LIVE  n=404087  599.567 s
+08:19:20 waiting on SUMMARY (10 s) ...
+08:19:22 SUMMARY   0019 LIVE  2109.6 J  599.567 s  status ok  flags -
+                    0.005221 J/key  (gross, includes the idle baseline)
+08:19:24 GETREADY  Exp2bext DUT-RISCV 0019 NULL X448 n404087   meter ok (test reading 3.14 W)
+08:19:35 START     0019 NULL
+08:29:34 STOP      0019 NULL  n=404087  599.567 s
+08:29:34 waiting on SUMMARY (10 s) ...
+08:29:36 SUMMARY   0019 NULL  1879.2 J  599.567 s  status ok  flags -
+                    delta 0.0005702 J/key  (LIVE - NULL)
+08:29:39 GETREADY  Exp2bext DUT-RISCV 0020 LIVE X448MLKEM1024 n274101   meter ok (test reading 3.41 W)
+08:29:49 START     0020 LIVE
+08:39:51 STOP      0020 LIVE  n=274101  601.679 s
+08:39:51 waiting on SUMMARY (10 s) ...
+08:39:53 SUMMARY   0020 LIVE  2091.6 J  601.679 s  status ok  flags -
+                    0.007631 J/key  (gross, includes the idle baseline)
+08:39:56 GETREADY  Exp2bext DUT-RISCV 0020 NULL X448MLKEM1024 n274101   meter ok (test reading 3.12 W)
+08:40:06 START     0020 NULL
+08:50:08 STOP      0020 NULL  n=274101  601.679 s
+08:50:08 waiting on SUMMARY (10 s) ...
+08:50:10 SUMMARY   0020 NULL  1875.6 J  601.679 s  status ok  flags -
+                    delta 0.000788 J/key  (LIVE - NULL)
+08:50:13 GETREADY  Exp2bext DUT-RISCV 0021 LIVE SecP256r1MLKEM768 n116246   meter ok (test reading 3.12 W)
+08:50:23 START     0021 LIVE
+09:00:41 STOP      0021 LIVE  n=116246  618.010 s
+09:00:41 waiting on SUMMARY (10 s) ...
+09:00:43 SUMMARY   0021 LIVE  2167.2 J  618.010 s  status ok  flags -
+                    0.01864 J/key  (gross, includes the idle baseline)
+09:00:46 GETREADY  Exp2bext DUT-RISCV 0021 NULL SecP256r1MLKEM768 n116246   meter ok (test reading 3.12 W)
+09:00:56 START     0021 NULL
+09:11:14 STOP      0021 NULL  n=116246  618.010 s
+09:11:14 waiting on SUMMARY (10 s) ...
+09:11:16 SUMMARY   0021 NULL  1926.0 J  618.010 s  status ok  flags -
+                    delta 0.002075 J/key  (LIVE - NULL)
+09:11:19 GETREADY  Exp2bext DUT-RISCV 0022 LIVE X448MLKEM1024 n274101   meter ok (test reading 3.12 W)
+09:11:29 START     0022 LIVE
+09:21:29 STOP      0022 LIVE  n=274101  599.616 s
+09:21:29 waiting on SUMMARY (10 s) ...
+09:21:31 SUMMARY   0022 LIVE  2088.0 J  599.616 s  status ok  flags -
+                    0.007618 J/key  (gross, includes the idle baseline)
+09:21:33 GETREADY  Exp2bext DUT-RISCV 0022 NULL X448MLKEM1024 n274101   meter ok (test reading 3.12 W)
+09:21:44 START     0022 NULL
+09:31:43 STOP      0022 NULL  n=274101  599.616 s
+09:31:43 waiting on SUMMARY (10 s) ...
+09:31:45 SUMMARY   0022 NULL  1872.0 J  599.616 s  status ok  flags -
+                    delta 0.000788 J/key  (LIVE - NULL)
+09:31:48 GETREADY  Exp2bext DUT-RISCV 0023 LIVE SecP384r1MLKEM1024 n58646   meter ok (test reading 3.25 W)
+09:31:58 START     0023 LIVE
+09:42:08 STOP      0023 LIVE  n=58646  609.931 s
+09:42:08 waiting on SUMMARY (10 s) ...
+09:42:10 SUMMARY   0023 LIVE  2134.8 J  609.931 s  status ok  flags -
+                    0.0364 J/key  (gross, includes the idle baseline)
+09:42:13 GETREADY  Exp2bext DUT-RISCV 0023 NULL SecP384r1MLKEM1024 n58646   meter ok (test reading 3.10 W)
+09:42:23 START     0023 NULL
+09:52:33 STOP      0023 NULL  n=58646  609.931 s
+09:52:33 waiting on SUMMARY (10 s) ...
+09:52:35 SUMMARY   0023 NULL  1900.8 J  609.931 s  status ok  flags -
+                    delta 0.00399 J/key  (LIVE - NULL)
+09:52:38 GETREADY  Exp2bext DUT-RISCV 0024 LIVE X448 n404087   meter ok (test reading 3.11 W)
+09:52:48 START     0024 LIVE
+10:02:48 STOP      0024 LIVE  n=404087  599.645 s
+10:02:48 waiting on SUMMARY (10 s) ...
+10:02:50 SUMMARY   0024 LIVE  2098.8 J  599.645 s  status ok  flags -
+                    0.005194 J/key  (gross, includes the idle baseline)
+10:02:52 GETREADY  Exp2bext DUT-RISCV 0024 NULL X448 n404087   meter ok (test reading 3.12 W)
+10:03:03 START     0024 NULL
+10:13:03 STOP      0024 NULL  n=404087  599.645 s
+10:13:03 waiting on SUMMARY (10 s) ...
+10:13:05 SUMMARY   0024 NULL  1872.0 J  599.645 s  status ok  flags -
+                    delta 0.0005613 J/key  (LIVE - NULL)
+10:13:07 GETREADY  Exp2bext DUT-RISCV 0025 LIVE X25519MLKEM768 n744140   meter ok (test reading 3.14 W)
+10:13:18 START     0025 LIVE
+10:23:18 STOP      0025 LIVE  n=744140  600.272 s
+10:23:18 waiting on SUMMARY (10 s) ...
+10:23:20 SUMMARY   0025 LIVE  2080.8 J  600.272 s  status ok  flags -
+                    0.002796 J/key  (gross, includes the idle baseline)
+10:23:22 GETREADY  Exp2bext DUT-RISCV 0025 NULL X25519MLKEM768 n744140   meter ok (test reading 3.13 W)
+10:23:33 START     0025 NULL
+10:33:33 STOP      0025 NULL  n=744140  600.272 s
+10:33:33 waiting on SUMMARY (10 s) ...
+10:33:35 SUMMARY   0025 NULL  1872.0 J  600.272 s  status ok  flags -
+                    delta 0.0002806 J/key  (LIVE - NULL)
+^C
+Collector stopped: 50 rows written this session, 0 flagged
+
+Session 20261210-015511-DUT-RISCV-E2B
+Exp     #  Platform   Algorithm           Role    Keys  Joules  Seconds  Status  Flags  File
+2bext   1  DUT-RISCV  SecP384r1MLKEM1024  LIVE   58646  2127.6    601.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0001-LIVE_SecP384r1MLKEM1024-n           58646.csv
+2bext   1  DUT-RISCV  SecP384r1MLKEM1024  NULL   58646  1893.6    601.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0001-NULL_SecP384r1MLKEM1024-n           58646.csv
+                                          delta 234.0 J   0.00399 J/key   0.39 W
+2bext   2  DUT-RISCV  X448                LIVE  404087  2106.0    599.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0002-LIVE_X448-n404087.csv
+2bext   2  DUT-RISCV  X448                NULL  404087  1879.2    599.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0002-NULL_X448-n404087.csv
+                                          delta 226.8 J   0.0005613 J/key   0.38 W
+2bext   3  DUT-RISCV  X25519MLKEM768      LIVE  744140  2091.6    600.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0003-LIVE_X25519MLKEM768-n7441           40.csv
+2bext   3  DUT-RISCV  X25519MLKEM768      NULL  744140  1886.4    600.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0003-NULL_X25519MLKEM768-n7441           40.csv
+                                          delta 205.2 J   0.0002758 J/key   0.34 W
+2bext   4  DUT-RISCV  X448MLKEM1024       LIVE  274101  2098.8    600.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0004-LIVE_X448MLKEM1024-n27410           1.csv
+2bext   4  DUT-RISCV  X448MLKEM1024       NULL  274101  1882.8    600.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0004-NULL_X448MLKEM1024-n27410           1.csv
+                                          delta 216.0 J   0.000788 J/key   0.36 W
+2bext   5  DUT-RISCV  SecP256r1MLKEM768   LIVE  116246  2167.2    615.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0005-LIVE_SecP256r1MLKEM768-n1           16246.csv
+2bext   5  DUT-RISCV  SecP256r1MLKEM768   NULL  116246  1933.2    615.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0005-NULL_SecP256r1MLKEM768-n1           16246.csv
+                                          delta 234.0 J   0.002013 J/key   0.38 W
+2bext   6  DUT-RISCV  X448                LIVE  404087  2116.8    599.2  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0006-LIVE_X448-n404087.csv
+2bext   6  DUT-RISCV  X448                NULL  404087  1886.4    599.2  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0006-NULL_X448-n404087.csv
+                                          delta 230.4 J   0.0005702 J/key   0.38 W
+2bext   7  DUT-RISCV  X25519MLKEM768      LIVE  744140  2091.6    598.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0007-LIVE_X25519MLKEM768-n7441           40.csv
+2bext   7  DUT-RISCV  X25519MLKEM768      NULL  744140  1882.8    598.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0007-NULL_X25519MLKEM768-n7441           40.csv
+                                          delta 208.8 J   0.0002806 J/key   0.35 W
+2bext   8  DUT-RISCV  X448MLKEM1024       LIVE  274101  2106.0    600.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0008-LIVE_X448MLKEM1024-n27410           1.csv
+2bext   8  DUT-RISCV  X448MLKEM1024       NULL  274101  1893.6    600.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0008-NULL_X448MLKEM1024-n27410           1.csv
+                                          delta 212.4 J   0.0007749 J/key   0.35 W
+2bext   9  DUT-RISCV  SecP384r1MLKEM1024  LIVE   58646  2138.4    606.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0009-LIVE_SecP384r1MLKEM1024-n           58646.csv
+2bext   9  DUT-RISCV  SecP384r1MLKEM1024  NULL   58646  1911.6    606.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0009-NULL_SecP384r1MLKEM1024-n           58646.csv
+                                          delta 226.8 J   0.003867 J/key   0.37 W
+2bext  10  DUT-RISCV  SecP256r1MLKEM768   LIVE  116246  2178.0    616.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0010-LIVE_SecP256r1MLKEM768-n1           16246.csv
+2bext  10  DUT-RISCV  SecP256r1MLKEM768   NULL  116246  1944.0    616.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0010-NULL_SecP256r1MLKEM768-n1           16246.csv
+                                          delta 234.0 J   0.002013 J/key   0.38 W
+2bext  11  DUT-RISCV  SecP384r1MLKEM1024  LIVE   58646  2134.8    606.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0011-LIVE_SecP384r1MLKEM1024-n           58646.csv
+2bext  11  DUT-RISCV  SecP384r1MLKEM1024  NULL   58646  1897.2    606.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0011-NULL_SecP384r1MLKEM1024-n           58646.csv
+                                          delta 237.6 J   0.004051 J/key   0.39 W
+2bext  12  DUT-RISCV  X448                LIVE  404087  2098.8    599.4  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0012-LIVE_X448-n404087.csv
+2bext  12  DUT-RISCV  X448                NULL  404087  1879.2    599.4  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0012-NULL_X448-n404087.csv
+                                          delta 219.6 J   0.0005434 J/key   0.37 W
+2bext  13  DUT-RISCV  X25519MLKEM768      LIVE  744140  2084.4    598.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0013-LIVE_X25519MLKEM768-n7441           40.csv
+2bext  13  DUT-RISCV  X25519MLKEM768      NULL  744140  1879.2    598.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0013-NULL_X25519MLKEM768-n7441           40.csv
+                                          delta 205.2 J   0.0002758 J/key   0.34 W
+2bext  14  DUT-RISCV  SecP256r1MLKEM768   LIVE  116246  2152.8    615.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0014-LIVE_SecP256r1MLKEM768-n1           16246.csv
+2bext  14  DUT-RISCV  SecP256r1MLKEM768   NULL  116246  1922.4    615.1  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0014-NULL_SecP256r1MLKEM768-n1           16246.csv
+                                          delta 230.4 J   0.001982 J/key   0.37 W
+2bext  15  DUT-RISCV  X448MLKEM1024       LIVE  274101  2098.8    600.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0015-LIVE_X448MLKEM1024-n27410           1.csv
+2bext  15  DUT-RISCV  X448MLKEM1024       NULL  274101  1882.8    600.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0015-NULL_X448MLKEM1024-n27410           1.csv
+                                          delta 216.0 J   0.000788 J/key   0.36 W
+2bext  16  DUT-RISCV  SecP256r1MLKEM768   LIVE  116246  2178.0    617.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0016-LIVE_SecP256r1MLKEM768-n1           16246.csv
+2bext  16  DUT-RISCV  SecP256r1MLKEM768   NULL  116246  1936.8    617.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0016-NULL_SecP256r1MLKEM768-n1           16246.csv
+                                          delta 241.2 J   0.002075 J/key   0.39 W
+2bext  17  DUT-RISCV  SecP384r1MLKEM1024  LIVE   58646  2149.2    609.3  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0017-LIVE_SecP384r1MLKEM1024-n           58646.csv
+2bext  17  DUT-RISCV  SecP384r1MLKEM1024  NULL   58646  1911.6    609.3  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0017-NULL_SecP384r1MLKEM1024-n           58646.csv
+                                          delta 237.6 J   0.004051 J/key   0.39 W
+2bext  18  DUT-RISCV  X25519MLKEM768      LIVE  744140  2091.6    600.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0018-LIVE_X25519MLKEM768-n7441           40.csv
+2bext  18  DUT-RISCV  X25519MLKEM768      NULL  744140  1890.0    600.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0018-NULL_X25519MLKEM768-n7441           40.csv
+                                          delta 201.6 J   0.0002709 J/key   0.34 W
+2bext  19  DUT-RISCV  X448                LIVE  404087  2109.6    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0019-LIVE_X448-n404087.csv
+2bext  19  DUT-RISCV  X448                NULL  404087  1879.2    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0019-NULL_X448-n404087.csv
+                                          delta 230.4 J   0.0005702 J/key   0.38 W
+2bext  20  DUT-RISCV  X448MLKEM1024       LIVE  274101  2091.6    601.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0020-LIVE_X448MLKEM1024-n27410           1.csv
+2bext  20  DUT-RISCV  X448MLKEM1024       NULL  274101  1875.6    601.7  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0020-NULL_X448MLKEM1024-n27410           1.csv
+                                          delta 216.0 J   0.000788 J/key   0.36 W
+2bext  21  DUT-RISCV  SecP256r1MLKEM768   LIVE  116246  2167.2    618.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0021-LIVE_SecP256r1MLKEM768-n1           16246.csv
+2bext  21  DUT-RISCV  SecP256r1MLKEM768   NULL  116246  1926.0    618.0  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0021-NULL_SecP256r1MLKEM768-n1           16246.csv
+                                          delta 241.2 J   0.002075 J/key   0.39 W
+2bext  22  DUT-RISCV  X448MLKEM1024       LIVE  274101  2088.0    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0022-LIVE_X448MLKEM1024-n27410           1.csv
+2bext  22  DUT-RISCV  X448MLKEM1024       NULL  274101  1872.0    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0022-NULL_X448MLKEM1024-n27410           1.csv
+                                          delta 216.0 J   0.000788 J/key   0.36 W
+2bext  23  DUT-RISCV  SecP384r1MLKEM1024  LIVE   58646  2134.8    609.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0023-LIVE_SecP384r1MLKEM1024-n           58646.csv
+2bext  23  DUT-RISCV  SecP384r1MLKEM1024  NULL   58646  1900.8    609.9  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0023-NULL_SecP384r1MLKEM1024-n           58646.csv
+                                          delta 234.0 J   0.00399 J/key   0.38 W
+2bext  24  DUT-RISCV  X448                LIVE  404087  2098.8    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0024-LIVE_X448-n404087.csv
+2bext  24  DUT-RISCV  X448                NULL  404087  1872.0    599.6  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0024-NULL_X448-n404087.csv
+                                          delta 226.8 J   0.0005613 J/key   0.38 W
+2bext  25  DUT-RISCV  X25519MLKEM768      LIVE  744140  2080.8    600.3  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0025-LIVE_X25519MLKEM768-n7441           40.csv
+2bext  25  DUT-RISCV  X25519MLKEM768      NULL  744140  1872.0    600.3  ok             20261210-015511-DUT-RISCV-E2B-Exp2bext-0025-NULL_X25519MLKEM768-n7441           40.csv
+                                          delta 208.8 J   0.0002806 J/key   0.35 W
+cameron@Collector:~
+\end{Verbatim}
+
+\section{PC}
+\subsection{Session 20261211-000731-DUT-PC-E2B (5 repeats)}
+Collector 2 (192.168.55.201), 25 pairs. The experimenter ended with: Session complete 25/25 pairs 0 error(s) 8 h 49 min.
+
+Command as typed:
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --collector 192.168.55.201
+\end{Verbatim}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+cameron@DUT-PC:~/pqc$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --collector 192.168.55.201 --plan
+[sudo] password for cameron:
+E2 key generation (library)  DUT-PC   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+method library; conditions /home/cameron/pqc/E2/conditions_e2b_ext.csv (5)
+seed 1651266875; 25 pairs (50 runs) of about 600 s; shuffled in blocks; groups: all
+The number of keys per run is set at the start of a real session by a 10 s in-process rate measurement per condition.
+estimated total 8 h 54 min (about 21 min per pair), would end about 09:01
+cameron@DUT-PC:~/pqc$ sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --collector 192.168.55.201
+E2 key generation (library)  DUT-PC   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+Method       : library (in-process libcrypto)
+Plan         : 25 pairs (50 runs), about 8 h 54 min, ETA 09:05
+Testbed cable connected and INTERNET cable / USB adapter DISCONNECTED? [y/n]: y
+  check: Collector reachable, internet not reachable
+Collector running and Monitored TC66 meter is in the power path of THIS board (DUT-PC)? [y/n]: y
+external FAN RUNNING (own supply)? [y/n]: y
+Environment  : clock fixed at 2600 MHz
+Reference    : T_ref 25.0 C, thermal gate target 30.0 C
+Calibrating  : 10 s per condition, in-process
+[pair 1/25] X448             LIVE   1727268 keys    599.188 s  ok  00:30:12
+[pair 1/25] X448             NULL   1727268 keys    599.189 s  ok  00:30:12
+[pair 2/25] SecP384r1MLKEM1024 LIVE    492679 keys    599.548 s  ok  00:51:13
+[pair 2/25] SecP384r1MLKEM1024 NULL    492679 keys    599.549 s  ok  00:51:13
+[pair 3/25] SecP256r1MLKEM768 LIVE   6046122 keys    594.962 s  ok  01:12:18
+[pair 3/25] SecP256r1MLKEM768 NULL   6046122 keys    594.962 s  ok  01:12:18
+[pair 4/25] X25519MLKEM768   LIVE   5669339 keys    596.607 s  ok  01:33:24
+[pair 4/25] X25519MLKEM768   NULL   5669339 keys    596.607 s  ok  01:33:24
+[pair 5/25] X448MLKEM1024    LIVE   1374876 keys    598.377 s  ok  01:54:30
+[pair 5/25] X448MLKEM1024    NULL   1374876 keys    598.377 s  ok  01:54:30
+[pair 6/25] X25519MLKEM768   LIVE   5669339 keys    595.551 s  ok  02:15:31
+[pair 6/25] X25519MLKEM768   NULL   5669339 keys    595.551 s  ok  02:15:31
+[pair 7/25] SecP384r1MLKEM1024 LIVE    492679 keys    600.371 s  ok  02:36:41
+[pair 7/25] SecP384r1MLKEM1024 NULL    492679 keys    600.372 s  ok  02:36:41
+[pair 8/25] X448MLKEM1024    LIVE   1374876 keys    598.318 s  ok  02:57:46
+[pair 8/25] X448MLKEM1024    NULL   1374876 keys    598.318 s  ok  02:57:46
+[pair 9/25] SecP256r1MLKEM768 LIVE   6046122 keys    594.659 s  ok  03:18:45
+[pair 9/25] SecP256r1MLKEM768 NULL   6046122 keys    594.659 s  ok  03:18:45
+[pair 10/25] X448             LIVE   1727268 keys    598.475 s  ok  03:39:54
+[pair 10/25] X448             NULL   1727268 keys    598.475 s  ok  03:39:54
+[pair 11/25] SecP256r1MLKEM768 LIVE   6046122 keys    595.059 s  ok  04:00:55
+[pair 11/25] SecP256r1MLKEM768 NULL   6046122 keys    595.059 s  ok  04:00:55
+[pair 12/25] X448MLKEM1024    LIVE   1374876 keys    598.035 s  ok  04:22:03
+[pair 12/25] X448MLKEM1024    NULL   1374876 keys    598.036 s  ok  04:22:03
+[pair 13/25] X25519MLKEM768   LIVE   5669339 keys    595.990 s  ok  04:43:07
+[pair 13/25] X25519MLKEM768   NULL   5669339 keys    595.991 s  ok  04:43:07
+[pair 14/25] SecP384r1MLKEM1024 LIVE    492679 keys    600.370 s  ok  05:04:17
+[pair 14/25] SecP384r1MLKEM1024 NULL    492679 keys    600.371 s  ok  05:04:17
+[pair 15/25] X448             LIVE   1727268 keys    598.645 s  ok  05:25:24
+[pair 15/25] X448             NULL   1727268 keys    598.645 s  ok  05:25:24
+[pair 16/25] X448             LIVE   1727268 keys    598.750 s  ok  05:46:31
+[pair 16/25] X448             NULL   1727268 keys    598.750 s  ok  05:46:31
+[pair 17/25] SecP384r1MLKEM1024 LIVE    492679 keys    600.195 s  ok  06:07:43
+[pair 17/25] SecP384r1MLKEM1024 NULL    492679 keys    600.196 s  ok  06:07:43
+[pair 18/25] SecP256r1MLKEM768 LIVE   6046122 keys    595.039 s  ok  06:28:44
+[pair 18/25] SecP256r1MLKEM768 NULL   6046122 keys    595.039 s  ok  06:28:44
+[pair 19/25] X25519MLKEM768   LIVE   5669339 keys    596.606 s  ok  06:49:51
+[pair 19/25] X25519MLKEM768   NULL   5669339 keys    596.606 s  ok  06:49:51
+[pair 20/25] X448MLKEM1024    LIVE   1374876 keys    598.178 s  ok  07:10:55
+[pair 20/25] X448MLKEM1024    NULL   1374876 keys    598.178 s  ok  07:10:55
+[pair 21/25] X25519MLKEM768   LIVE   5669339 keys    596.092 s  ok  07:31:59
+[pair 21/25] X25519MLKEM768   NULL   5669339 keys    596.093 s  ok  07:31:59
+[pair 22/25] SecP256r1MLKEM768 LIVE   6046122 keys    594.587 s  ok  07:53:03
+[pair 22/25] SecP256r1MLKEM768 NULL   6046122 keys    594.588 s  ok  07:53:03
+[pair 23/25] X448             LIVE   1727268 keys    598.704 s  ok  08:14:14
+[pair 23/25] X448             NULL   1727268 keys    598.705 s  ok  08:14:14
+[pair 24/25] SecP384r1MLKEM1024 LIVE    492679 keys    600.184 s  ok  08:35:28
+[pair 24/25] SecP384r1MLKEM1024 NULL    492679 keys    600.184 s  ok  08:35:28
+[pair 25/25] X448MLKEM1024    LIVE   1374876 keys    598.136 s  ok  08:56:34
+[pair 25/25] X448MLKEM1024    NULL   1374876 keys    598.136 s  ok  08:56:34
+08:56:35 teardown: restored governor/fan/thermal policy/cpu clock and background jobs
+08:56:35 No errors.
+SESSION COMPLETE  25/25 pairs  0 error(s)  8 h 49 min   log: /home/cameron/E2/20261211-000731-DUT-PC-E2B/session.log
+cameron@DUT-PC:~/pqc$
+
+cameron@Collector2:~$ python3 ~/pqc/collector/collector.py
+
+Collector v20261016.1410
+meter: TC66C on /dev/serial/by-id/usb-RuiDeng_TC66_USB_Type-C_Meter_TC66-if00  ok (2.78 W)
+listening: UDP 0.0.0.0:65432
+output: /home/cameron/E<n>  (created on the first GETREADY for each experiment)
+summary timeout 10 s
+Waiting for GETREADY (Ctrl+C to exit)...
+00:09:32 GETREADY  Exp2bext DUT-PC 0001 LIVE X448 n1727268   meter ok (test reading 5.48 W)
+00:09:43 START     0001 LIVE
+00:19:42 STOP      0001 LIVE  n=1727268  599.188 s
+00:19:42 waiting on SUMMARY (10 s) ...
+00:19:44 SUMMARY   0001 LIVE  5274.0 J  599.188 s  status ok  flags -
+                    0.003053 J/key  (gross, includes the idle baseline)
+00:20:00 GETREADY  Exp2bext DUT-PC 0001 NULL X448 n1727268   meter ok (test reading 5.47 W)
+00:20:11 START     0001 NULL
+00:30:10 STOP      0001 NULL  n=1727268  599.189 s
+00:30:10 waiting on SUMMARY (10 s) ...
+00:30:12 SUMMARY   0001 NULL  3218.4 J  599.189 s  status ok  flags -
+                    delta 0.00119 J/key  (LIVE - NULL)
+00:30:28 GETREADY  Exp2bext DUT-PC 0002 LIVE SecP384r1MLKEM1024 n492679   meter ok (test reading 5.44 W)
+00:30:39 START     0002 LIVE
+00:40:39 STOP      0002 LIVE  n=492679  599.548 s
+00:40:39 waiting on SUMMARY (10 s) ...
+00:40:41 SUMMARY   0002 LIVE  5403.6 J  599.548 s  status ok  flags -
+                    0.01097 J/key  (gross, includes the idle baseline)
+00:41:01 GETREADY  Exp2bext DUT-PC 0002 NULL SecP384r1MLKEM1024 n492679   meter ok (test reading 5.41 W)
+00:41:12 START     0002 NULL
+00:51:11 STOP      0002 NULL  n=492679  599.549 s
+00:51:11 waiting on SUMMARY (10 s) ...
+00:51:13 SUMMARY   0002 NULL  3229.2 J  599.549 s  status ok  flags -
+                    delta 0.004413 J/key  (LIVE - NULL)
+00:51:39 GETREADY  Exp2bext DUT-PC 0003 LIVE SecP256r1MLKEM768 n6046122   meter ok (test reading 5.37 W)
+00:51:50 START     0003 LIVE
+01:01:45 STOP      0003 LIVE  n=6046122  594.962 s
+01:01:45 waiting on SUMMARY (10 s) ...
+01:01:47 SUMMARY   0003 LIVE  5169.6 J  594.962 s  status ok  flags -
+                    0.000855 J/key  (gross, includes the idle baseline)
+01:02:10 GETREADY  Exp2bext DUT-PC 0003 NULL SecP256r1MLKEM768 n6046122   meter ok (test reading 5.56 W)
+01:02:21 START     0003 NULL
+01:12:16 STOP      0003 NULL  n=6046122  594.962 s
+01:12:16 waiting on SUMMARY (10 s) ...
+01:12:18 SUMMARY   0003 NULL  3204.0 J  594.962 s  status ok  flags -
+                    delta 0.0003251 J/key  (LIVE - NULL)
+01:12:43 GETREADY  Exp2bext DUT-PC 0004 LIVE X25519MLKEM768 n5669339   meter ok (test reading 5.41 W)
+01:12:53 START     0004 LIVE
+01:22:50 STOP      0004 LIVE  n=5669339  596.607 s
+01:22:50 waiting on SUMMARY (10 s) ...
+01:22:52 SUMMARY   0004 LIVE  5270.4 J  596.607 s  status ok  flags -
+                    0.0009296 J/key  (gross, includes the idle baseline)
+01:23:15 GETREADY  Exp2bext DUT-PC 0004 NULL X25519MLKEM768 n5669339   meter ok (test reading 5.53 W)
+01:23:26 START     0004 NULL
+01:33:22 STOP      0004 NULL  n=5669339  596.607 s
+01:33:22 waiting on SUMMARY (10 s) ...
+01:33:24 SUMMARY   0004 NULL  3211.2 J  596.607 s  status ok  flags -
+                    delta 0.0003632 J/key  (LIVE - NULL)
+01:33:46 GETREADY  Exp2bext DUT-PC 0005 LIVE X448MLKEM1024 n1374876   meter ok (test reading 5.45 W)
+01:33:57 START     0005 LIVE
+01:43:56 STOP      0005 LIVE  n=1374876  598.377 s
+01:43:56 waiting on SUMMARY (10 s) ...
+01:43:58 SUMMARY   0005 LIVE  5266.8 J  598.377 s  status ok  flags -
+                    0.003831 J/key  (gross, includes the idle baseline)
+01:44:19 GETREADY  Exp2bext DUT-PC 0005 NULL X448MLKEM1024 n1374876   meter ok (test reading 5.44 W)
+01:44:30 START     0005 NULL
+01:54:28 STOP      0005 NULL  n=1374876  598.377 s
+01:54:28 waiting on SUMMARY (10 s) ...
+01:54:30 SUMMARY   0005 NULL  3218.4 J  598.377 s  status ok  flags -
+                    delta 0.00149 J/key  (LIVE - NULL)
+01:54:52 GETREADY  Exp2bext DUT-PC 0006 LIVE X25519MLKEM768 n5669339   meter ok (test reading 5.43 W)
+01:55:03 START     0006 LIVE
+02:04:59 STOP      0006 LIVE  n=5669339  595.551 s
+02:04:59 waiting on SUMMARY (10 s) ...
+02:05:01 SUMMARY   0006 LIVE  5259.6 J  595.551 s  status ok  flags -
+                    0.0009277 J/key  (gross, includes the idle baseline)
+02:05:23 GETREADY  Exp2bext DUT-PC 0006 NULL X25519MLKEM768 n5669339   meter ok (test reading 5.38 W)
+02:05:33 START     0006 NULL
+02:15:28 STOP      0006 NULL  n=5669339  595.551 s
+02:15:28 waiting on SUMMARY (10 s) ...
+02:15:30 SUMMARY   0006 NULL  3204.0 J  595.551 s  status ok  flags -
+                    delta 0.0003626 J/key  (LIVE - NULL)
+02:15:53 GETREADY  Exp2bext DUT-PC 0007 LIVE SecP384r1MLKEM1024 n492679   meter ok (test reading 5.55 W)
+02:16:03 START     0007 LIVE
+02:26:04 STOP      0007 LIVE  n=492679  600.371 s
+02:26:04 waiting on SUMMARY (10 s) ...
+02:26:06 SUMMARY   0007 LIVE  5410.8 J  600.371 s  status ok  flags -
+                    0.01098 J/key  (gross, includes the idle baseline)
+02:26:28 GETREADY  Exp2bext DUT-PC 0007 NULL SecP384r1MLKEM1024 n492679   meter ok (test reading 5.48 W)
+02:26:38 START     0007 NULL
+02:36:38 STOP      0007 NULL  n=492679  600.372 s
+02:36:38 waiting on SUMMARY (10 s) ...
+02:36:40 SUMMARY   0007 NULL  3236.4 J  600.372 s  status ok  flags -
+                    delta 0.004413 J/key  (LIVE - NULL)
+02:37:03 GETREADY  Exp2bext DUT-PC 0008 LIVE X448MLKEM1024 n1374876   meter ok (test reading 5.37 W)
+02:37:13 START     0008 LIVE
+02:47:12 STOP      0008 LIVE  n=1374876  598.318 s
+02:47:12 waiting on SUMMARY (10 s) ...
+02:47:14 SUMMARY   0008 LIVE  5259.6 J  598.318 s  status ok  flags -
+                    0.003826 J/key  (gross, includes the idle baseline)
+02:47:36 GETREADY  Exp2bext DUT-PC 0008 NULL X448MLKEM1024 n1374876   meter ok (test reading 5.42 W)
+02:47:46 START     0008 NULL
+02:57:44 STOP      0008 NULL  n=1374876  598.318 s
+02:57:44 waiting on SUMMARY (10 s) ...
+02:57:46 SUMMARY   0008 NULL  3218.4 J  598.318 s  status ok  flags -
+                    delta 0.001485 J/key  (LIVE - NULL)
+02:58:08 GETREADY  Exp2bext DUT-PC 0009 LIVE SecP256r1MLKEM768 n6046122   meter ok (test reading 5.48 W)
+02:58:19 START     0009 LIVE
+03:08:14 STOP      0009 LIVE  n=6046122  594.659 s
+03:08:14 waiting on SUMMARY (10 s) ...
+03:08:16 SUMMARY   0009 LIVE  5155.2 J  594.659 s  status ok  flags -
+                    0.0008526 J/key  (gross, includes the idle baseline)
+03:08:38 GETREADY  Exp2bext DUT-PC 0009 NULL SecP256r1MLKEM768 n6046122   meter ok (test reading 5.45 W)
+03:08:48 START     0009 NULL
+03:18:43 STOP      0009 NULL  n=6046122  594.659 s
+03:18:43 waiting on SUMMARY (10 s) ...
+03:18:45 SUMMARY   0009 NULL  3204.0 J  594.659 s  status ok  flags -
+                    delta 0.0003227 J/key  (LIVE - NULL)
+03:19:10 GETREADY  Exp2bext DUT-PC 0010 LIVE X448 n1727268   meter ok (test reading 5.94 W)
+03:19:20 START     0010 LIVE
+03:29:19 STOP      0010 LIVE  n=1727268  598.475 s
+03:29:19 waiting on SUMMARY (10 s) ...
+03:29:21 SUMMARY   0010 LIVE  5266.8 J  598.475 s  status ok  flags -
+                    0.003049 J/key  (gross, includes the idle baseline)
+03:29:43 GETREADY  Exp2bext DUT-PC 0010 NULL X448 n1727268   meter ok (test reading 5.64 W)
+03:29:53 START     0010 NULL
+03:39:52 STOP      0010 NULL  n=1727268  598.475 s
+03:39:52 waiting on SUMMARY (10 s) ...
+03:39:54 SUMMARY   0010 NULL  3229.2 J  598.475 s  status ok  flags -
+                    delta 0.00118 J/key  (LIVE - NULL)
+03:40:19 GETREADY  Exp2bext DUT-PC 0011 LIVE SecP256r1MLKEM768 n6046122   meter ok (test reading 5.43 W)
+03:40:29 START     0011 LIVE
+03:50:25 STOP      0011 LIVE  n=6046122  595.059 s
+03:50:25 waiting on SUMMARY (10 s) ...
+03:50:27 SUMMARY   0011 LIVE  5158.8 J  595.059 s  status ok  flags -
+                    0.0008532 J/key  (gross, includes the idle baseline)
+03:50:47 GETREADY  Exp2bext DUT-PC 0011 NULL SecP256r1MLKEM768 n6046122   meter ok (test reading 5.40 W)
+03:50:57 START     0011 NULL
+04:00:52 STOP      0011 NULL  n=6046122  595.059 s
+04:00:52 waiting on SUMMARY (10 s) ...
+04:00:54 SUMMARY   0011 NULL  3200.4 J  595.059 s  status ok  flags -
+                    delta 0.0003239 J/key  (LIVE - NULL)
+04:01:17 GETREADY  Exp2bext DUT-PC 0012 LIVE X448MLKEM1024 n1374876   meter ok (test reading 5.45 W)
+04:01:27 START     0012 LIVE
+04:11:25 STOP      0012 LIVE  n=1374876  598.035 s
+04:11:25 waiting on SUMMARY (10 s) ...
+04:11:27 SUMMARY   0012 LIVE  5252.4 J  598.035 s  status ok  flags -
+                    0.00382 J/key  (gross, includes the idle baseline)
+04:11:52 GETREADY  Exp2bext DUT-PC 0012 NULL X448MLKEM1024 n1374876   meter ok (test reading 5.43 W)
+04:12:03 START     0012 NULL
+04:22:00 STOP      0012 NULL  n=1374876  598.036 s
+04:22:00 waiting on SUMMARY (10 s) ...
+04:22:02 SUMMARY   0012 NULL  3225.6 J  598.036 s  status ok  flags -
+                    delta 0.001474 J/key  (LIVE - NULL)
+04:22:25 GETREADY  Exp2bext DUT-PC 0013 LIVE X25519MLKEM768 n5669339   meter ok (test reading 5.42 W)
+04:22:35 START     0013 LIVE
+04:32:31 STOP      0013 LIVE  n=5669339  595.990 s
+04:32:31 waiting on SUMMARY (10 s) ...
+04:32:33 SUMMARY   0013 LIVE  5256.0 J  595.990 s  status ok  flags -
+                    0.0009271 J/key  (gross, includes the idle baseline)
+04:32:58 GETREADY  Exp2bext DUT-PC 0013 NULL X25519MLKEM768 n5669339   meter ok (test reading 5.74 W)
+04:33:09 START     0013 NULL
+04:43:04 STOP      0013 NULL  n=5669339  595.991 s
+04:43:04 waiting on SUMMARY (10 s) ...
+04:43:06 SUMMARY   0013 NULL  3214.8 J  595.991 s  status ok  flags -
+                    delta 0.00036 J/key  (LIVE - NULL)
+04:43:29 GETREADY  Exp2bext DUT-PC 0014 LIVE SecP384r1MLKEM1024 n492679   meter ok (test reading 5.55 W)
+04:43:39 START     0014 LIVE
+04:53:40 STOP      0014 LIVE  n=492679  600.370 s
+04:53:40 waiting on SUMMARY (10 s) ...
+04:53:42 SUMMARY   0014 LIVE  5403.6 J  600.370 s  status ok  flags -
+                    0.01097 J/key  (gross, includes the idle baseline)
+04:54:04 GETREADY  Exp2bext DUT-PC 0014 NULL SecP384r1MLKEM1024 n492679   meter ok (test reading 5.91 W)
+04:54:14 START     0014 NULL
+05:04:14 STOP      0014 NULL  n=492679  600.371 s
+05:04:14 waiting on SUMMARY (10 s) ...
+05:04:16 SUMMARY   0014 NULL  3236.4 J  600.371 s  status ok  flags -
+                    delta 0.004399 J/key  (LIVE - NULL)
+05:04:39 GETREADY  Exp2bext DUT-PC 0015 LIVE X448 n1727268   meter ok (test reading 5.51 W)
+05:04:49 START     0015 LIVE
+05:14:48 STOP      0015 LIVE  n=1727268  598.645 s
+05:14:48 waiting on SUMMARY (10 s) ...
+05:14:50 SUMMARY   0015 LIVE  5263.2 J  598.645 s  status ok  flags -
+                    0.003047 J/key  (gross, includes the idle baseline)
+05:15:13 GETREADY  Exp2bext DUT-PC 0015 NULL X448 n1727268   meter ok (test reading 5.46 W)
+05:15:24 START     0015 NULL
+05:25:22 STOP      0015 NULL  n=1727268  598.645 s
+05:25:22 waiting on SUMMARY (10 s) ...
+05:25:24 SUMMARY   0015 NULL  3225.6 J  598.645 s  status ok  flags -
+                    delta 0.00118 J/key  (LIVE - NULL)
+05:25:46 GETREADY  Exp2bext DUT-PC 0016 LIVE X448 n1727268   meter ok (test reading 5.38 W)
+05:25:57 START     0016 LIVE
+05:35:56 STOP      0016 LIVE  n=1727268  598.750 s
+05:35:56 waiting on SUMMARY (10 s) ...
+05:35:58 SUMMARY   0016 LIVE  5256.0 J  598.750 s  status ok  flags -
+                    0.003043 J/key  (gross, includes the idle baseline)
+05:36:20 GETREADY  Exp2bext DUT-PC 0016 NULL X448 n1727268   meter ok (test reading 5.42 W)
+05:36:30 START     0016 NULL
+05:46:29 STOP      0016 NULL  n=1727268  598.750 s
+05:46:29 waiting on SUMMARY (10 s) ...
+05:46:31 SUMMARY   0016 NULL  3218.4 J  598.750 s  status ok  flags -
+                    delta 0.00118 J/key  (LIVE - NULL)
+05:46:56 GETREADY  Exp2bext DUT-PC 0017 LIVE SecP384r1MLKEM1024 n492679   meter ok (test reading 5.76 W)
+05:47:06 START     0017 LIVE
+05:57:07 STOP      0017 LIVE  n=492679  600.195 s
+05:57:07 waiting on SUMMARY (10 s) ...
+05:57:09 SUMMARY   0017 LIVE  5396.4 J  600.195 s  status ok  flags -
+                    0.01095 J/key  (gross, includes the idle baseline)
+05:57:31 GETREADY  Exp2bext DUT-PC 0017 NULL SecP384r1MLKEM1024 n492679   meter ok (test reading 5.55 W)
+05:57:41 START     0017 NULL
+06:07:41 STOP      0017 NULL  n=492679  600.196 s
+06:07:41 waiting on SUMMARY (10 s) ...
+06:07:43 SUMMARY   0017 NULL  3229.2 J  600.196 s  status ok  flags -
+                    delta 0.004399 J/key  (LIVE - NULL)
+06:08:05 GETREADY  Exp2bext DUT-PC 0018 LIVE SecP256r1MLKEM768 n6046122   meter ok (test reading 5.47 W)
+06:08:16 START     0018 LIVE
+06:18:11 STOP      0018 LIVE  n=6046122  595.039 s
+06:18:11 waiting on SUMMARY (10 s) ...
+06:18:13 SUMMARY   0018 LIVE  5148.0 J  595.039 s  status ok  flags -
+                    0.0008515 J/key  (gross, includes the idle baseline)
+06:18:37 GETREADY  Exp2bext DUT-PC 0018 NULL SecP256r1MLKEM768 n6046122   meter ok (test reading 5.40 W)
+06:18:47 START     0018 NULL
+06:28:42 STOP      0018 NULL  n=6046122  595.039 s
+06:28:42 waiting on SUMMARY (10 s) ...
+06:28:44 SUMMARY   0018 NULL  3204.0 J  595.039 s  status ok  flags -
+                    delta 0.0003215 J/key  (LIVE - NULL)
+06:29:09 GETREADY  Exp2bext DUT-PC 0019 LIVE X25519MLKEM768 n5669339   meter ok (test reading 5.48 W)
+06:29:19 START     0019 LIVE
+06:39:16 STOP      0019 LIVE  n=5669339  596.606 s
+06:39:16 waiting on SUMMARY (10 s) ...
+06:39:18 SUMMARY   0019 LIVE  5252.4 J  596.606 s  status ok  flags -
+                    0.0009265 J/key  (gross, includes the idle baseline)
+06:39:42 GETREADY  Exp2bext DUT-PC 0019 NULL X25519MLKEM768 n5669339   meter ok (test reading 5.41 W)
+06:39:52 START     0019 NULL
+06:49:48 STOP      0019 NULL  n=5669339  596.606 s
+06:49:48 waiting on SUMMARY (10 s) ...
+06:49:50 SUMMARY   0019 NULL  3211.2 J  596.606 s  status ok  flags -
+                    delta 0.00036 J/key  (LIVE - NULL)
+06:50:13 GETREADY  Exp2bext DUT-PC 0020 LIVE X448MLKEM1024 n1374876   meter ok (test reading 5.40 W)
+06:50:23 START     0020 LIVE
+07:00:22 STOP      0020 LIVE  n=1374876  598.178 s
+07:00:22 waiting on SUMMARY (10 s) ...
+07:00:24 SUMMARY   0020 LIVE  5252.4 J  598.178 s  status ok  flags -
+                    0.00382 J/key  (gross, includes the idle baseline)
+07:00:44 GETREADY  Exp2bext DUT-PC 0020 NULL X448MLKEM1024 n1374876   meter ok (test reading 5.65 W)
+07:00:55 START     0020 NULL
+07:10:52 STOP      0020 NULL  n=1374876  598.178 s
+07:10:52 waiting on SUMMARY (10 s) ...
+07:10:54 SUMMARY   0020 NULL  3218.4 J  598.178 s  status ok  flags -
+                    delta 0.001479 J/key  (LIVE - NULL)
+07:11:18 GETREADY  Exp2bext DUT-PC 0021 LIVE X25519MLKEM768 n5669339   meter ok (test reading 5.56 W)
+07:11:29 START     0021 LIVE
+07:21:25 STOP      0021 LIVE  n=5669339  596.092 s
+07:21:25 waiting on SUMMARY (10 s) ...
+07:21:27 SUMMARY   0021 LIVE  5266.8 J  596.092 s  status ok  flags -
+                    0.000929 J/key  (gross, includes the idle baseline)
+07:21:50 GETREADY  Exp2bext DUT-PC 0021 NULL X25519MLKEM768 n5669339   meter ok (test reading 5.91 W)
+07:22:01 START     0021 NULL
+07:31:57 STOP      0021 NULL  n=5669339  596.093 s
+07:31:57 waiting on SUMMARY (10 s) ...
+07:31:59 SUMMARY   0021 NULL  3207.6 J  596.093 s  status ok  flags -
+                    delta 0.0003632 J/key  (LIVE - NULL)
+07:32:24 GETREADY  Exp2bext DUT-PC 0022 LIVE SecP256r1MLKEM768 n6046122   meter ok (test reading 5.44 W)
+07:32:34 START     0022 LIVE
+07:42:29 STOP      0022 LIVE  n=6046122  594.587 s
+07:42:29 waiting on SUMMARY (10 s) ...
+07:42:31 SUMMARY   0022 LIVE  5158.8 J  594.587 s  status ok  flags -
+                    0.0008532 J/key  (gross, includes the idle baseline)
+07:42:56 GETREADY  Exp2bext DUT-PC 0022 NULL SecP256r1MLKEM768 n6046122   meter ok (test reading 5.42 W)
+07:43:06 START     0022 NULL
+07:53:01 STOP      0022 NULL  n=6046122  594.588 s
+07:53:01 waiting on SUMMARY (10 s) ...
+07:53:03 SUMMARY   0022 NULL  3200.4 J  594.588 s  status ok  flags -
+                    delta 0.0003239 J/key  (LIVE - NULL)
+07:53:28 GETREADY  Exp2bext DUT-PC 0023 LIVE X448 n1727268   meter ok (test reading 5.45 W)
+07:53:38 START     0023 LIVE
+08:03:37 STOP      0023 LIVE  n=1727268  598.704 s
+08:03:37 waiting on SUMMARY (10 s) ...
+08:03:39 SUMMARY   0023 LIVE  5274.0 J  598.704 s  status ok  flags -
+                    0.003053 J/key  (gross, includes the idle baseline)
+08:04:03 GETREADY  Exp2bext DUT-PC 0023 NULL X448 n1727268   meter ok (test reading 5.45 W)
+08:04:13 START     0023 NULL
+08:14:11 STOP      0023 NULL  n=1727268  598.705 s
+08:14:11 waiting on SUMMARY (10 s) ...
+08:14:13 SUMMARY   0023 NULL  3229.2 J  598.705 s  status ok  flags -
+                    delta 0.001184 J/key  (LIVE - NULL)
+08:14:37 GETREADY  Exp2bext DUT-PC 0024 LIVE SecP384r1MLKEM1024 n492679   meter ok (test reading 5.35 W)
+08:14:48 START     0024 LIVE
+08:24:48 STOP      0024 LIVE  n=492679  600.184 s
+08:24:48 waiting on SUMMARY (10 s) ...
+08:24:50 SUMMARY   0024 LIVE  5407.2 J  600.184 s  status ok  flags -
+                    0.01098 J/key  (gross, includes the idle baseline)
+08:25:15 GETREADY  Exp2bext DUT-PC 0024 NULL SecP384r1MLKEM1024 n492679   meter ok (test reading 5.44 W)
+08:25:25 START     0024 NULL
+08:35:25 STOP      0024 NULL  n=492679  600.184 s
+08:35:25 waiting on SUMMARY (10 s) ...
+08:35:27 SUMMARY   0024 NULL  3236.4 J  600.184 s  status ok  flags -
+                    delta 0.004406 J/key  (LIVE - NULL)
+08:35:51 GETREADY  Exp2bext DUT-PC 0025 LIVE X448MLKEM1024 n1374876   meter ok (test reading 5.41 W)
+08:36:01 START     0025 LIVE
+08:46:00 STOP      0025 LIVE  n=1374876  598.136 s
+08:46:00 waiting on SUMMARY (10 s) ...
+08:46:02 SUMMARY   0025 LIVE  5259.6 J  598.136 s  status ok  flags -
+                    0.003826 J/key  (gross, includes the idle baseline)
+08:46:24 GETREADY  Exp2bext DUT-PC 0025 NULL X448MLKEM1024 n1374876   meter ok (test reading 5.43 W)
+08:46:34 START     0025 NULL
+08:56:32 STOP      0025 NULL  n=1374876  598.136 s
+08:56:32 waiting on SUMMARY (10 s) ...
+08:56:34 SUMMARY   0025 NULL  3214.8 J  598.136 s  status ok  flags -
+                    delta 0.001487 J/key  (LIVE - NULL)
+^C
+Collector stopped: 50 rows written this session, 0 flagged
+
+Session 20261211-000731-DUT-PC-E2B
+Exp     #  Platform  Algorithm           Role     Keys  Joules  Seconds  Status  Flags  File
+2bext   1  DUT-PC    X448                LIVE  1727268  5274.0    599.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0001-LIVE_X448-n1727268.csv
+2bext   1  DUT-PC    X448                NULL  1727268  3218.4    599.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0001-NULL_X448-n1727268.csv
+                                         delta 2055.6 J   0.00119 J/key   3.43 W
+2bext   2  DUT-PC    SecP384r1MLKEM1024  LIVE   492679  5403.6    599.5  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0002-LIVE_SecP384r1MLKEM1024-n492679.csv
+2bext   2  DUT-PC    SecP384r1MLKEM1024  NULL   492679  3229.2    599.5  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0002-NULL_SecP384r1MLKEM1024-n492679.csv
+                                         delta 2174.4 J   0.004413 J/key   3.63 W
+2bext   3  DUT-PC    SecP256r1MLKEM768   LIVE  6046122  5169.6    595.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0003-LIVE_SecP256r1MLKEM768-n6046122.csv
+2bext   3  DUT-PC    SecP256r1MLKEM768   NULL  6046122  3204.0    595.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0003-NULL_SecP256r1MLKEM768-n6046122.csv
+                                         delta 1965.6 J   0.0003251 J/key   3.30 W
+2bext   4  DUT-PC    X25519MLKEM768      LIVE  5669339  5270.4    596.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0004-LIVE_X25519MLKEM768-n5669339.csv
+2bext   4  DUT-PC    X25519MLKEM768      NULL  5669339  3211.2    596.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0004-NULL_X25519MLKEM768-n5669339.csv
+                                         delta 2059.2 J   0.0003632 J/key   3.45 W
+2bext   5  DUT-PC    X448MLKEM1024       LIVE  1374876  5266.8    598.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0005-LIVE_X448MLKEM1024-n1374876.csv
+2bext   5  DUT-PC    X448MLKEM1024       NULL  1374876  3218.4    598.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0005-NULL_X448MLKEM1024-n1374876.csv
+                                         delta 2048.4 J   0.00149 J/key   3.42 W
+2bext   6  DUT-PC    X25519MLKEM768      LIVE  5669339  5259.6    595.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0006-LIVE_X25519MLKEM768-n5669339.csv
+2bext   6  DUT-PC    X25519MLKEM768      NULL  5669339  3204.0    595.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0006-NULL_X25519MLKEM768-n5669339.csv
+                                         delta 2055.6 J   0.0003626 J/key   3.45 W
+2bext   7  DUT-PC    SecP384r1MLKEM1024  LIVE   492679  5410.8    600.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0007-LIVE_SecP384r1MLKEM1024-n492679.csv
+2bext   7  DUT-PC    SecP384r1MLKEM1024  NULL   492679  3236.4    600.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0007-NULL_SecP384r1MLKEM1024-n492679.csv
+                                         delta 2174.4 J   0.004413 J/key   3.62 W
+2bext   8  DUT-PC    X448MLKEM1024       LIVE  1374876  5259.6    598.3  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0008-LIVE_X448MLKEM1024-n1374876.csv
+2bext   8  DUT-PC    X448MLKEM1024       NULL  1374876  3218.4    598.3  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0008-NULL_X448MLKEM1024-n1374876.csv
+                                         delta 2041.2 J   0.001485 J/key   3.41 W
+2bext   9  DUT-PC    SecP256r1MLKEM768   LIVE  6046122  5155.2    594.7  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0009-LIVE_SecP256r1MLKEM768-n6046122.csv
+2bext   9  DUT-PC    SecP256r1MLKEM768   NULL  6046122  3204.0    594.7  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0009-NULL_SecP256r1MLKEM768-n6046122.csv
+                                         delta 1951.2 J   0.0003227 J/key   3.28 W
+2bext  10  DUT-PC    X448                LIVE  1727268  5266.8    598.5  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0010-LIVE_X448-n1727268.csv
+2bext  10  DUT-PC    X448                NULL  1727268  3229.2    598.5  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0010-NULL_X448-n1727268.csv
+                                         delta 2037.6 J   0.00118 J/key   3.40 W
+2bext  11  DUT-PC    SecP256r1MLKEM768   LIVE  6046122  5158.8    595.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0011-LIVE_SecP256r1MLKEM768-n6046122.csv
+2bext  11  DUT-PC    SecP256r1MLKEM768   NULL  6046122  3200.4    595.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0011-NULL_SecP256r1MLKEM768-n6046122.csv
+                                         delta 1958.4 J   0.0003239 J/key   3.29 W
+2bext  12  DUT-PC    X448MLKEM1024       LIVE  1374876  5252.4    598.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0012-LIVE_X448MLKEM1024-n1374876.csv
+2bext  12  DUT-PC    X448MLKEM1024       NULL  1374876  3225.6    598.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0012-NULL_X448MLKEM1024-n1374876.csv
+                                         delta 2026.8 J   0.001474 J/key   3.39 W
+2bext  13  DUT-PC    X25519MLKEM768      LIVE  5669339  5256.0    596.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0013-LIVE_X25519MLKEM768-n5669339.csv
+2bext  13  DUT-PC    X25519MLKEM768      NULL  5669339  3214.8    596.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0013-NULL_X25519MLKEM768-n5669339.csv
+                                         delta 2041.2 J   0.00036 J/key   3.42 W
+2bext  14  DUT-PC    SecP384r1MLKEM1024  LIVE   492679  5403.6    600.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0014-LIVE_SecP384r1MLKEM1024-n492679.csv
+2bext  14  DUT-PC    SecP384r1MLKEM1024  NULL   492679  3236.4    600.4  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0014-NULL_SecP384r1MLKEM1024-n492679.csv
+                                         delta 2167.2 J   0.004399 J/key   3.61 W
+2bext  15  DUT-PC    X448                LIVE  1727268  5263.2    598.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0015-LIVE_X448-n1727268.csv
+2bext  15  DUT-PC    X448                NULL  1727268  3225.6    598.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0015-NULL_X448-n1727268.csv
+                                         delta 2037.6 J   0.00118 J/key   3.40 W
+2bext  16  DUT-PC    X448                LIVE  1727268  5256.0    598.8  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0016-LIVE_X448-n1727268.csv
+2bext  16  DUT-PC    X448                NULL  1727268  3218.4    598.8  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0016-NULL_X448-n1727268.csv
+                                         delta 2037.6 J   0.00118 J/key   3.40 W
+2bext  17  DUT-PC    SecP384r1MLKEM1024  LIVE   492679  5396.4    600.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0017-LIVE_SecP384r1MLKEM1024-n492679.csv
+2bext  17  DUT-PC    SecP384r1MLKEM1024  NULL   492679  3229.2    600.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0017-NULL_SecP384r1MLKEM1024-n492679.csv
+                                         delta 2167.2 J   0.004399 J/key   3.61 W
+2bext  18  DUT-PC    SecP256r1MLKEM768   LIVE  6046122  5148.0    595.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0018-LIVE_SecP256r1MLKEM768-n6046122.csv
+2bext  18  DUT-PC    SecP256r1MLKEM768   NULL  6046122  3204.0    595.0  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0018-NULL_SecP256r1MLKEM768-n6046122.csv
+                                         delta 1944.0 J   0.0003215 J/key   3.27 W
+2bext  19  DUT-PC    X25519MLKEM768      LIVE  5669339  5252.4    596.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0019-LIVE_X25519MLKEM768-n5669339.csv
+2bext  19  DUT-PC    X25519MLKEM768      NULL  5669339  3211.2    596.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0019-NULL_X25519MLKEM768-n5669339.csv
+                                         delta 2041.2 J   0.00036 J/key   3.42 W
+2bext  20  DUT-PC    X448MLKEM1024       LIVE  1374876  5252.4    598.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0020-LIVE_X448MLKEM1024-n1374876.csv
+2bext  20  DUT-PC    X448MLKEM1024       NULL  1374876  3218.4    598.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0020-NULL_X448MLKEM1024-n1374876.csv
+                                         delta 2034.0 J   0.001479 J/key   3.40 W
+2bext  21  DUT-PC    X25519MLKEM768      LIVE  5669339  5266.8    596.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0021-LIVE_X25519MLKEM768-n5669339.csv
+2bext  21  DUT-PC    X25519MLKEM768      NULL  5669339  3207.6    596.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0021-NULL_X25519MLKEM768-n5669339.csv
+                                         delta 2059.2 J   0.0003632 J/key   3.45 W
+2bext  22  DUT-PC    SecP256r1MLKEM768   LIVE  6046122  5158.8    594.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0022-LIVE_SecP256r1MLKEM768-n6046122.csv
+2bext  22  DUT-PC    SecP256r1MLKEM768   NULL  6046122  3200.4    594.6  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0022-NULL_SecP256r1MLKEM768-n6046122.csv
+                                         delta 1958.4 J   0.0003239 J/key   3.29 W
+2bext  23  DUT-PC    X448                LIVE  1727268  5274.0    598.7  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0023-LIVE_X448-n1727268.csv
+2bext  23  DUT-PC    X448                NULL  1727268  3229.2    598.7  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0023-NULL_X448-n1727268.csv
+                                         delta 2044.8 J   0.001184 J/key   3.42 W
+2bext  24  DUT-PC    SecP384r1MLKEM1024  LIVE   492679  5407.2    600.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0024-LIVE_SecP384r1MLKEM1024-n492679.csv
+2bext  24  DUT-PC    SecP384r1MLKEM1024  NULL   492679  3236.4    600.2  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0024-NULL_SecP384r1MLKEM1024-n492679.csv
+                                         delta 2170.8 J   0.004406 J/key   3.62 W
+2bext  25  DUT-PC    X448MLKEM1024       LIVE  1374876  5259.6    598.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0025-LIVE_X448MLKEM1024-n1374876.csv
+2bext  25  DUT-PC    X448MLKEM1024       NULL  1374876  3214.8    598.1  ok             20261211-000731-DUT-PC-E2B-Exp2bext-0025-NULL_X448MLKEM1024-n1374876.csv
+                                         delta 2044.8 J   0.001487 J/key   3.42 W
+cameron@Collector2:~$
+\end{Verbatim}
+
+\section{Mac}
+\subsection{Session 20261210-142725-DUT-Mac-E2B (stopped by hand after 4 repeats)}
+Collector 1 (192.168.55.200), 20 pairs. Stopped by hand after four of the five repeats (20 of 25 pairs) to save time.
+
+Command as typed:
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --internet-always
+\end{Verbatim}
+
+\begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\scriptsize]
+cameron@DUT-Mac pqc % sudo python3 ~/pqc/E2/experimenter_e2.py --method library --conditions ~/pqc/E2/conditions_e2b_ext.csv --subexp bext --repeats 5 --internet-always
+E2 key generation (library)  DUT-Mac   experimenter_e2 v20261020.2345 | e2_common v20261014.2301 | platform_env v20261020.2345 | harness v20261013.1537
+Method       : library (in-process libcrypto)
+Plan         : 25 pairs (50 runs), about 8 h 54 min, ETA 23:25
+Collector running and Monitored TC66 meter is in the power path of THIS board (DUT-Mac)? [y/n]: y
+external FAN RUNNING (own supply)? [y/n]: y
+Environment  : clock left at the board's default
+Reference    : T_ref 35.4 C, thermal gate target 40.4 C
+Calibrating  : 10 s per condition, in-process
+[pair 1/25] X448MLKEM1024    LIVE  14459981 keys    611.901 s  ok  14:53:56
+[pair 1/25] X448MLKEM1024    NULL  14459981 keys    611.911 s  ok  14:53:56
+[pair 2/25] X448             LIVE  33977445 keys    628.335 s  ok  15:19:13
+[pair 2/25] X448             NULL  33977445 keys    628.346 s  ok  15:19:13
+[pair 3/25] SecP256r1MLKEM768 LIVE  25357830 keys    616.813 s  ok  15:43:32
+[pair 3/25] SecP256r1MLKEM768 NULL  25357830 keys    616.823 s  ok  15:43:32
+[pair 4/25] SecP384r1MLKEM1024 LIVE   1638185 keys    615.805 s  ok  16:09:32
+[pair 4/25] SecP384r1MLKEM1024 NULL   1638185 keys    615.813 s  ok  16:09:32
+[pair 5/25] X25519MLKEM768   LIVE  20779029 keys    625.884 s  ok  16:37:06
+[pair 5/25] X25519MLKEM768   NULL  20779029 keys    625.890 s  ok  16:37:06
+[pair 6/25] SecP256r1MLKEM768 LIVE  25357830 keys    619.035 s  ok  17:06:20
+[pair 6/25] SecP256r1MLKEM768 NULL  25357830 keys    619.038 s  ok  17:06:20
+[pair 7/25] X25519MLKEM768   LIVE  20779029 keys    626.791 s  ok  17:34:23
+[pair 7/25] X25519MLKEM768   NULL  20779029 keys    626.801 s  ok  17:34:23
+[pair 8/25] X448             LIVE  33977445 keys    629.296 s  ok  18:02:35
+[pair 8/25] X448             NULL  33977445 keys    629.307 s  ok  18:02:35
+[pair 9/25] X448MLKEM1024    LIVE  14459981 keys    615.141 s  ok  18:28:18
+[pair 9/25] X448MLKEM1024    NULL  14459981 keys    615.145 s  ok  18:28:18
+[pair 10/25] SecP384r1MLKEM1024 LIVE   1638185 keys    616.856 s  ok  18:56:00
+[pair 10/25] SecP384r1MLKEM1024 NULL   1638185 keys    616.857 s  ok  18:56:00
+[pair 11/25] X448             LIVE  33977445 keys    630.081 s  ok  19:24:36
+[pair 11/25] X448             NULL  33977445 keys    630.091 s  ok  19:24:36
+[pair 12/25] X448MLKEM1024    LIVE  14459981 keys    615.781 s  ok  19:51:52
+[pair 12/25] X448MLKEM1024    NULL  14459981 keys    615.789 s  ok  19:51:52
+[pair 13/25] SecP256r1MLKEM768 LIVE  25357830 keys    619.741 s  ok  20:20:35
+[pair 13/25] SecP256r1MLKEM768 NULL  25357830 keys    619.751 s  ok  20:20:35
+[pair 14/25] SecP384r1MLKEM1024 LIVE   1638185 keys    617.053 s  ok  20:48:40
+[pair 14/25] SecP384r1MLKEM1024 NULL   1638185 keys    617.060 s  ok  20:48:40
+[pair 15/25] X25519MLKEM768   LIVE  20779029 keys    626.003 s  ok  21:16:28
+[pair 15/25] X25519MLKEM768   NULL  20779029 keys    626.013 s  ok  21:16:28
+[pair 16/25] SecP256r1MLKEM768 LIVE  25357830 keys    619.822 s  ok  21:44:18
+[pair 16/25] SecP256r1MLKEM768 NULL  25357830 keys    619.832 s  ok  21:44:18
+[pair 17/25] X25519MLKEM768   LIVE  20779029 keys    626.233 s  ok  22:12:17
+[pair 17/25] X25519MLKEM768   NULL  20779029 keys    626.236 s  ok  22:12:17
+[pair 18/25] SecP384r1MLKEM1024 LIVE   1638185 keys    616.385 s  ok  22:39:24
+[pair 18/25] SecP384r1MLKEM1024 NULL   1638185 keys    616.395 s  ok  22:39:24
+[pair 19/25] X448MLKEM1024    LIVE  14459981 keys    615.997 s  ok  23:08:05
+[pair 19/25] X448MLKEM1024    NULL  14459981 keys    616.007 s  ok  23:08:05
+[pair 20/25] X448             LIVE  33977445 keys    629.348 s  ok  23:35:27
+[pair 20/25] X448             NULL  33977445 keys    629.351 s  ok  23:35:27
+23:41:36 teardown: restored governor/fan/thermal policy/cpu clock and background jobs
+[pair 21/25] X448             LIVE  18888000 keys    347.662 s  interrupted  23:41:36   interrupted
+23:41:36 No errors.
+23:41:36 SESSION ABORTED: terminated
+SESSION ABORTED after 20/25 pairs: terminated
+Resume with:  sudo python3 ~/pqc/E2/experimenter_e2.py --method library --resume /Users/cameron/E2/20261210-142725-DUT-Mac-E2B/schedule.csv
+cameron@DUT-Mac pqc %
+
+cameron@Collector:~$ python3 ~/pqc/collector/collector.py
+
+Collector v20261016.1410
+meter: TC66C on /dev/serial/by-id/usb-RuiDeng_TC66_USB_Type-C_Meter_TC66-if00  ok (2.28 W)
+listening: UDP 0.0.0.0:65432
+output: /home/cameron/E<n>  (created on the first GETREADY for each experiment)
+summary timeout 10 s
+Waiting for GETREADY (Ctrl+C to exit)...
+14:29:23 GETREADY  Exp2bext DUT-Mac 0001 LIVE X448MLKEM1024 n14459981   meter ok (test reading 2.27 W)
+14:29:55 START     0001 LIVE
+14:40:07 STOP      0001 LIVE  n=14459981  611.901 s
+14:40:07 waiting on SUMMARY (10 s) ...
+14:40:09 SUMMARY   0001 LIVE  6786.0 J  611.901 s  status ok  flags -
+                    0.0004693 J/key  (gross, includes the idle baseline)
+14:40:10 GETREADY  Exp2bext DUT-Mac 0001 NULL X448MLKEM1024 n14459981   meter ok (test reading 2.28 W)
+14:43:42 START     0001 NULL
+14:53:54 STOP      0001 NULL  n=14459981  611.911 s
+14:53:54 waiting on SUMMARY (10 s) ...
+14:53:56 SUMMARY   0001 NULL  1623.6 J  611.911 s  status ok  flags -
+                    delta 0.000357 J/key  (LIVE - NULL)
+14:53:56 GETREADY  Exp2bext DUT-Mac 0002 LIVE X448 n33977445   meter ok (test reading 2.56 W)
+14:54:14 START     0002 LIVE
+15:04:42 STOP      0002 LIVE  n=33977445  628.335 s
+15:04:42 waiting on SUMMARY (10 s) ...
+15:04:44 SUMMARY   0002 LIVE  7092.0 J  628.335 s  status ok  flags -
+                    0.0002087 J/key  (gross, includes the idle baseline)
+15:04:45 GETREADY  Exp2bext DUT-Mac 0002 NULL X448 n33977445   meter ok (test reading 2.42 W)
+15:08:43 START     0002 NULL
+15:19:11 STOP      0002 NULL  n=33977445  628.346 s
+15:19:11 waiting on SUMMARY (10 s) ...
+15:19:13 SUMMARY   0002 NULL  1659.6 J  628.346 s  status ok  flags -
+                    delta 0.0001599 J/key  (LIVE - NULL)
+15:19:14 GETREADY  Exp2bext DUT-Mac 0003 LIVE SecP256r1MLKEM768 n25357830   meter ok (test reading 2.44 W)
+15:19:30 START     0003 LIVE
+15:29:47 STOP      0003 LIVE  n=25357830  616.813 s
+15:29:47 waiting on SUMMARY (10 s) ...
+15:29:49 SUMMARY   0003 LIVE  7506.0 J  616.813 s  status ok  flags -
+                    0.000296 J/key  (gross, includes the idle baseline)
+15:29:49 GETREADY  Exp2bext DUT-Mac 0003 NULL SecP256r1MLKEM768 n25357830   meter ok (test reading 3.45 W)
+15:33:13 START     0003 NULL
+15:43:30 STOP      0003 NULL  n=25357830  616.823 s
+15:43:30 waiting on SUMMARY (10 s) ...
+15:43:32 SUMMARY   0003 NULL  1634.4 J  616.823 s  status ok  flags -
+                    delta 0.0002315 J/key  (LIVE - NULL)
+15:43:32 GETREADY  Exp2bext DUT-Mac 0004 LIVE SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.46 W)
+15:43:49 START     0004 LIVE
+15:54:05 STOP      0004 LIVE  n=1638185  615.805 s
+15:54:05 waiting on SUMMARY (10 s) ...
+15:54:07 SUMMARY   0004 LIVE  7066.8 J  615.805 s  status ok  flags -
+                    0.004314 J/key  (gross, includes the idle baseline)
+15:54:08 GETREADY  Exp2bext DUT-Mac 0004 NULL SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.55 W)
+15:59:14 START     0004 NULL
+16:09:30 STOP      0004 NULL  n=1638185  615.813 s
+16:09:30 waiting on SUMMARY (10 s) ...
+16:09:32 SUMMARY   0004 NULL  1648.8 J  615.813 s  status ok  flags -
+                    delta 0.003307 J/key  (LIVE - NULL)
+16:09:32 GETREADY  Exp2bext DUT-Mac 0005 LIVE X25519MLKEM768 n20779029   meter ok (test reading 2.83 W)
+16:10:02 START     0005 LIVE
+16:20:28 STOP      0005 LIVE  n=20779029  625.884 s
+16:20:28 waiting on SUMMARY (10 s) ...
+16:20:30 SUMMARY   0005 LIVE  7250.4 J  625.884 s  status ok  flags -
+                    0.0003489 J/key  (gross, includes the idle baseline)
+16:20:31 GETREADY  Exp2bext DUT-Mac 0005 NULL X25519MLKEM768 n20779029   meter ok (test reading 2.47 W)
+16:26:38 START     0005 NULL
+16:37:04 STOP      0005 NULL  n=20779029  625.890 s
+16:37:04 waiting on SUMMARY (10 s) ...
+16:37:06 SUMMARY   0005 NULL  1663.2 J  625.890 s  status ok  flags -
+                    delta 0.0002689 J/key  (LIVE - NULL)
+16:37:07 GETREADY  Exp2bext DUT-Mac 0006 LIVE SecP256r1MLKEM768 n25357830   meter ok (test reading 2.83 W)
+16:37:45 START     0006 LIVE
+16:48:04 STOP      0006 LIVE  n=25357830  619.035 s
+16:48:04 waiting on SUMMARY (10 s) ...
+16:48:06 SUMMARY   0006 LIVE  7419.6 J  619.035 s  status ok  flags -
+                    0.0002926 J/key  (gross, includes the idle baseline)
+16:48:07 GETREADY  Exp2bext DUT-Mac 0006 NULL SecP256r1MLKEM768 n25357830   meter ok (test reading 2.65 W)
+16:55:59 START     0006 NULL
+17:06:18 STOP      0006 NULL  n=25357830  619.038 s
+17:06:18 waiting on SUMMARY (10 s) ...
+17:06:20 SUMMARY   0006 NULL  1638.0 J  619.038 s  status ok  flags -
+                    delta 0.000228 J/key  (LIVE - NULL)
+17:06:21 GETREADY  Exp2bext DUT-Mac 0007 LIVE X25519MLKEM768 n20779029   meter ok (test reading 2.73 W)
+17:07:00 START     0007 LIVE
+17:17:27 STOP      0007 LIVE  n=20779029  626.791 s
+17:17:27 waiting on SUMMARY (10 s) ...
+17:17:29 SUMMARY   0007 LIVE  7236.0 J  626.791 s  status ok  flags -
+                    0.0003482 J/key  (gross, includes the idle baseline)
+17:17:30 GETREADY  Exp2bext DUT-Mac 0007 NULL X25519MLKEM768 n20779029   meter ok (test reading 2.67 W)
+17:23:54 START     0007 NULL
+17:34:21 STOP      0007 NULL  n=20779029  626.801 s
+17:34:21 waiting on SUMMARY (10 s) ...
+17:34:23 SUMMARY   0007 NULL  1648.8 J  626.801 s  status ok  flags -
+                    delta 0.0002689 J/key  (LIVE - NULL)
+17:34:24 GETREADY  Exp2bext DUT-Mac 0008 LIVE X448 n33977445   meter ok (test reading 2.49 W)
+17:34:52 START     0008 LIVE
+17:45:21 STOP      0008 LIVE  n=33977445  629.296 s
+17:45:21 waiting on SUMMARY (10 s) ...
+17:45:23 SUMMARY   0008 LIVE  7041.6 J  629.296 s  status ok  flags -
+                    0.0002072 J/key  (gross, includes the idle baseline)
+17:45:24 GETREADY  Exp2bext DUT-Mac 0008 NULL X448 n33977445   meter ok (test reading 2.45 W)
+17:52:04 START     0008 NULL
+18:02:33 STOP      0008 NULL  n=33977445  629.307 s
+18:02:33 waiting on SUMMARY (10 s) ...
+18:02:35 SUMMARY   0008 NULL  1663.2 J  629.307 s  status ok  flags -
+                    delta 0.0001583 J/key  (LIVE - NULL)
+18:02:36 GETREADY  Exp2bext DUT-Mac 0009 LIVE X448MLKEM1024 n14459981   meter ok (test reading 2.72 W)
+18:03:01 START     0009 LIVE
+18:13:16 STOP      0009 LIVE  n=14459981  615.141 s
+18:13:16 waiting on SUMMARY (10 s) ...
+18:13:18 SUMMARY   0009 LIVE  6919.2 J  615.141 s  status ok  flags -
+                    0.0004785 J/key  (gross, includes the idle baseline)
+18:13:19 GETREADY  Exp2bext DUT-Mac 0009 NULL X448MLKEM1024 n14459981   meter ok (test reading 2.43 W)
+18:18:01 START     0009 NULL
+18:28:16 STOP      0009 NULL  n=14459981  615.145 s
+18:28:16 waiting on SUMMARY (10 s) ...
+18:28:18 SUMMARY   0009 NULL  1620.0 J  615.145 s  status ok  flags -
+                    delta 0.0003665 J/key  (LIVE - NULL)
+18:28:19 GETREADY  Exp2bext DUT-Mac 0010 LIVE SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.55 W)
+18:28:42 START     0010 LIVE
+18:38:59 STOP      0010 LIVE  n=1638185  616.856 s
+18:38:59 waiting on SUMMARY (10 s) ...
+18:39:01 SUMMARY   0010 LIVE  7020.0 J  616.856 s  status ok  flags -
+                    0.004285 J/key  (gross, includes the idle baseline)
+18:39:01 GETREADY  Exp2bext DUT-Mac 0010 NULL SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.73 W)
+18:45:41 START     0010 NULL
+18:55:58 STOP      0010 NULL  n=1638185  616.857 s
+18:55:58 waiting on SUMMARY (10 s) ...
+18:56:00 SUMMARY   0010 NULL  1627.2 J  616.857 s  status ok  flags -
+                    delta 0.003292 J/key  (LIVE - NULL)
+18:56:01 GETREADY  Exp2bext DUT-Mac 0011 LIVE X448 n33977445   meter ok (test reading 2.89 W)
+18:56:34 START     0011 LIVE
+19:07:04 STOP      0011 LIVE  n=33977445  630.081 s
+19:07:04 waiting on SUMMARY (10 s) ...
+19:07:06 SUMMARY   0011 LIVE  7038.0 J  630.081 s  status ok  flags -
+                    0.0002071 J/key  (gross, includes the idle baseline)
+19:07:07 GETREADY  Exp2bext DUT-Mac 0011 NULL X448 n33977445   meter ok (test reading 2.74 W)
+19:14:04 START     0011 NULL
+19:24:34 STOP      0011 NULL  n=33977445  630.091 s
+19:24:34 waiting on SUMMARY (10 s) ...
+19:24:36 SUMMARY   0011 NULL  1670.4 J  630.091 s  status ok  flags -
+                    delta 0.000158 J/key  (LIVE - NULL)
+19:24:37 GETREADY  Exp2bext DUT-Mac 0012 LIVE X448MLKEM1024 n14459981   meter ok (test reading 2.60 W)
+19:25:06 START     0012 LIVE
+19:35:22 STOP      0012 LIVE  n=14459981  615.781 s
+19:35:22 waiting on SUMMARY (10 s) ...
+19:35:24 SUMMARY   0012 LIVE  6897.6 J  615.781 s  status ok  flags -
+                    0.000477 J/key  (gross, includes the idle baseline)
+19:35:25 GETREADY  Exp2bext DUT-Mac 0012 NULL X448MLKEM1024 n14459981   meter ok (test reading 2.78 W)
+19:41:34 START     0012 NULL
+19:51:50 STOP      0012 NULL  n=14459981  615.789 s
+19:51:50 waiting on SUMMARY (10 s) ...
+19:51:52 SUMMARY   0012 NULL  1630.8 J  615.789 s  status ok  flags -
+                    delta 0.0003642 J/key  (LIVE - NULL)
+19:51:53 GETREADY  Exp2bext DUT-Mac 0013 LIVE SecP256r1MLKEM768 n25357830   meter ok (test reading 3.04 W)
+19:52:19 START     0013 LIVE
+20:02:39 STOP      0013 LIVE  n=25357830  619.741 s
+20:02:39 waiting on SUMMARY (10 s) ...
+20:02:41 SUMMARY   0013 LIVE  7387.2 J  619.741 s  status ok  flags -
+                    0.0002913 J/key  (gross, includes the idle baseline)
+20:02:41 GETREADY  Exp2bext DUT-Mac 0013 NULL SecP256r1MLKEM768 n25357830   meter ok (test reading 2.68 W)
+20:10:13 START     0013 NULL
+20:20:33 STOP      0013 NULL  n=25357830  619.751 s
+20:20:33 waiting on SUMMARY (10 s) ...
+20:20:35 SUMMARY   0013 NULL  1638.0 J  619.751 s  status ok  flags -
+                    delta 0.0002267 J/key  (LIVE - NULL)
+20:20:36 GETREADY  Exp2bext DUT-Mac 0014 LIVE SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.93 W)
+20:20:59 START     0014 LIVE
+20:31:16 STOP      0014 LIVE  n=1638185  617.053 s
+20:31:16 waiting on SUMMARY (10 s) ...
+20:31:18 SUMMARY   0014 LIVE  7030.8 J  617.053 s  status ok  flags -
+                    0.004292 J/key  (gross, includes the idle baseline)
+20:31:19 GETREADY  Exp2bext DUT-Mac 0014 NULL SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.52 W)
+20:38:21 START     0014 NULL
+20:48:38 STOP      0014 NULL  n=1638185  617.060 s
+20:48:38 waiting on SUMMARY (10 s) ...
+20:48:40 SUMMARY   0014 NULL  1623.6 J  617.060 s  status ok  flags -
+                    delta 0.003301 J/key  (LIVE - NULL)
+20:48:41 GETREADY  Exp2bext DUT-Mac 0015 LIVE X25519MLKEM768 n20779029   meter ok (test reading 2.37 W)
+20:49:09 START     0015 LIVE
+20:59:35 STOP      0015 LIVE  n=20779029  626.003 s
+20:59:35 waiting on SUMMARY (10 s) ...
+20:59:37 SUMMARY   0015 LIVE  7257.6 J  626.003 s  status ok  flags -
+                    0.0003493 J/key  (gross, includes the idle baseline)
+20:59:38 GETREADY  Exp2bext DUT-Mac 0015 NULL X25519MLKEM768 n20779029   meter ok (test reading 2.60 W)
+21:06:00 START     0015 NULL
+21:16:26 STOP      0015 NULL  n=20779029  626.013 s
+21:16:26 waiting on SUMMARY (10 s) ...
+21:16:28 SUMMARY   0015 NULL  1652.4 J  626.013 s  status ok  flags -
+                    delta 0.0002698 J/key  (LIVE - NULL)
+21:16:29 GETREADY  Exp2bext DUT-Mac 0016 LIVE SecP256r1MLKEM768 n25357830   meter ok (test reading 2.55 W)
+21:16:55 START     0016 LIVE
+21:27:15 STOP      0016 LIVE  n=25357830  619.822 s
+21:27:15 waiting on SUMMARY (10 s) ...
+21:27:17 SUMMARY   0016 LIVE  7387.2 J  619.822 s  status ok  flags -
+                    0.0002913 J/key  (gross, includes the idle baseline)
+21:27:18 GETREADY  Exp2bext DUT-Mac 0016 NULL SecP256r1MLKEM768 n25357830   meter ok (test reading 2.57 W)
+21:33:56 START     0016 NULL
+21:44:16 STOP      0016 NULL  n=25357830  619.832 s
+21:44:16 waiting on SUMMARY (10 s) ...
+21:44:18 SUMMARY   0016 NULL  1627.2 J  619.832 s  status ok  flags -
+                    delta 0.0002271 J/key  (LIVE - NULL)
+21:44:19 GETREADY  Exp2bext DUT-Mac 0017 LIVE X25519MLKEM768 n20779029   meter ok (test reading 2.51 W)
+21:44:47 START     0017 LIVE
+21:55:13 STOP      0017 LIVE  n=20779029  626.233 s
+21:55:13 waiting on SUMMARY (10 s) ...
+21:55:15 SUMMARY   0017 LIVE  7257.6 J  626.233 s  status ok  flags -
+                    0.0003493 J/key  (gross, includes the idle baseline)
+21:55:16 GETREADY  Exp2bext DUT-Mac 0017 NULL X25519MLKEM768 n20779029   meter ok (test reading 2.54 W)
+22:01:49 START     0017 NULL
+22:12:15 STOP      0017 NULL  n=20779029  626.236 s
+22:12:15 waiting on SUMMARY (10 s) ...
+22:12:17 SUMMARY   0017 NULL  1656.0 J  626.236 s  status ok  flags -
+                    delta 0.0002696 J/key  (LIVE - NULL)
+22:12:18 GETREADY  Exp2bext DUT-Mac 0018 LIVE SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.78 W)
+22:12:43 START     0018 LIVE
+22:22:59 STOP      0018 LIVE  n=1638185  616.385 s
+22:22:59 waiting on SUMMARY (10 s) ...
+22:23:02 SUMMARY   0018 LIVE  7009.2 J  616.385 s  status ok  flags -
+                    0.004279 J/key  (gross, includes the idle baseline)
+22:23:02 GETREADY  Exp2bext DUT-Mac 0018 NULL SecP384r1MLKEM1024 n1638185   meter ok (test reading 2.83 W)
+22:29:05 START     0018 NULL
+22:39:22 STOP      0018 NULL  n=1638185  616.395 s
+22:39:22 waiting on SUMMARY (10 s) ...
+22:39:24 SUMMARY   0018 NULL  1623.6 J  616.395 s  status ok  flags -
+                    delta 0.003288 J/key  (LIVE - NULL)
+22:39:24 GETREADY  Exp2bext DUT-Mac 0019 LIVE X448MLKEM1024 n14459981   meter ok (test reading 2.84 W)
+22:39:49 START     0019 LIVE
+22:50:05 STOP      0019 LIVE  n=14459981  615.997 s
+22:50:05 waiting on SUMMARY (10 s) ...
+22:50:07 SUMMARY   0019 LIVE  6922.8 J  615.997 s  status ok  flags -
+                    0.0004788 J/key  (gross, includes the idle baseline)
+22:50:08 GETREADY  Exp2bext DUT-Mac 0019 NULL X448MLKEM1024 n14459981   meter ok (test reading 2.54 W)
+22:57:47 START     0019 NULL
+23:08:03 STOP      0019 NULL  n=14459981  616.007 s
+23:08:03 waiting on SUMMARY (10 s) ...
+23:08:05 SUMMARY   0019 NULL  1620.0 J  616.007 s  status ok  flags -
+                    delta 0.0003667 J/key  (LIVE - NULL)
+23:08:06 GETREADY  Exp2bext DUT-Mac 0020 LIVE X448 n33977445   meter ok (test reading 2.38 W)
+23:08:31 START     0020 LIVE
+23:19:00 STOP      0020 LIVE  n=33977445  629.348 s
+23:19:00 waiting on SUMMARY (10 s) ...
+23:19:02 SUMMARY   0020 LIVE  7020.0 J  629.348 s  status ok  flags -
+                    0.0002066 J/key  (gross, includes the idle baseline)
+23:19:03 GETREADY  Exp2bext DUT-Mac 0020 NULL X448 n33977445   meter ok (test reading 2.97 W)
+23:24:55 START     0020 NULL
+23:35:25 STOP      0020 NULL  n=33977445  629.351 s
+23:35:25 waiting on SUMMARY (10 s) ...
+23:35:27 SUMMARY   0020 NULL  1659.6 J  629.351 s  status ok  flags -
+                    delta 0.0001578 J/key  (LIVE - NULL)
+23:35:27 GETREADY  Exp2bext DUT-Mac 0021 LIVE X448 n33977445   meter ok (test reading 2.31 W)
+23:35:48 START     0021 LIVE
+23:41:36 STOP      0021 LIVE  n=18888000  347.662 s
+23:41:36 waiting on SUMMARY (10 s) ...
+^C23:41:41 ROW       0021 LIVE  3967.2 J  347.662 s  status interrupted  flags no_summary
+                    0.00021 J/key  (gross, includes the idle baseline)
+
+Collector stopped: 41 rows written this session, 1 flagged
+
+Session 20261210-142725-DUT-Mac-E2B
+Exp     #  Platform  Algorithm           Role      Keys  Joules  Seconds  Status       Flags       File
+2bext   1  DUT-Mac   X448MLKEM1024       LIVE  14459981  6786.0    611.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0001-LIVE_X448MLKEM1024-n14459981.csv
+2bext   1  DUT-Mac   X448MLKEM1024       NULL  14459981  1623.6    611.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0001-NULL_X448MLKEM1024-n14459981.csv
+                                         delta 5162.4 J   0.000357 J/key   8.44 W
+2bext   2  DUT-Mac   X448                LIVE  33977445  7092.0    628.3  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0002-LIVE_X448-n33977445.csv
+2bext   2  DUT-Mac   X448                NULL  33977445  1659.6    628.3  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0002-NULL_X448-n33977445.csv
+                                         delta 5432.4 J   0.0001599 J/key   8.65 W
+2bext   3  DUT-Mac   SecP256r1MLKEM768   LIVE  25357830  7506.0    616.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0003-LIVE_SecP256r1MLKEM768-n25357830.csv
+2bext   3  DUT-Mac   SecP256r1MLKEM768   NULL  25357830  1634.4    616.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0003-NULL_SecP256r1MLKEM768-n25357830.csv
+                                         delta 5871.6 J   0.0002315 J/key   9.52 W
+2bext   4  DUT-Mac   SecP384r1MLKEM1024  LIVE   1638185  7066.8    615.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0004-LIVE_SecP384r1MLKEM1024-n1638185.csv
+2bext   4  DUT-Mac   SecP384r1MLKEM1024  NULL   1638185  1648.8    615.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0004-NULL_SecP384r1MLKEM1024-n1638185.csv
+                                         delta 5418.0 J   0.003307 J/key   8.80 W
+2bext   5  DUT-Mac   X25519MLKEM768      LIVE  20779029  7250.4    625.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0005-LIVE_X25519MLKEM768-n20779029.csv
+2bext   5  DUT-Mac   X25519MLKEM768      NULL  20779029  1663.2    625.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0005-NULL_X25519MLKEM768-n20779029.csv
+                                         delta 5587.2 J   0.0002689 J/key   8.93 W
+2bext   6  DUT-Mac   SecP256r1MLKEM768   LIVE  25357830  7419.6    619.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0006-LIVE_SecP256r1MLKEM768-n25357830.csv
+2bext   6  DUT-Mac   SecP256r1MLKEM768   NULL  25357830  1638.0    619.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0006-NULL_SecP256r1MLKEM768-n25357830.csv
+                                         delta 5781.6 J   0.000228 J/key   9.34 W
+2bext   7  DUT-Mac   X25519MLKEM768      LIVE  20779029  7236.0    626.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0007-LIVE_X25519MLKEM768-n20779029.csv
+2bext   7  DUT-Mac   X25519MLKEM768      NULL  20779029  1648.8    626.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0007-NULL_X25519MLKEM768-n20779029.csv
+                                         delta 5587.2 J   0.0002689 J/key   8.91 W
+2bext   8  DUT-Mac   X448                LIVE  33977445  7041.6    629.3  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0008-LIVE_X448-n33977445.csv
+2bext   8  DUT-Mac   X448                NULL  33977445  1663.2    629.3  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0008-NULL_X448-n33977445.csv
+                                         delta 5378.4 J   0.0001583 J/key   8.55 W
+2bext   9  DUT-Mac   X448MLKEM1024       LIVE  14459981  6919.2    615.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0009-LIVE_X448MLKEM1024-n14459981.csv
+2bext   9  DUT-Mac   X448MLKEM1024       NULL  14459981  1620.0    615.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0009-NULL_X448MLKEM1024-n14459981.csv
+                                         delta 5299.2 J   0.0003665 J/key   8.61 W
+2bext  10  DUT-Mac   SecP384r1MLKEM1024  LIVE   1638185  7020.0    616.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0010-LIVE_SecP384r1MLKEM1024-n1638185.csv
+2bext  10  DUT-Mac   SecP384r1MLKEM1024  NULL   1638185  1627.2    616.9  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0010-NULL_SecP384r1MLKEM1024-n1638185.csv
+                                         delta 5392.8 J   0.003292 J/key   8.74 W
+2bext  11  DUT-Mac   X448                LIVE  33977445  7038.0    630.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0011-LIVE_X448-n33977445.csv
+2bext  11  DUT-Mac   X448                NULL  33977445  1670.4    630.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0011-NULL_X448-n33977445.csv
+                                         delta 5367.6 J   0.000158 J/key   8.52 W
+2bext  12  DUT-Mac   X448MLKEM1024       LIVE  14459981  6897.6    615.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0012-LIVE_X448MLKEM1024-n14459981.csv
+2bext  12  DUT-Mac   X448MLKEM1024       NULL  14459981  1630.8    615.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0012-NULL_X448MLKEM1024-n14459981.csv
+                                         delta 5266.8 J   0.0003642 J/key   8.55 W
+2bext  13  DUT-Mac   SecP256r1MLKEM768   LIVE  25357830  7387.2    619.7  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0013-LIVE_SecP256r1MLKEM768-n25357830.csv
+2bext  13  DUT-Mac   SecP256r1MLKEM768   NULL  25357830  1638.0    619.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0013-NULL_SecP256r1MLKEM768-n25357830.csv
+                                         delta 5749.2 J   0.0002267 J/key   9.28 W
+2bext  14  DUT-Mac   SecP384r1MLKEM1024  LIVE   1638185  7030.8    617.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0014-LIVE_SecP384r1MLKEM1024-n1638185.csv
+2bext  14  DUT-Mac   SecP384r1MLKEM1024  NULL   1638185  1623.6    617.1  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0014-NULL_SecP384r1MLKEM1024-n1638185.csv
+                                         delta 5407.2 J   0.003301 J/key   8.76 W
+2bext  15  DUT-Mac   X25519MLKEM768      LIVE  20779029  7257.6    626.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0015-LIVE_X25519MLKEM768-n20779029.csv
+2bext  15  DUT-Mac   X25519MLKEM768      NULL  20779029  1652.4    626.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0015-NULL_X25519MLKEM768-n20779029.csv
+                                         delta 5605.2 J   0.0002698 J/key   8.95 W
+2bext  16  DUT-Mac   SecP256r1MLKEM768   LIVE  25357830  7387.2    619.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0016-LIVE_SecP256r1MLKEM768-n25357830.csv
+2bext  16  DUT-Mac   SecP256r1MLKEM768   NULL  25357830  1627.2    619.8  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0016-NULL_SecP256r1MLKEM768-n25357830.csv
+                                         delta 5760.0 J   0.0002271 J/key   9.29 W
+2bext  17  DUT-Mac   X25519MLKEM768      LIVE  20779029  7257.6    626.2  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0017-LIVE_X25519MLKEM768-n20779029.csv
+2bext  17  DUT-Mac   X25519MLKEM768      NULL  20779029  1656.0    626.2  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0017-NULL_X25519MLKEM768-n20779029.csv
+                                         delta 5601.6 J   0.0002696 J/key   8.94 W
+2bext  18  DUT-Mac   SecP384r1MLKEM1024  LIVE   1638185  7009.2    616.4  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0018-LIVE_SecP384r1MLKEM1024-n1638185.csv
+2bext  18  DUT-Mac   SecP384r1MLKEM1024  NULL   1638185  1623.6    616.4  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0018-NULL_SecP384r1MLKEM1024-n1638185.csv
+                                         delta 5385.6 J   0.003288 J/key   8.74 W
+2bext  19  DUT-Mac   X448MLKEM1024       LIVE  14459981  6922.8    616.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0019-LIVE_X448MLKEM1024-n14459981.csv
+2bext  19  DUT-Mac   X448MLKEM1024       NULL  14459981  1620.0    616.0  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0019-NULL_X448MLKEM1024-n14459981.csv
+                                         delta 5302.8 J   0.0003667 J/key   8.61 W
+2bext  20  DUT-Mac   X448                LIVE  33977445  7020.0    629.3  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0020-LIVE_X448-n33977445.csv
+2bext  20  DUT-Mac   X448                NULL  33977445  1659.6    629.4  ok                       20261210-142725-DUT-Mac-E2B-Exp2bext-0020-NULL_X448-n33977445.csv
+                                         delta 5360.4 J   0.0001578 J/key   8.52 W
+2bext  21  DUT-Mac   X448                LIVE  18888000  3967.2    347.7  interrupted  no_summary  20261210-142725-DUT-Mac-E2B-Exp2bext-0021-LIVE_X448-n33977445.csv
+                                         no NULL row for this LIVE row: pair incomplete, no delta
+cameron@Collector:~$
+\end{Verbatim}

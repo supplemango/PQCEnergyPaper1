@@ -1,0 +1,27 @@
+% e2_tables.py v20261022.1100 | 2026-12-12T23:11:56 | summary md5 3ea8250fce1d3994b27baa22943629e0 | python3 e2_tables.py /home/cameron/report-e2b-topup-merged/e2_summary.csv /home/cameron/tables-e2b-v2 --method library --tag e2b --quant-floor
+\begin{table}[htbp]
+\centering
+\footnotesize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2b energy per key relative to the Raspberry Pi~5 (pooled delta joules per key; a ratio above 1 means more energy than the Pi~5). The ratio is of pooled values; the intervals of Table~\ref{tab:e2b_main} are not propagated.}
+\label{tab:e2b_cross}
+\begin{tabularx}{\textwidth}{l *{4}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Condition} & \textbf{Pi-CM5} & \textbf{RISC-V} & \textbf{PC (N97)} & \textbf{Mac (M4)} \\
+\midrule
+X25519 & 0.89 & 2.41 & 3.86 & 2.87 \\
+P-256 & 0.92 & 49.76 & 3.30 & 2.20 \\
+P-384 & 0.94 & 2.32 & 2.58 & 1.95 \\
+P-521 & 0.91 & 1.24 & 2.36 & 1.82 \\
+secp160r1 & 0.93 & 2.51 & 2.88 & 2.17 \\
+ML-KEM-512 & 0.91 & 2.90 & 3.99 & 2.66 \\
+ML-KEM-768 & 0.90 & 3.08 & 3.90 & 2.74 \\
+ML-KEM-1024 & 0.90 & 3.16 & 4.03 & 2.77 \\
+ML-DSA-44 & 0.89 & 2.26 & 3.81 & 2.36 \\
+ML-DSA-65 & 0.91 & 2.20 & 3.99 & 2.68 \\
+ML-DSA-87 & 0.92 & 2.36 & 3.91 & 2.50 \\
+\midrule
+Range & 0.89--0.94 & 1.24--49.76 & 2.36--4.03 & 1.82--2.87 \\
+\bottomrule
+\end{tabularx}
+\end{table}

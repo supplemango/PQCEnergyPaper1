@@ -1,0 +1,27 @@
+% e2_tables.py v20261022.1100 | 2026-12-12T23:11:56 | summary md5 3ea8250fce1d3994b27baa22943629e0 | python3 e2_tables.py /home/cameron/report-e2b-topup-merged/e2_summary.csv /home/cameron/tables-e2b-v2 --method library --tag e2b --quant-floor
+\begin{table}[htbp]
+\centering
+\scriptsize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2b (in-process) energy per 1M keys (J), pooled over three to six repeats, with the 95\,\% interval (half-width).}
+\label{tab:e2b_main}
+\begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Condition} & \textbf{Pi~5} & \textbf{Pi-CM5} & \textbf{RISC-V} & \textbf{PC (N97)} & \textbf{Mac (M4)} \\
+\midrule
+X25519 & 41.9 $\pm$ 1.5 & 37.4 $\pm$ 0.84 & 101 $\pm$ 5.2 & 161 $\pm$ 2.3 & 120 $\pm$ 3.7 \\
+P-256 & 37.3 $\pm$ 1.3 & 34.3 $\pm$ 1.5 & 1\,850 $\pm$ 33 & 123 $\pm$ 1.8 & 81.9 $\pm$ 0.42 \\
+P-384 & 1\,590 $\pm$ 18 & 1\,500 $\pm$ 39 & 3\,690 $\pm$ 330 & 4\,100 $\pm$ 19 & 3\,090 $\pm$ 120 \\
+P-521 & 4\,030 $\pm$ 100 & 3\,650 $\pm$ 180 & 4\,990 $\pm$ 130 & 9\,490 $\pm$ 170 & 7\,320 $\pm$ 200 \\
+secp160r1 & 335 $\pm$ 6.4 & 310 $\pm$ 2.9 & 841 $\pm$ 17 & 963 $\pm$ 14 & 726 $\pm$ 17 \\
+\addlinespace
+ML-KEM-512 & 36.4 $\pm$ 1.3 & 33.1 $\pm$ 1.5 & 105 $\pm$ 5.9 & 145 $\pm$ 0.77 & 96.8 $\pm$ 3.3 \\
+ML-KEM-768 & 52.9 $\pm$ 1.1 & 47.8 $\pm$ 2.9 & 163 $\pm$ 3.9 & 207 $\pm$ 2.9 & 145 $\pm$ 5.2 \\
+ML-KEM-1024 & 75.2 $\pm$ 1.5 & 68.0 $\pm$ 2.7 & 237 $\pm$ 12 & 304 $\pm$ 3.2 & 208 $\pm$ 6.4 \\
+ML-DSA-44 & 148 $\pm$ 3.3 & 132 $\pm$ 3.3 & 334 $\pm$ 16 & 564 $\pm$ 5.9 & 349 $\pm$ 6.8 \\
+ML-DSA-65 & 243 $\pm$ 11 & 221 $\pm$ 20 & 535 $\pm$ 25 & 968 $\pm$ 13 & 650 $\pm$ 39 \\
+ML-DSA-87 & 359 $\pm$ 8.0 & 329 $\pm$ 8.0 & 848 $\pm$ 79 & 1\,410 $\pm$ 7.2 & 898 $\pm$ 50 \\
+\bottomrule
+\end{tabularx}
+{\footnotesize $^{\dagger}$\,half-width above the convergence limit; $^{\ddagger}$\,one repeat, no interval; the interval shown is the larger of the spread between repeats and the half-width that the meter's 3.6\,J counter step alone would give; ``--'', not measured.}
+\end{table}

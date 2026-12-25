@@ -1,0 +1,28 @@
+% e2_tables.py v20261022.1100 | 2026-09-22T18:34:35 | summary md5 ec8cae0e400a08c7d0e0b8da8048e5f1 | python3 e2_tables.py /home/cameron/report-e2c-all/e2_summary.csv /home/cameron/tables-e2c --method library --tag e2c --sweep
+\begin{table}[htbp]
+\centering
+\scriptsize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2c RISC-V: energy per 1M keys (J) at each pinned clock. Delta is the energy that the key generation causes (LIVE minus NULL), pooled over the repeats with the 95\,\% interval (half-width); gross is the LIVE energy including the idle baseline at that clock.}
+\label{tab:e2c_RISCV}
+\begin{tabularx}{\textwidth}{l *{4}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Condition} & \textbf{819 MHz} & \textbf{1000 MHz} & \textbf{1228.8 MHz} & \textbf{1600 MHz} \\
+\midrule
+\multicolumn{5}{l}{\textit{Delta (J per 1M keys)}} \\
+X25519 & 75.9 $\pm$ 10$^{\dagger}$ & 79.7 $\pm$ 22$^{\dagger}$ & 79.1 $\pm$ 14$^{\dagger}$ & 102 $\pm$ 0.00000000000033 \\
+P-256 & 1\,490 $\pm$ 160$^{\dagger}$ & 1\,490 $\pm$ 130 & 1\,460 $\pm$ 110 & 1\,850 $\pm$ 82 \\
+ML-KEM-512 & 90.9 $\pm$ 12$^{\dagger}$ & 83.2 $\pm$ 9.4$^{\dagger}$ & 89.1 $\pm$ 15$^{\dagger}$ & 107 $\pm$ 0 \\
+ML-KEM-768 & 122 $\pm$ 17$^{\dagger}$ & 129 $\pm$ 14$^{\dagger}$ & 131 $\pm$ 11 & 161 $\pm$ 17$^{\dagger}$ \\
+ML-DSA-65 & 439 $\pm$ 50$^{\dagger}$ & 464 $\pm$ 41 & 439 $\pm$ 57$^{\dagger}$ & 544 $\pm$ 25 \\
+\midrule
+\multicolumn{5}{l}{\textit{Gross (J per 1M keys)}} \\
+X25519 & 2\,050 & 1\,680 & 1\,390 & 1\,170 \\
+P-256 & 32\,500 & 27\,100 & 22\,400 & 19\,000 \\
+ML-KEM-512 & 2\,300 & 1\,890 & 1\,560 & 1\,310 \\
+ML-KEM-768 & 3\,360 & 2\,790 & 2\,300 & 1\,950 \\
+ML-DSA-65 & 9\,950 & 8\,250 & 6\,810 & 5\,760 \\
+\bottomrule
+\end{tabularx}
+{\footnotesize $^{\dagger}$\,half-width above the convergence limit; $^{\ddagger}$\,one repeat, no interval; $\pm$\,0, the repeats were identical to the meter's resolution (not zero uncertainty); ``--'', not measured.}
+\end{table}

@@ -1,0 +1,34 @@
+% e2_tables.py v20261022.1100 | 2026-10-31T16:53:04 | summary md5 ad0ea760c1211b59e800ed978c5acf54 | python3 e2_tables.py /home/cameron/report-e2b-vs-e2/e2_summary.csv /home/cameron/tables-e2-floor --method shell --tag e2 --quant-floor
+\begin{table}[htbp]
+\centering
+\scriptsize
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{E2 energy per 1M keys (J), pooled over three repeats, with the 95\,\% interval (half-width).}
+\label{tab:e2_main}
+\begin{tabularx}{\textwidth}{l *{5}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Condition} & \textbf{Pi~5} & \textbf{Pi-CM5} & \textbf{RISC-V} & \textbf{PC (N97)} & \textbf{Mac (M4)} \\
+\midrule
+X25519 & 7\,010 $\pm$ 120 & 6\,590 $\pm$ 100 & 11\,000 $\pm$ 410 & 19\,400 $\pm$ 160 & 37\,400 $\pm$ 640 \\
+P-256 & 7\,120 $\pm$ 160 & 6\,700 $\pm$ 120 & 12\,700 $\pm$ 480 & 19\,600 $\pm$ 20 & 37\,600 $\pm$ 2\,600 \\
+P-384 & 8\,740 $\pm$ 37 & 7\,990 $\pm$ 240 & 14\,700 $\pm$ 320 & 23\,700 $\pm$ 430 & 41\,500 $\pm$ 1\,000 \\
+P-521 & 11\,100 $\pm$ 410 & 10\,100 $\pm$ 220 & 15\,700 $\pm$ 350 & 29\,500 $\pm$ 240 & 46\,500 $\pm$ 830 \\
+secp160r1 & 7\,400 $\pm$ 170 & 6\,830 $\pm$ 320 & 11\,600 $\pm$ 670 & 20\,400 $\pm$ 180 & 38\,200 $\pm$ 1\,300 \\
+\addlinespace
+ML-KEM-512 & 7\,210 $\pm$ 230 & 6\,700 $\pm$ 250 & 11\,300 $\pm$ 490 & 19\,800 $\pm$ 77 & 38\,000 $\pm$ 560 \\
+ML-KEM-768 & 7\,250 $\pm$ 110 & 6\,680 $\pm$ 270 & 11\,400 $\pm$ 250 & 19\,900 $\pm$ 150 & 37\,800 $\pm$ 1\,000 \\
+ML-KEM-1024 & 7\,230 $\pm$ 130 & 6\,740 $\pm$ 160 & 11\,400 $\pm$ 110 & 20\,100 $\pm$ 160 & 38\,200 $\pm$ 660 \\
+ML-DSA-44 & 7\,350 $\pm$ 110 & 6\,840 $\pm$ 130 & 11\,400 $\pm$ 750 & 20\,400 $\pm$ 400 & 38\,300 $\pm$ 650 \\
+ML-DSA-65 & 7\,470 $\pm$ 170 & 6\,900 $\pm$ 170 & 11\,700 $\pm$ 670 & 20\,800 $\pm$ 120 & 38\,500 $\pm$ 1\,000 \\
+ML-DSA-87 & 7\,670 $\pm$ 120 & 7\,090 $\pm$ 130 & 12\,200 $\pm$ 520 & 21\,400 $\pm$ 48 & 39\,300 $\pm$ 2\,100 \\
+\addlinespace
+RSA-1024 & 35\,300 $\pm$ 210 & 32\,300 $\pm$ 1\,600 & 80\,500 $\pm$ 3\,000 & 95\,800 $\pm$ 630 & 96\,700 $\pm$ 8\,400 \\
+RSA-2048 & 143\,000 $\pm$ 7\,300 & 130\,000 $\pm$ 4\,200 & 314\,000 $\pm$ 34\,000$^{\dagger}$ & 417\,000 $\pm$ 8\,700 & 278\,000 $\pm$ 5\,800 \\
+RSA-3072 & 455\,000 $\pm$ 35\,000 & 416\,000 $\pm$ 32\,000 & 1\,070\,000 $\pm$ 110\,000 & 1\,420\,000 $\pm$ 64\,000 & 802\,000 $\pm$ 7\,600 \\
+RSA-4096 & 1\,280\,000 $\pm$ 240\,000$^{\dagger}$ & 1\,150\,000 $\pm$ 200\,000$^{\dagger}$ & 2\,730\,000 $\pm$ 790\,000$^{\dagger}$ & 4\,010\,000 $\pm$ 130\,000 & 2\,060\,000 $\pm$ 58\,000 \\
+RSA-7680 & 15\,000\,000 $\pm$ 3\,100\,000$^{\dagger}$ & 14\,300\,000 $\pm$ 4\,800\,000$^{\dagger}$ & 23\,200\,000 $\pm$ 8\,700\,000$^{\dagger}$ & 46\,100\,000 $\pm$ 7\,800\,000$^{\dagger}$ & 23\,700\,000 $\pm$ 1\,500\,000 \\
+RSA-15360 & 193\,000\,000 $\pm$ 130\,000\,000$^{\dagger}$ & 112\,000\,000 $\pm$ 65\,000\,000$^{\dagger}$ & 305\,000\,000 $\pm$ 290\,000\,000$^{\dagger}$ & 544\,000\,000 $\pm$ 670\,000\,000$^{\dagger}$ & 203\,000\,000 $\pm$ 69\,000\,000$^{\dagger}$ \\
+\bottomrule
+\end{tabularx}
+{\footnotesize $^{\dagger}$\,half-width above the convergence limit; $^{\ddagger}$\,one repeat, no interval; the interval shown is the larger of the spread between repeats and the half-width that the meter's 3.6\,J counter step alone would give; ``--'', not measured.}
+\end{table}
